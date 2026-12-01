@@ -20,6 +20,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **From kc:** the 2026-10-15 DigiKey cart was purchased (purchase records captured after the
   fact, SOP-005, with a deviation note). The as-built units have no magnets or vials: added in
   iteration 2 (magnets 6x2 mm per the Fusion model). Tower2 is the tower used.
+- **Correction (kc):** the hub magnets are fitted, in a printed carrier on the stir-fan hub.
+  Vials and magnetic stir bars are test equipment, not product parts.
+- **Idea for iteration 2 (kc):** rethink the magnet carrier: magnets touching each other is
+  fine for small stir bars, but the pair must be centred on the housing.
 - **Blocked / unsure:** Pico H or Pico WH on the unit; the adapter label; the Mouser order
   (light pipes, Wakefield fans, M2 inserts) not found; target dates.
 - **For the next review:** inventory lines marked "not identified".

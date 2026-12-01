@@ -10,7 +10,7 @@ item,description,qty,kind,on_unit,in_cad,identified_as,supplier,available,pn,end
 9,"Heat sink 21x21x6",2,ots,yes,missing,HSB08-212106,DigiKey,unknown,-,-,per reactor
 10,"Thermal pad, cut",2,ots,yes,missing,GP1500R-0.010,-,unknown,-,-,per reactor; supplier not recorded
 11,"Light pipe 3 mm 30.5 mm",2,ots,yes,missing,Bivar PLP2-1200,Mouser,unknown,-,-,per reactor; dome sanded
-12,"Magnet 6x2 mm NdFeB axial",2,ots,no,modelled,not identified,-,unknown,-,not needed,"per reactor; not on the as-built unit (kc); 6x2 mm size from the Fusion model; add in iteration 2"
+12,"Magnet 6x2 mm NdFeB axial",2,ots,yes,modelled,not identified,-,unknown,-,BOM line,"per reactor; on the stir-fan hub in a printed carrier (kc); 6x2 mm from the Fusion model; maker and supplier to identify from the order"
 13,"M3 heat-set insert",12,ots,yes,missing,TH-M30-SV,-,unknown,-,-,per reactor
 14,"M2 heat-set insert",4,ots,yes,missing,2254-M20X100C-ND,DigiKey,unknown,-,-,per reactor
 15,"M3x6 screw",8,ots,yes,missing,not identified,-,unknown,-,-,per reactor; head type not recorded
@@ -30,4 +30,5 @@ item,description,qty,kind,on_unit,in_cad,identified_as,supplier,available,pn,end
 29,"M3 nylon screw, nut and standoff assortment",1,ots,unknown,missing,Adafruit 4685 (DigiKey 1528-4685-ND),DigiKey,unknown,-,-,where it is used on the unit not known: check
 30,"Heat-shrink assortment",1,ots,yes,missing,Adafruit 4559 (DigiKey 1528-4559-ND),DigiKey,unknown,-,-,consumable for harness splices
 31,"Solder 63/37 no-clean",1,ots,yes,missing,MG Chemicals 4860-18G (DigiKey 473-1107-ND),DigiKey,unknown,-,not needed,shop consumable; stated in the build document only
-32,"Superglue for stir-fan magnets",1,unknown,no,missing,not identified,-,unknown,-,not needed,consumable; goes with the magnets in iteration 2
+32,"Superglue for stir-fan magnets",1,unknown,unknown,missing,not identified,-,unknown,-,-,consumable; check whether the printed carrier is glued to the hub and the magnets to the carrier
+33,"Magnet carrier on the stir-fan hub, printed",1,custom,yes,missing,not identified,-,-,-,make file,"per reactor; locates the two magnets on the hub (kc); find its CAD in Fusion or measure it from the unit"
