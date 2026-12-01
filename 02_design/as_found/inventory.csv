@@ -23,7 +23,7 @@ item,description,qty,kind,on_unit,in_cad,identified_as,supplier,available,pn,end
 22,"12 V 3 A wall adapter, 5.5/2.1 mm centre-positive",1,ots,yes,missing,GST36U12-P1J (DigiKey 1866-2135-ND),DigiKey,unknown,-,-,per controller; from the 2026-10-15 DigiKey order: confirm the label on the unit
 23,"External 5 V supply for fans",1,unknown,yes,missing,not identified,-,unknown,-,not needed,"per system; added only on the modified as-found controller; rev A is built as designed with the onboard buck (plan.yaml decisions)"
 24,"USB-A to Micro-B data cable, 2 m",1,ots,yes,missing,DH-20M50056 (DigiKey 2987-DH-20M50056-ND),DigiKey,unknown,-,-,per controller; from the 2026-10-15 DigiKey order
-25,"8 mL vial and PTFE stir bar",1,unknown,no,missing,not identified,-,unknown,-,not needed,"per reactor; not on the as-built unit (kc); vial OD assumed 17 mm; add in iteration 2"
+25,"8 mL vial and magnetic PTFE stir bar",1,unknown,no,missing,not identified,-,unknown,-,not needed,"not part of the product: test equipment, needed for the stirring test (kc); listed in the test procedure and equipment list (SOP-007-A03), to be identified at G1; vial OD assumed 17 mm"
 26,"Controller DC barrel jack, hand-soldered",1,ots,yes,missing,Wurth 694106301002 (DigiKey 732-5930-ND),DigiKey,unknown,-,-,per controller; hand-fitted after JLC assembly
 27,"Pico socket strip 1x20, hand-soldered",2,ots,yes,missing,Sullins PPPC201LFBN-RC (DigiKey S7053-ND),DigiKey,unknown,-,-,per controller; hand-fitted
 28,"JP_FANV shunt",1,ots,yes,missing,Samtec SNT-100-BK-G (DigiKey SAM8858-ND),DigiKey,unknown,-,-,"per controller; pins 2-3 (5 V); removed on the modified as-found controller, fitted for rev A"
