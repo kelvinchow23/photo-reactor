@@ -24,6 +24,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Vials and magnetic stir bars are test equipment, not product parts.
 - **Idea for iteration 2 (kc):** rethink the magnet carrier: magnets touching each other is
   fine for small stir bars, but the pair must be centred on the housing.
+- **Requirements raised by kc for the improved design (not met by the as-built unit):** bigger
+  cooling fan, as was done for the stir fan; several vial sizes through the insert; picked up
+  by an external gripper (how not decided); no visible stray light out of the housing (safety).
 - **Blocked / unsure:** Pico H or Pico WH on the unit; the adapter label; the Mouser order
   (light pipes, Wakefield fans, M2 inserts) not found; target dates.
 - **For the next review:** inventory lines marked "not identified".
