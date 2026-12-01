@@ -17,8 +17,11 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Fusion assembly.
 - **Decided:** rev A controller is built as designed, buck fitted (kc: "Build as designed").
   The buck failure risk goes into `risks.csv` at G1 and is checked by the rebuild at G3.
-- **Blocked / unsure:** which tower was printed (Tower or Tower2); Pico or Pico H; the 12 V
-  supply; target dates.
+- **From kc:** the 2026-10-15 DigiKey cart was purchased (purchase records captured after the
+  fact, SOP-005, with a deviation note). The as-built units have no magnets or vials: added in
+  iteration 2 (magnets 6x2 mm per the Fusion model). Tower2 is the tower used.
+- **Blocked / unsure:** Pico H or Pico WH on the unit; the adapter label; the Mouser order
+  (light pipes, Wakefield fans, M2 inserts) not found; target dates.
 - **For the next review:** inventory lines marked "not identified".
 - **Time:** agent ~0.5 h on scope; human hands-on ~10-15 min on scope. Counted as product
   time, not qms: correct me if you see it differently.
