@@ -21,6 +21,6 @@ item,description,qty,kind,on_unit,in_cad,identified_as,supplier,available,pn,end
 20,"Harness W2, board-to-board link",1,custom,yes,missing,CABLE-PH06 + cut 10-way IDC,DigiKey,unknown,-,-,per reactor; spliced in-house
 21,"Harnesses W3 and W4, fan leads",2,custom,yes,missing,CABLE-PH04 + fan lead,DigiKey,unknown,-,-,per reactor; spliced in-house
 22,"12 V supply, barrel plug",1,unknown,yes,missing,not identified,-,unknown,-,-,per system
-23,"External 5 V supply for fans",1,unknown,yes,missing,not identified,-,unknown,-,-,"per system; added on the modified controller; depends on the open fan-supply decision"
+23,"External 5 V supply for fans",1,unknown,yes,missing,not identified,-,unknown,-,not needed,"per system; added only on the modified as-found controller; rev A is built as designed with the onboard buck (plan.yaml decisions)"
 24,"USB cable for the Pico",1,ots,yes,missing,not identified,-,unknown,-,-,per system
 25,"8 mL vial and PTFE stir bar",1,unknown,yes,missing,not identified,-,unknown,-,-,"per reactor; consumable; vial OD assumed 17 mm, to confirm"

@@ -15,8 +15,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   `codex/firmware-handoff-2026-11-23`, tag `as-found`, photos of the unit, Fusion `as found`
   versions and assembly STEP into `02_design/as_found/`, then check the inventory against the
   Fusion assembly.
-- **Blocked / unsure:** fan supply for rev A (open decision in `plan.yaml`); which tower was
-  printed (Tower or Tower2); target dates.
+- **Decided:** rev A controller is built as designed, buck fitted (kc: "Build as designed").
+  The buck failure risk goes into `risks.csv` at G1 and is checked by the rebuild at G3.
+- **Blocked / unsure:** which tower was printed (Tower or Tower2); Pico or Pico H; the 12 V
+  supply; target dates.
 - **For the next review:** inventory lines marked "not identified".
 - **Time:** agent ~0.5 h on scope; human hands-on ~10-15 min on scope. Counted as product
   time, not qms: correct me if you see it differently.
