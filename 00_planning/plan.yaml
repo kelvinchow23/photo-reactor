@@ -1,0 +1,43 @@
+# Development plan (SOP-004 section 4). Change through a PR; old values stay in git history.
+involvement: agent-driven   # iteration 1: G0+G1+G2 in one approval of the build package, then G3+G4 (SOP-004 section 3a)
+product: null              # top assembly part number (PHR-A-nnnn), allocated in the design stage
+iteration: 1
+origin: existing           # adopted design (SOP-004 section 7a); as found: git tag as-found + 02_design/as_found/
+qms_rev: "731bab2"         # the minimalQMS revision this project runs under
+goal: >-
+  Bring the photoreactor as it is built today (custom controller and LED/fan PCBs, printed
+  housing, Pico firmware) under minimalQMS as revision A: a package from which one controller
+  and one reactor can be rebuilt and run without the original unit to copy from.
+scope:
+  in:
+    - "Controller: SDL4-0001 PCB as released 2026-10-08, built as designed (onboard buck for the fans), with the Pico and the 12 V supply"
+    - "Reactor (one per controller port, up to 4): Fusion SDL4/RevB PR_RevB_Base, PR_RevB_Tower2, PR_RevB_Insert_8mL; two SDL4-0002 LED/fan boards; stir and cooling fans; heat sinks, light pipes, magnets, fasteners"
+    - "Harnesses W1 to W4 and the wiring guide"
+    - "Firmware rev_a_system_check.py and rev_a_demo.py as the bench test (released at G3 as appendix A06)"
+    - "Renaming as-found labels (SDL4-nnnn, Rev B, PR_RevB_*) to PHR part numbers and revision A in the design stage"
+    - "Purchase records of the 2026-10-15 order, captured after the fact with a deviation note (SOP-005)"
+  out:
+    - "Redesign of the controller fan power stage (unexplained buck failures): iteration 2"
+    - "Housing open items (heat-sink clip, cable tidying) beyond what a rebuild needs: iteration 2"
+    - "UV LEDs, sustained thermal qualification, unattended operation, fault-handling firmware: iteration 2 or later"
+    - "The original 2024-25 AC-SDL4 photoreactor (breadboard Pico, camera): kept in the upstream remote, not rebuilt"
+    - "Other Fusion designs in SDL4 (Photoreactor, Risa's Models, Antiquated, obsolete folders)"
+make_buy:
+  - {item: "controller PCB (SDL4-0001)", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}
+  - {item: "LED/fan board (SDL4-0002)", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}
+  - {item: "housing parts", decision: make, note: "printed in-house"}
+  - {item: "harnesses W2 to W4", decision: make, note: "spliced in-house from bought pigtails"}
+  - {item: "fans, heat sinks, light pipes, magnets, fasteners, cables, Pico, supplies", decision: buy, note: "OTS library parts"}
+roles: roles.yaml
+done:
+  iteration_1: "One controller and one reactor rebuilt from the package alone, and rev_a_system_check test_reactor(1) passes beside the original. Anything asked or copied from the original unit is a finding against the package."
+  iteration_2: "Not decided. Candidates: fan power stage redesign, housing open items, UV LEDs, thermal qualification. Planned at iteration 2's G0, run balanced or human-driven as the minimalQMS showcase."
+decisions:
+  - "Controller fan supply for rev A: build the PCB as designed, with U_BUCK and JP_FANV fitted (kc, 2026-12-01: \"Build as designed\"). The modified as-found controller (buck removed, external 5 V) is not the rev A design. Whether the buck fails again is a G1 risk and a G3 test result; a failure goes to iteration 2."
+gates:                     # gates passed together share one actual date and approval
+  - {gate: G0, target: null, actual: null, approval: null}   # targets not decided
+  - {gate: G1, target: null, actual: null, approval: null}
+  - {gate: G2, target: null, actual: null, approval: null}
+  - {gate: G3, target: null, actual: null, approval: null}
+  - {gate: G4, target: null, actual: null, approval: null}
+skipped_gates: []

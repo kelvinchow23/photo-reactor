@@ -1,0 +1,14 @@
+# Changes here will be overwritten by Copier
+_commit: 731bab2
+_src_path: gh:kelvinchow23/minimal-qms-rulebook
+approver_id: kc
+approver_name: Kelvin Chow
+description: 'Four-reactor photoreactor: printed housings with custom LED/fan boards
+    and a Pico controller for self-driving labs'
+ecad_tool: KiCad
+involvement: agent-driven
+mcad_tool: Fusion
+origin: existing
+project_code: PHR
+project_name: Photoreactor
+repo_name: photo-reactor
