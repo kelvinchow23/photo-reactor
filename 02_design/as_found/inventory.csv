@@ -1,0 +1,26 @@
+item,description,qty,kind,on_unit,in_cad,identified_as,supplier,available,pn,ends_as,notes
+1,"Housing base, printed",1,custom,yes,modelled,Fusion SDL4/RevB PR_RevB_Base,-,-,-,make file,per reactor
+2,"Housing tower, printed",1,custom,yes,modelled,Fusion SDL4/RevB PR_RevB_Tower2,-,-,-,make file,"per reactor; PR_RevB_Tower is in obsolete; confirm Tower2 is what was printed"
+3,"Vial insert 8 mL, printed",1,custom,yes,modelled,Fusion SDL4/RevB PR_RevB_Insert_8mL,-,-,-,make file,per reactor
+4,"Controller PCB, assembled",1,custom,yes,missing,SDL4-0001 photoreactor-controller as-found Rev A 2026-10-08,JLCPCB,yes,-,-,"per system; unit is modified: U_BUCK and JP_FANV removed, FAN_V trace repaired; in_cad = in Fusion assembly (not checked)"
+5,"LED/fan board, assembled",2,custom,yes,missing,SDL4-0002 photoreactor-led as-found Rev A 2026-10-08,JLCPCB,yes,-,-,"per reactor; B1 +X drives stir fan, B2 -X drives cooling fan"
+6,"Raspberry Pi Pico (H)",1,ots,yes,missing,not identified,-,unknown,-,-,per system; Pico or Pico H to confirm from the unit
+7,"Stir fan 40x40x10 5 V PWM",1,ots,yes,missing,Wakefield DC0401005V2B-BT0,DigiKey,unknown,-,-,per reactor; lead colours not yet recorded
+8,"Cooling fan 20x20x6 5 V PWM",1,ots,yes,missing,Same Sky CFM-2006CF-060-078-22,DigiKey,unknown,-,-,per reactor
+9,"Heat sink 21x21x6",2,ots,yes,missing,HSB08-212106,DigiKey,unknown,-,-,per reactor
+10,"Thermal pad, cut",2,ots,yes,missing,GP1500R-0.010,-,unknown,-,-,per reactor; supplier not recorded
+11,"Light pipe 3 mm 30.5 mm",2,ots,yes,missing,Bivar PLP2-1200,Mouser,unknown,-,-,per reactor; dome sanded
+12,"Magnet 6x2 NdFeB axial",2,ots,yes,missing,not identified,-,unknown,-,-,per reactor; glued to stir-fan hub
+13,"M3 heat-set insert",12,ots,yes,missing,TH-M30-SV,-,unknown,-,-,per reactor
+14,"M2 heat-set insert",4,ots,yes,missing,2254-M20X100C-ND,DigiKey,unknown,-,-,per reactor
+15,"M3x6 screw",8,ots,yes,missing,not identified,-,unknown,-,-,per reactor; head type not recorded
+16,"M2x10 screw",4,ots,yes,missing,not identified,-,unknown,-,-,per reactor
+17,"M3x15 pan head screw",4,ots,yes,missing,not identified,-,unknown,-,-,per reactor
+18,"M6x10 flat head screw",2,ots,yes,missing,not identified,-,unknown,-,-,per reactor; to the breadboard
+19,"Harness W1, 10-way IDC cable",1,ots,yes,missing,HCSD-05-D-10.00-01-N,DigiKey,unknown,-,-,per reactor
+20,"Harness W2, board-to-board link",1,custom,yes,missing,CABLE-PH06 + cut 10-way IDC,DigiKey,unknown,-,-,per reactor; spliced in-house
+21,"Harnesses W3 and W4, fan leads",2,custom,yes,missing,CABLE-PH04 + fan lead,DigiKey,unknown,-,-,per reactor; spliced in-house
+22,"12 V supply, barrel plug",1,unknown,yes,missing,not identified,-,unknown,-,-,per system
+23,"External 5 V supply for fans",1,unknown,yes,missing,not identified,-,unknown,-,-,"per system; added on the modified controller; depends on the open fan-supply decision"
+24,"USB cable for the Pico",1,ots,yes,missing,not identified,-,unknown,-,-,per system
+25,"8 mL vial and PTFE stir bar",1,unknown,yes,missing,not identified,-,unknown,-,-,"per reactor; consumable; vial OD assumed 17 mm, to confirm"
