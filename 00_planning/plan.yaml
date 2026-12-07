@@ -11,7 +11,11 @@ goal: >-
 scope:
   in:
     - "Controller PCB reworked: fans held off when the controller is unpowered or not running, connections that survive plugging a reactor ribbon in, a reliable 5 V fan supply (as-found faults in docs/bench-results.md)"
-    - "UV compatibility of the LED boards, drivers and housing, unless it turns out too complicated (kc's UV notes to follow)"
+    - "Two configurations on one controller (02_design/design_notes.md): V, visible LEDs; U, ultraviolet LEDs. Which UV wavelengths rev A carries: not decided"
+    - "Controller sized for UV LEDs: LED channels up to 700 mA, supply and protection to match"
+    - "Sensing: LED board temperature, vial temperature, relative light reading"
+    - "Cooling that holds the LED boards and the vial below set limits at full power"
+    - "UV safety (configuration U): containment, interlock, materials in the light"
     - "Reactor (one per controller port, up to 4): housing from Fusion SDL4/RevB (base, tower 2, 8 mL insert, magnet carrier); two LED/fan boards; Wakefield 40 mm stir fan, 20 mm cooling fan; heat sinks, light pipes, magnets, fasteners"
     - "Harnesses W1 to W4 and the wiring guide"
     - "Bring-up test firmware (from rev_a_system_check.py), stored with its test procedure"
@@ -19,11 +23,13 @@ scope:
     - "Renaming as-found labels (SDL4-nnnn, Rev B, PR_RevB_*) to PHR part numbers in the design stage"
     - "Purchase records of the 2026-10-15 order, captured after the fact with a deviation note (SOP-005)"
   out:
-    - "Sustained thermal qualification, unattended operation, fault-handling firmware: future improvements"
+    - "The standalone bench test of Violumas modules with their own driver kits: an experiment apart from this product; its results are inputs"
+    - "Unattended operation and experiment software beyond the bring-up firmware: future improvements"
     - "The original 2024-25 AC-SDL4 photoreactor (breadboard Pico, camera): kept in the upstream remote, not rebuilt"
     - "Other Fusion designs in SDL4 (Photoreactor, Risa's Models, Antiquated, obsolete folders)"
   not_decided:
-    - "Raised by kc on 2026-12-01, to decide with the UV notes: bigger cooling fan; several vial sizes through the insert; pickup by an external gripper; no visible stray light out of the housing"
+    - "Open decisions 1 to 6 in 02_design/design_notes.md section 7: UV wavelengths in rev A, UV LED source, one or two LEDs per board, supply voltage, vial sizes, gripper pickup"
+    - "Temperature and exposure limits (requirements REQ-009, 010, 012, 013)"
 make_buy:
   - {item: "controller PCB", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}
   - {item: "LED/fan board", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}

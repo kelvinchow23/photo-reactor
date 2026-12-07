@@ -30,6 +30,19 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   seemed to damage something and the controller no longer received 12 V; (2) on the second
   board the 5 V line failed, the buck converter was removed and 5 V supplied externally.
   Further improvements to come from kc, to allow UV LEDs.
+- **Rev A scope (kc, 2026-12-07):** the PCB fixes and UV compatibility go into rev A, not a
+  later change (`plan.yaml` decisions). kc's notes of his 2026-12-04 meeting then added: two
+  configurations, possibly in parallel (improve the current board; UV LEDs); a standalone test
+  of Violumas modules; temperature sensing on the board and of the reaction; a light reading;
+  real cooling; UV safety; quartz labware; a liner for the print; one LED per board for now.
+- **Drafted for one review:** `02_design/design_notes.md` (causes and limits of the as-found
+  controller, what UV asks of it, safety and materials, six open decisions with
+  recommendations), `requirements.yaml` (REQ-008 to REQ-014 new; REQ-003 folded into REQ-012),
+  `risks.csv` (13 lines).
+- **Not done:** the cost of the current reactor. The 2026-10-15 DigiKey order is known; the PCB
+  house order, the Wakefield fans, light pipes, magnets and inserts are not in the repo.
+- **Time:** agent about 2.5 h (scope 1 h, requirements 1 h, design 0.5 h on the CAD); human
+  hands-on about 30 to 45 min on scope and requirements. All product time.
 
 ## 2026-12-01: design-agent (Claude Code) with kc
 - **Changed:** minimalQMS skeleton generated with Copier into the existing repo (in place,
