@@ -15,6 +15,7 @@ scope:
     - "Controller sized for UV LEDs: LED channels up to 700 mA, supply and protection to match"
     - "Sensing: LED board temperature, vial temperature, relative light reading"
     - "Cooling that holds the LED boards and the vial below set limits at full power"
+    - "Viewing window to check that the stir bar turns (kc 2026-12-07)"
     - "UV safety (configuration U): containment, interlock, materials in the light"
     - "Reactor (one per controller port, up to 4): housing from Fusion SDL4/RevB (base, tower 2, 8 mL insert, magnet carrier); two LED/fan boards; Wakefield 40 mm stir fan, 20 mm cooling fan; heat sinks, light pipes, magnets, fasteners"
     - "Harnesses W1 to W4 and the wiring guide"
@@ -28,7 +29,7 @@ scope:
     - "The original 2024-25 AC-SDL4 photoreactor (breadboard Pico, camera): kept in the upstream remote, not rebuilt"
     - "Other Fusion designs in SDL4 (Photoreactor, Risa's Models, Antiquated, obsolete folders)"
   not_decided:
-    - "Open decisions 1 to 6 in 02_design/design_notes.md section 7: UV wavelengths in rev A, UV LED source, one or two LEDs per board, supply voltage, vial sizes, gripper pickup"
+    - "Open decisions 1 to 7 in 02_design/design_notes.md section 7: UV wavelengths in rev A, UV LED source, one or two LEDs per board, supply voltage, vial sizes, gripper pickup, viewing window"
     - "Temperature and exposure limits (requirements REQ-009, 010, 012, 013)"
 make_buy:
   - {item: "controller PCB", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}

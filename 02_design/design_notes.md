@@ -82,6 +82,12 @@ electronics change after the power stage.
   service.
 - **Conflicts with the current design:** the top is open around the vial, and the two light
   pipes are windows. A cover that a gripper must remove is a design question.
+- **Viewing window (REQ-015, kc 2026-12-07):** kc wants to see that stirring works. The fan
+  tach already shows the fan turns; nothing shows the stir bar follows it, so the window is
+  aimed at the stir bar. It is a hole in the containment: in configuration U it is a filter
+  that blocks the LED wavelength, chosen from its transmission curve and checked with the UV
+  meter (clear acrylic or polycarbonate is not enough at 395 nm). A window only helps while
+  someone is looking; a sensor that detects the stir bar turning is a future improvement.
 - **Ozone** forms below about 240 nm; none of the quoted LEDs is that short.
 - **Vial:** borosilicate passes 365 and 395 nm and little at 295 nm. Quartz is needed for 295
   and 340 nm only.
@@ -108,3 +114,7 @@ electronics change after the power stage.
 5. **Supply voltage:** stay at 12 V with a larger adapter (recommended for rev A), or move to
    24 V for headroom, which needs a different 5 V converter.
 6. **Still open from 2026-12-01:** several vial sizes through the insert; pickup by a gripper.
+7. **Viewing window:** a fixed tinted filter window, the same part in both configurations
+   (recommended: nothing to forget to close, and it also cuts the visible glare kc wanted
+   contained on 2026-12-01), or a clear window behind an opaque flap. With the LEDs off the
+   closed housing is dark, so the window is placed where room light reaches the stir bar.

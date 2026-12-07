@@ -39,6 +39,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   controller, what UV asks of it, safety and materials, six open decisions with
   recommendations), `requirements.yaml` (REQ-008 to REQ-014 new; REQ-003 folded into REQ-012),
   `risks.csv` (13 lines).
+- **Viewing window (kc, same day):** "i want a viewing window to check that the fan/stirring
+  works. sometimes im not certain". Added as REQ-015 and RISK-014; in configuration U the
+  window is a UV filter and is measured under REQ-013 (open decision 7).
 - **Not done:** the cost of the current reactor. The 2026-10-15 DigiKey order is known; the PCB
   house order, the Wakefield fans, light pipes, magnets and inserts are not in the repo.
 - **Time:** agent about 2.5 h (scope 1 h, requirements 1 h, design 0.5 h on the CAD); human

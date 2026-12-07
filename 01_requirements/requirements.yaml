@@ -85,7 +85,7 @@
   config: [U]
   source: "kc 2026-12-07 (safety with UV LEDs; no stray light)"
   verification: test
-  verified_by: "UV meter around the closed housing; interlock opened with the LEDs commanded on"
+  verified_by: "UV meter around the closed housing, the viewing window included; interlock opened with the LEDs commanded on"
   as_built: "not met: open top around the vial, two light pipes, no interlock"
 - id: REQ-014
   statement: "UV materials: every part in the light withstands the LED's wavelength: printed parts lined or of a suitable material, and the vial of borosilicate at 365 and 395 nm or quartz at 340 and 295 nm."
@@ -94,3 +94,10 @@
   verification: inspection
   verified_by: "G2 review of the materials; inspection of a unit after a set exposure (duration not decided)"
   as_built: "not met: black printed housing, polycarbonate light pipes"
+- id: REQ-015
+  statement: "Viewing: with the reactor closed, a person standing at the bench can see the vial and tell that the stir bar is turning, with the LEDs on or off. In configuration U the window passes no UV above the exposure limit (REQ-013)."
+  config: [V, U]
+  source: "kc 2026-12-07 (a window to check that the fan and stirring work)"
+  verification: test
+  verified_by: "TP-001 (stir bar seen turning and seen stopped, LEDs on and off); UV meter at the window under REQ-013"
+  as_built: "partly: the vial is seen from above through the open top; no window"
