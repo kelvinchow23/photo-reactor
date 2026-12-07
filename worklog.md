@@ -2,6 +2,35 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-07: design-agent (Claude Code) with kc
+- **Changed:** as-found CAD captured (`02_design/as_found/`, version list and exports of
+  `SDL4/Photoreactor`, no Fusion design saved). Then, at kc's request, `PR_RevB_assembly`
+  brought towards the unit, saved as v15 and v16 with `[agent]` descriptions:
+  `magnet-holder` v2 rigidly jointed on the stir-fan hub (kc: carrier and magnets are glued to
+  the fan); 8x HWN-0008 M3 heat-set inserts from the shared OTS library in the LED-board holes
+  of base and tower, jointed flush at the hole entry. The rest of the assembly is unchanged.
+- **From kc:** the stir fan was swapped for the Wakefield 40 mm because the 20 mm fan could not
+  turn the magnets; the 20 mm fan stays for side cooling. Both are on the unit.
+- **Found in the CAD (to settle with kc):**
+  - Magnets: the carrier's holes are 5.3 mm, 8 mm apart; the assembly has 6x2 mm magnets 10 mm
+    apart on the fan. The magnets on the unit may be 5 mm: to be measured.
+  - The stir fan has no screw holes in the base at its 32 mm hole pattern, while the housing
+    README says 4x M3x15 into base inserts: how is the fan held on the unit?
+  - Screw head types for the LED boards (M3x6) not recorded; the M3x15 is pan head in the
+    BOM but the library has flat and button head.
+  - HWN-0006 (M2 insert) is in `models.csv` but its design is not in the Fusion OTS library
+    folder (parts-library finding).
+  - Two Capture Position steps (insert, vial) remain in the timeline; the browser tree is not
+    yet grouped by kind; no light pipe model (Bivar PLP2-1200 STEP to download).
+  - `PR_RevB_assembly` needs a row in the private playbook's `agent-models.csv` (edited); not
+    added, because that checkout is on another session's branch.
+- **For the change after rev A (kc, 2026-12-07):** rework the controller PCB so it works, to the
+  KiCad skill as kc revises it. Problems seen: (1) no defined fan start-up or shutdown: with
+  power plugged in and no controller, the fans spin; plugging in another reactor ribbon then
+  seemed to damage something and the controller no longer received 12 V; (2) on the second
+  board the 5 V line failed, the buck converter was removed and 5 V supplied externally.
+  Further improvements to come from kc, to allow UV LEDs.
+
 ## 2026-12-01: design-agent (Claude Code) with kc
 - **Changed:** minimalQMS skeleton generated with Copier into the existing repo (in place,
   branch `qms/g0-adoption`), project code PHR, `origin: existing`, involvement agent-driven
