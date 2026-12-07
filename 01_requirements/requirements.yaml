@@ -21,11 +21,29 @@
   verified_by: TP-001 (cool(n, 100, 10))
   as_built: met on R1 to R3
 - id: REQ-004
-  statement: "Power: one controller on its 12 V 3 A adapter, built as designed (onboard buck, JP_FANV at 5 V), runs three reactors with both fans and both LEDs at full command together for the test duration."
-  source: as built
+  statement: "Power: one controller on its 12 V 3 A adapter runs four reactors with both fans and both LEDs at full command together for the test duration, with the fan rail within 5 V +/- 5% under load."
+  source: "as built; kc 2026-12-07 (fix the power faults in rev A)"
   verification: test
-  verified_by: TP-001 (test_3_together()), fan rail measured at 5 V +/- 5% under load
-  as_built: "not known to be met: met only with the buck removed and an external 5 V supply; two controllers had buck faults"
+  verified_by: TP-001 (all four reactors together), fan rail measured under load
+  as_built: "not met: two controllers had 5 V buck faults; the working unit runs with the buck removed and an external 5 V supply"
+- id: REQ-006
+  statement: "Safe idle: with 12 V applied and the Pico unpowered, not yet running, or reset, every fan and LED stays off."
+  source: "kc 2026-12-07 (fans spin with power and no controller)"
+  verification: test
+  verified_by: TP-001 (12 V applied before USB, and with the Pico held in reset)
+  as_built: "not met: fans run when the Pico is unpowered"
+- id: REQ-007
+  statement: "Connection survival: plugging or unplugging a reactor ribbon cable with 12 V applied damages neither the controller nor the LED boards."
+  source: "kc 2026-12-07 (a ribbon plugged in with power on preceded the loss of 12 V on one controller)"
+  verification: test
+  verified_by: "TP-001 (ribbon plugged and unplugged 10 times with 12 V applied, then the full bring-up test)"
+  as_built: "not met: one controller lost 12 V after a ribbon was plugged in with power on"
+- id: REQ-008
+  statement: "UV compatibility: not decided; written from kc's UV notes (LED wavelength and power, drivers, heat, light-tightness, eye safety)."
+  source: "kc 2026-12-07"
+  verification: review
+  verified_by: G2 review
+  as_built: "not met: green LEDs only"
 - id: REQ-005
   statement: "Mounting: the reactor holds an 8 mL vial between its two LED boards and bolts to a 25 mm grid breadboard with two M6 screws."
   source: as built
