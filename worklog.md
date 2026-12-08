@@ -97,3 +97,27 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Time:** agent about 5 h (research 1 h, LED board 1.5 h, controller 2 h, notes 0.5 h);
   human hands-on about 15 to 25 min (scope and questions). Product time, activity design:
   correct me if you see it differently.
+
+## 2026-12-08 (second entry): design-agent (Claude Code) with kc
+- **Decided (kc):** one controller with four ports, each reactor a hub plus up to two LED
+  modules; Raspberry Pi Zero 2 W in place of the Pico; sensors on the hub facing the vial;
+  the transmission unit is part of rev A; a controller runs one to four reactors in any mix;
+  UV later, one LED per module. Quotes in `plan.yaml`.
+- **Decided by the agent, for kc to accept or change:** "done" includes building one
+  transmission unit; light pipes removed; UV sensor as an unfitted footprint; vial temperature
+  sensor hand-soldered; 3 C as the vial temperature target.
+- **Changed:** plan, requirements (REQ-017 to REQ-022), risks (RISK-017 to RISK-021), future
+  improvements. Boards redrawn: controller (120 x 78 mm), hub and LED module (38 x 48 mm).
+  All three schematics pass ERC. All three are placed and **not routed**: the mounting pattern
+  is not yet checked against the housing. The first draft of this morning (two-LED board,
+  Pico controller) is removed. Design notes rewritten. Review files in
+  `02_design/reviews/pcb_draft_2026-12-08_hub/`.
+- **Done ahead of the gate:** G0 is not approved yet; drafted so G0 to G2 can be reviewed in
+  one pass. No project part number allocated, nothing ordered.
+- **Blocked / unsure:** the CAD was not reachable, so the housing fit is unchecked; Pico-Lock
+  pin order; several parts without numbers; nothing written for the Pi (design notes
+  section 9).
+- **For the next review:** design notes section 11, nine decisions with recommendations.
+- **Time:** agent about 4 h (architecture and part research 1.5 h, boards 2 h, documents
+  0.5 h); human hands-on about 45 to 60 min (architecture discussion). Product time, activity
+  design: correct me if you see it differently.
