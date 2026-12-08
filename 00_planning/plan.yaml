@@ -4,43 +4,53 @@ product: null              # top assembly part number (PHR-A-nnnn), allocated in
 origin: existing           # adopted design (SOP-004 section 7a); as found: 02_design/as_found/ and git tag as-found
 qms_rev: "731bab2"         # the minimalQMS revision this project runs under; move to QMS-rev-A when tagged
 goal: >-
-  Bring the photoreactor (custom controller and LED/fan PCBs, printed housing, Pico firmware)
-  under minimalQMS as revision A, with visible (green) LEDs: the controller power faults fixed,
-  two LEDs per LED board, and a package from which one controller and one reactor are built
-  and pass bring-up without the original unit to copy from.
+  Bring the photoreactor under minimalQMS as revision A, with visible (green) LEDs, redesigned
+  as one controller (Raspberry Pi Zero 2 W) that runs one to four reactors, each reactor one
+  hub board and up to two identical LED modules on one bought cable. The same boards build two
+  housings: the photoreactor and a transmission (light through the vial) unit. The package is
+  one from which a controller and a reactor are built and pass bring-up without the original
+  unit to copy from.
 scope:
   in:
-    - "Controller PCB reworked: fans and LEDs held off when the controller is unpowered or not running, each port switched and current-limited so plugging or a short does no damage, all fans on 12 V so there is no 5 V fan supply (as-found faults: docs/bench-results.md, and the PCB review of 2026-11-21 summarized in 02_design/design_notes.md)"
-    - "LED board reworked: two green LEDs in series per board (same LED and wavelength), a temperature sensor, straight ribbon cables in and out"
-    - "LED channel parts rated for 700 mA, so a later LED board can use more current without a new controller"
-    - "Cooling that holds the LED boards below their temperature limit at full power"
-    - "Viewing window to check that the stir bar turns (kc 2026-12-07)"
-    - "Reactor (one per controller port, up to 4): housing from Fusion SDL4/RevB (base, tower 2, 8 mL insert, magnet carrier); two LED/fan boards; Wakefield 40 mm stir fan, 20 mm cooling fan; heat sinks, light pipes, magnets, fasteners"
-    - "Harnesses W1 to W4 and the wiring guide"
-    - "Bring-up test firmware (from rev_a_system_check.py), stored with its test procedure"
-    - "PCB rework to the KiCad skill as kc revises it"
+    - "Controller PCB: Raspberry Pi Zero 2 W on a 40-pin header; four identical reactor ports on one board edge, each switched and current-limited, off when the Pi is unpowered, booting or not running; one 12 V supply and no separate fan supply (as-found faults: docs/bench-results.md, and the PCB review of 2026-11-21 summarized in 02_design/design_notes.md)"
+    - "Hub PCB, one per reactor: the controller cable, two LED module connectors, the stir fan (PWM and tach), the cooling fan (on/off), the reader for the LED module thermistors, a Qwiic socket, and the reactor sensors facing the vial (vial temperature, visible light; a footprint for a UV light sensor, left empty in rev A)"
+    - "LED module PCB, two per photoreactor: two green LEDs in series stacked vertically (same LED and wavelength), the LED driver and its current-set resistor, a thermistor; four wires to the hub. A different LED is a different module; the hub, cables and controller do not change"
+    - "Cables: one bought 12-wire locking cable from the controller to each hub and one bought 4-wire locking cable from the hub to each LED module; no spliced or crimped harness"
+    - "Limits sized for later modules: LED driver parts for 700 mA, ports for 2 A, controller input for 5 A"
+    - "Cooling that holds the LED modules below their temperature limit at full power; the cooling fan is switched by the firmware from the measured temperatures"
+    - "Two housings from the same boards: photoreactor (two LED modules on opposite faces, hub on a third face, cooling fan on the fourth) and transmission unit (one LED module directly opposite the hub). Reworked from Fusion SDL4/RevB (base, tower 2, 8 mL insert, magnet carrier)"
+    - "Viewing window on the hub face, optional (blanking plug or clear insert), to check that the stir bar turns (kc 2026-12-07)"
+    - "Bring-up test firmware for the Pi (Python, from rev_a_system_check.py), stored with its test procedure"
+    - "PCB work to the KiCad skill as kc revises it"
     - "Renaming as-found labels (SDL4-nnnn, Rev B, PR_RevB_*) to PHR part numbers in the design stage"
     - "Purchase records of the 2026-10-15 order, captured after the fact with a deviation note (SOP-005)"
   out:
-    - "UV LEDs (kc 2026-12-08): after rev A works, a standalone bench test of Violumas modules, then a UV LED board as a change (future improvements FI-001 to FI-004)"
-    - "Vial temperature and light-intensity sensing: future improvements FI-005, FI-006"
-    - "Unattended operation and experiment software beyond the bring-up firmware: future improvements"
+    - "UV LED modules (kc 2026-12-08): after rev A works, a bench test of Violumas modules and a UV LED module as a change (future improvements FI-001 to FI-004, FI-008). Rev A carries the UV sensor footprint and the limits above so that change touches the LED module only"
+    - "Unattended operation and experiment software beyond the bring-up firmware (the server on the Pi): future improvements"
+    - "A calibrated spectrum or absorbance: the light sensors give relative band readings only"
     - "The original 2024-25 AC-SDL4 photoreactor (breadboard Pico, camera): kept in the upstream remote, not rebuilt"
     - "Other Fusion designs in SDL4 (Photoreactor, Risa's Models, Antiquated, obsolete folders)"
   not_decided:
     - "Open decisions in 02_design/design_notes.md section 9"
-    - "LED board temperature limit and cooling test duration (REQ-009, REQ-012)"
+    - "LED module temperature limit and cooling test duration (REQ-009, REQ-012)"
+    - "Cooling fan size and model (any 2-wire 12 V fan fits the hub)"
 make_buy:
   - {item: "controller PCB", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}
-  - {item: "LED/fan board", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}
+  - {item: "hub PCB", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB); the vial temperature sensor is a through-hole part fitted by hand (not stocked there on 2026-12-08)"}
+  - {item: "LED module PCB", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}
   - {item: "housing parts", decision: make, note: "printed in-house"}
-  - {item: "harnesses W2 to W4", decision: make, note: "spliced in-house from bought pigtails"}
-  - {item: "fans, heat sinks, light pipes, magnets, fasteners, cables, Pico, supplies", decision: buy, note: "OTS library parts"}
+  - {item: "cables", decision: buy, note: "ready-made Molex Pico-Lock cable assemblies; fan leads go into push-in terminals on the hub"}
+  - {item: "fans, heat sinks, magnets, fasteners, Raspberry Pi Zero 2 W, SD card, supply", decision: buy, note: "OTS library parts"}
 roles: roles.yaml
-done: "One controller and one reactor built from the package alone pass the bring-up test (SOP-007): every LED, fan and tach channel answers plausibly, and the fans stay off while the controller is unpowered. Anything asked or copied from the original unit is a finding against the package."
+done: "One controller, one photoreactor and one transmission unit built from the package alone pass the bring-up test (SOP-007): every LED, fan, tach and sensor channel answers plausibly, the controller runs with any one to four ports connected, and the fans and LEDs stay off while the Pi is unpowered or booting. Anything asked or copied from the original unit is a finding against the package."
 decisions:
   - "Rev A includes the PCB power fixes and UV compatibility (kc, 2026-12-07: \"no we do all this in revA fix everything and inocroporate uv compatibility into it. unless its way too complicated which it might be tbh\"). This replaces kc's 2026-12-01 decision to build the controller as designed. It departs from SOP-004 section 7a, which notes improvements for after the first release; reason: the as-found controller failed twice in its power stage, and kc was already redesigning."
   - "UV out of rev A (kc, 2026-12-08: \"maybe worth just trying to get the non uv version working first, then get the uv modules in and do a bench test from violumas then try again with our custom board\"; then: \"maybe uv should be out of scope of this design. also analyze if its possible to fit 2 leds on one board. consider the heat waste. lets stick with the same wavelength first.\"). Rev A keeps the green LED; UV follows as a change."
+  - "Hub and LED modules (kc, 2026-12-08: \"maybe the better architecture is a 3rd pcb. so 2 led modules that are identical. then a 3rd one that branches off for the 2 fans and the 2 external sensors? i like that more i think\"; on an LED swap: \"i would want the led module to change completely but the phtooreactor to stay the same ... the board to board cables should not so the controller pcb does not change\"). This replaces the two-LED board with ribbon cables drawn earlier the same day."
+  - "Cooling fan on/off, stir fan with control and feedback (kc, 2026-12-08: \"the cooling fan can just be on off. we can modulate based on the temperature of the photoreactor ... mixing fan needs some control and feedbak\")."
+  - "Raspberry Pi Zero 2 W in place of the Pico (kc, 2026-12-08: \"i would also like to swap out the pico to a pi zero 2w so i can spin up a linux server\")."
+  - "Transmission unit in rev A (kc, 2026-12-08: \"this could be a separate config. reusing the pcb parts for a different setup\"; then: \"it can still be part of rev A\")."
+  - "One to four reactors per controller, in any mix of the two housings (kc, 2026-12-08: \"each controller should be able to run indepentently. either 1 up to 4\")."
 gates:                     # gates passed together share one actual date and approval
   - {gate: G0, target: null, actual: null, approval: null}   # targets not decided
   - {gate: G1, target: null, actual: null, approval: null}
