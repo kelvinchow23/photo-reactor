@@ -17,12 +17,19 @@ controller) is superseded and removed; it is in the git history (commit 7fb4559)
 |---|---|---|---|
 | Controller | `electrical/designs/controller/` | 120 x 78 mm | Schematic passes ERC (0). Placed, **not routed** |
 | Hub | `electrical/designs/hub/` | 38 x 48 mm | Schematic passes ERC (0). Placed, **not routed** |
-| LED module | `electrical/designs/led_module/` | 38 x 48 mm | Schematic passes ERC (2 intended warnings: the LEDs' thermal pads connect to nothing). Placed, **not routed** |
+| LED module | `electrical/designs/led_module/` | 38 x 48 mm | Schematic passes ERC (2 intended warnings: the LEDs' thermal pads connect to nothing). **Routed** (see below) |
 
-- **No board is routed.** The hub and the LED module share a mounting pattern that has not
-  been checked against the housing (section 9, item 1). Routing before that check would be
-  thrown away if the pattern moves. DRC on each board reports only unconnected items, plus on
-  the controller 12 courtyard overlaps that are intended: the logic chips sit under the Pi.
+- **The LED module is routed** (2026-12-08): DRC 0 errors, 0 unconnected; the routing audit
+  flags only two track corners that sit on pads and one ground via into the pours. The driver
+  was re-placed above the LEDs as the AL8860 layout asks (sense resistor at the chip, short
+  switch node). The LED loop is on the front; 12 V, dim and the thermistor cross on the back;
+  each LED's thermal pad has its own copper island on both sides joined by vias. Left to
+  tidy by hand: silkscreen references that overlap, and test pads and jumpers not yet marked
+  "exclude from BOM" on the board.
+- **The hub and the controller are placed, not routed.** kc, 2026-12-08: the housing is
+  designed around the boards, so the mounting pattern no longer holds routing back. DRC on
+  each reports only unconnected items, plus on the controller 12 courtyard overlaps that are
+  intended: the logic chips sit under the Pi.
 - Review files: `02_design/reviews/pcb_draft_2026-12-08_hub/` (schematic PDFs, top and bottom
   renders of each board).
 - Drafts for the G2 review. No project part number is allocated and nothing is ordered.
