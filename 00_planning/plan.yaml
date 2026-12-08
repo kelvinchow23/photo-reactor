@@ -5,18 +5,16 @@ origin: existing           # adopted design (SOP-004 section 7a); as found: 02_d
 qms_rev: "731bab2"         # the minimalQMS revision this project runs under; move to QMS-rev-A when tagged
 goal: >-
   Bring the photoreactor (custom controller and LED/fan PCBs, printed housing, Pico firmware)
-  under minimalQMS as revision A, with the controller power faults fixed and the LED boards and
-  housing made ready for UV LEDs: a package from which one controller and one reactor are built
+  under minimalQMS as revision A, with visible (green) LEDs: the controller power faults fixed,
+  two LEDs per LED board, and a package from which one controller and one reactor are built
   and pass bring-up without the original unit to copy from.
 scope:
   in:
-    - "Controller PCB reworked: fans held off when the controller is unpowered or not running, connections that survive plugging a reactor ribbon in, a reliable 5 V fan supply (as-found faults in docs/bench-results.md)"
-    - "Two configurations on one controller (02_design/design_notes.md): V, visible LEDs; U, ultraviolet LEDs. Which UV wavelengths rev A carries: not decided"
-    - "Controller sized for UV LEDs: LED channels up to 700 mA, supply and protection to match"
-    - "Sensing: LED board temperature, vial temperature, relative light reading"
-    - "Cooling that holds the LED boards and the vial below set limits at full power"
+    - "Controller PCB reworked: fans and LEDs held off when the controller is unpowered or not running, each port switched and current-limited so plugging or a short does no damage, all fans on 12 V so there is no 5 V fan supply (as-found faults: docs/bench-results.md, and the PCB review of 2026-11-21 summarized in 02_design/design_notes.md)"
+    - "LED board reworked: two green LEDs in series per board (same LED and wavelength), a temperature sensor, straight ribbon cables in and out"
+    - "LED channel parts rated for 700 mA, so a later LED board can use more current without a new controller"
+    - "Cooling that holds the LED boards below their temperature limit at full power"
     - "Viewing window to check that the stir bar turns (kc 2026-12-07)"
-    - "UV safety (configuration U): containment, interlock, materials in the light"
     - "Reactor (one per controller port, up to 4): housing from Fusion SDL4/RevB (base, tower 2, 8 mL insert, magnet carrier); two LED/fan boards; Wakefield 40 mm stir fan, 20 mm cooling fan; heat sinks, light pipes, magnets, fasteners"
     - "Harnesses W1 to W4 and the wiring guide"
     - "Bring-up test firmware (from rev_a_system_check.py), stored with its test procedure"
@@ -24,13 +22,14 @@ scope:
     - "Renaming as-found labels (SDL4-nnnn, Rev B, PR_RevB_*) to PHR part numbers in the design stage"
     - "Purchase records of the 2026-10-15 order, captured after the fact with a deviation note (SOP-005)"
   out:
-    - "The standalone bench test of Violumas modules with their own driver kits: an experiment apart from this product; its results are inputs"
+    - "UV LEDs (kc 2026-12-08): after rev A works, a standalone bench test of Violumas modules, then a UV LED board as a change (future improvements FI-001 to FI-004)"
+    - "Vial temperature and light-intensity sensing: future improvements FI-005, FI-006"
     - "Unattended operation and experiment software beyond the bring-up firmware: future improvements"
     - "The original 2024-25 AC-SDL4 photoreactor (breadboard Pico, camera): kept in the upstream remote, not rebuilt"
     - "Other Fusion designs in SDL4 (Photoreactor, Risa's Models, Antiquated, obsolete folders)"
   not_decided:
-    - "Open decisions 1 to 7 in 02_design/design_notes.md section 7: UV wavelengths in rev A, UV LED source, one or two LEDs per board, supply voltage, vial sizes, gripper pickup, viewing window"
-    - "Temperature and exposure limits (requirements REQ-009, 010, 012, 013)"
+    - "Open decisions in 02_design/design_notes.md section 9"
+    - "LED board temperature limit and cooling test duration (REQ-009, REQ-012)"
 make_buy:
   - {item: "controller PCB", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}
   - {item: "LED/fan board", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}
@@ -41,6 +40,7 @@ roles: roles.yaml
 done: "One controller and one reactor built from the package alone pass the bring-up test (SOP-007): every LED, fan and tach channel answers plausibly, and the fans stay off while the controller is unpowered. Anything asked or copied from the original unit is a finding against the package."
 decisions:
   - "Rev A includes the PCB power fixes and UV compatibility (kc, 2026-12-07: \"no we do all this in revA fix everything and inocroporate uv compatibility into it. unless its way too complicated which it might be tbh\"). This replaces kc's 2026-12-01 decision to build the controller as designed. It departs from SOP-004 section 7a, which notes improvements for after the first release; reason: the as-found controller failed twice in its power stage, and kc was already redesigning."
+  - "UV out of rev A (kc, 2026-12-08: \"maybe worth just trying to get the non uv version working first, then get the uv modules in and do a bench test from violumas then try again with our custom board\"; then: \"maybe uv should be out of scope of this design. also analyze if its possible to fit 2 leds on one board. consider the heat waste. lets stick with the same wavelength first.\"). Rev A keeps the green LED; UV follows as a change."
 gates:                     # gates passed together share one actual date and approval
   - {gate: G0, target: null, actual: null, approval: null}   # targets not decided
   - {gate: G1, target: null, actual: null, approval: null}

@@ -1,103 +1,74 @@
 # Requirements (SOP-004 section 5). Written in the requirements stage, reviewed at G1.
-# config: V = visible LEDs, U = ultraviolet LEDs (02_design/design_notes.md).
+# Rev A is the visible (green) photoreactor (plan.yaml decisions, kc 2026-12-08).
 # as_built: what is known of the as-found unit (docs/bench-results.md); "not known" = not yet shown.
 # TP-001 = bring-up test with the test firmware (procedure written in the design stage, A03).
 # "not decided" marks a number or choice kc has not made yet.
+# Withdrawn IDs, not reused: REQ-003 (folded into REQ-012), REQ-010 and REQ-011 (vial
+# temperature and light sensing, now FI-005 and FI-006), REQ-013 and REQ-014 (UV containment
+# and materials, now FI-003 and FI-004).
 - id: REQ-001
-  statement: "Illumination: on command, each of the two LED boards of a reactor switches on and off independently and dims by PWM."
-  config: [V, U]
-  source: as built
+  statement: "Illumination: each reactor has two LED boards, each with two green LEDs (520-530 nm). On command each board switches on and off and dims by PWM independently of the other."
+  source: "as built (one LED per board); kc 2026-12-08 (two LEDs per board, same wavelength)"
   verification: test
   verified_by: TP-001
-  as_built: "met on all four ports at 20% duty; low-end dimming threshold not characterized"
+  as_built: "one LED per board: met on all four ports at 20% duty; low-end dimming threshold not characterized"
 - id: REQ-002
   statement: "Stirring: on command the stir fan runs with tach feedback, and turns a magnetic stir bar in an 8 mL vial seated in the insert."
-  config: [V, U]
   source: as built
   verification: test
   verified_by: TP-001, with a vial and stir bar (test equipment)
   as_built: "fan and tach met; turning a stir bar in a vial not known"
 - id: REQ-004
-  statement: "Power: one controller on one supply runs four reactors with all fans and all LEDs at full command together, with the fan rail within 5 V +/- 5% under load."
-  config: [V, U]
-  source: "as built; kc 2026-12-07 (fix the power faults in rev A)"
+  statement: "Power: one controller on one 12 V supply runs four reactors with all fans and all LEDs at full command together. Every fan runs from the 12 V supply; there is no separate fan supply."
+  source: "as built; kc 2026-12-07 (fix the power faults; one supply, no 12 V to 5 V split for the fans)"
   verification: test
-  verified_by: TP-001 (all four reactors together), fan rail measured under load
-  as_built: "not met: two controllers had 5 V buck faults; the working unit runs with the buck removed and an external 5 V supply"
+  verified_by: "TP-001 (all four reactors at full command for 30 min; supply current and port voltages measured)"
+  as_built: "not met: two controllers had 5 V buck faults; the working unit runs with the buck removed and an external 5 V fan supply"
 - id: REQ-005
   statement: "Mounting: the reactor holds an 8 mL vial between its two LED boards and bolts to a 25 mm grid breadboard with two M6 screws. Other vial sizes through the insert, and pickup by a gripper: not decided."
-  config: [V, U]
   source: "as built; kc 2026-12-01"
   verification: inspection
   verified_by: build traveller (A04)
   as_built: "met for the breadboard; vial fit not known (outside diameter assumed 17 mm)"
 - id: REQ-006
-  statement: "Safe idle: with the supply applied and the Pico unpowered, not yet running, or reset, every fan and LED stays off."
-  config: [V, U]
+  statement: "Safe idle: with the supply applied and the Pico unpowered, not yet running, or reset, every fan and LED stays off and no reactor port carries power."
   source: "kc 2026-12-07 (fans spin with power and no controller)"
   verification: test
-  verified_by: TP-001 (supply applied before USB, and with the Pico held in reset)
+  verified_by: TP-001 (supply applied before USB, and with the Pico held in reset; port voltage measured)
   as_built: "not met: the fan supply is not switched and the fan PWM floats high when the Pico is unpowered"
 - id: REQ-007
-  statement: "Connection survival: plugging or unplugging a reactor ribbon cable with the supply applied damages neither the controller nor the LED boards."
-  config: [V, U]
+  statement: "Connection survival: plugging or unplugging a reactor cable with the supply applied, or a short circuit at a reactor, damages neither the controller nor the LED boards, and the other ports keep running."
   source: "kc 2026-12-07 (a ribbon plugged in with power on preceded the loss of 12 V on one controller)"
   verification: test
-  verified_by: "TP-001 (ribbon plugged and unplugged 10 times with the supply applied, then the full bring-up test)"
+  verified_by: "TP-001 (a port's cable plugged and unplugged 10 times with the port on; port output shorted to ground for 10 s; then the full bring-up test)"
   as_built: "not met: one controller lost 12 V after a ribbon was plugged in with power on"
 - id: REQ-008
-  statement: "LED current: each LED channel drives a constant current set at build, up to 700 mA, dimmable by PWM."
-  config: [V, U]
-  source: "kc 2026-12-07 (higher power, UV LEDs); Violumas quotation VL01081 (700 mA and 350 mA modules)"
-  verification: test
-  verified_by: TP-001 (LED current measured at full command)
-  as_built: "not met: 233 mA fixed; inductor and diode rated near 1 A"
+  statement: "LED current: each LED channel drives a constant current set at build (233 mA nominal for the green LEDs), dimmable by PWM. The channel parts are rated for at least 700 mA, so a later LED board can use more current without a new controller."
+  source: "kc 2026-12-07 (if we don't need to be conservative, bulk it up to future-proof for more power)"
+  verification: inspection, test
+  verified_by: "G2 review of part ratings; TP-001 (LED current measured at full command)"
+  as_built: "233 mA met; inductor and diode rated near 1 A"
 - id: REQ-009
-  statement: "LED board temperature: the temperature beside each LED is measured, and the controller switches that LED off above a set limit (limit not decided)."
-  config: [V, U]
-  source: "kc 2026-12-07"
+  statement: "LED board temperature: the temperature of each LED board is measured, and the firmware switches that board's LEDs off above a set limit (limit not decided; first estimate in 02_design/design_notes.md section 3)."
+  source: "kc 2026-12-07; kc 2026-12-08 (two LEDs per board, consider the heat)"
   verification: test
   verified_by: TP-001 (reading plausible at room temperature; cut-off shown with the limit set low)
   as_built: "not met: no temperature sensor"
-- id: REQ-010
-  statement: "Reaction temperature: the vial temperature is measured without touching the liquid and reported, so that the firmware can raise cooling or pause the LEDs above a set limit (limit not decided)."
-  config: [V, U]
-  source: "kc 2026-12-07"
-  verification: test
-  verified_by: TP-001 (reading within 2 C of a reference thermometer on a vial of water)
-  as_built: "not met: no temperature sensor"
-- id: REQ-011
-  statement: "Light feedback: each reactor gives a relative reading of the light at the LED's wavelength, enough to show an LED that has dimmed or failed. It is not a calibrated dose."
-  config: [V, U]
-  source: "kc 2026-12-07"
-  verification: test
-  verified_by: TP-001 (reading follows the PWM command; reads zero with the LEDs off)
-  as_built: "not met: no light sensor"
 - id: REQ-012
-  statement: "Cooling: with both LEDs at full current continuously at 25 C ambient, the LED board and the vial stay below their limits (limits and duration not decided)."
-  config: [V, U]
-  source: "kc 2026-12-07 (side fan not shown to do anything; UV LEDs run hotter)"
+  statement: "Cooling: with all LEDs at full current continuously at 25 C ambient, every LED board stays below its temperature limit, and the vial temperature rise is known (limit and duration not decided)."
+  source: "kc 2026-12-07 (side fan not shown to do anything; more heat with more LED power)"
   verification: test
-  verified_by: TP-001 (temperatures logged to steady state)
+  verified_by: "TP-001 (board temperatures logged to steady state; water in the vial measured with a thermometer)"
   as_built: "not known: bench tests ran for seconds; the side fan's effect was never measured"
-- id: REQ-013
-  statement: "UV containment: with the vial and cover in place no UV leaves the housing above the exposure limit (limit from the EHS office, not decided), and the LEDs cannot be switched on with the cover off, by a hardware interlock."
-  config: [U]
-  source: "kc 2026-12-07 (safety with UV LEDs; no stray light)"
-  verification: test
-  verified_by: "UV meter around the closed housing, the viewing window included; interlock opened with the LEDs commanded on"
-  as_built: "not met: open top around the vial, two light pipes, no interlock"
-- id: REQ-014
-  statement: "UV materials: every part in the light withstands the LED's wavelength: printed parts lined or of a suitable material, and the vial of borosilicate at 365 and 395 nm or quartz at 340 and 295 nm."
-  config: [U]
-  source: "kc 2026-12-07 (plastic degrades; quartz labware; foil suggested)"
-  verification: inspection
-  verified_by: "G2 review of the materials; inspection of a unit after a set exposure (duration not decided)"
-  as_built: "not met: black printed housing, polycarbonate light pipes"
 - id: REQ-015
-  statement: "Viewing: with the reactor closed, a person standing at the bench can see the vial and tell that the stir bar is turning, with the LEDs on or off. In configuration U the window passes no UV above the exposure limit (REQ-013)."
-  config: [V, U]
+  statement: "Viewing: with the reactor closed, a person standing at the bench can see the vial and tell that the stir bar is turning, with the LEDs on or off."
   source: "kc 2026-12-07 (a window to check that the fan and stirring work)"
   verification: test
-  verified_by: "TP-001 (stir bar seen turning and seen stopped, LEDs on and off); UV meter at the window under REQ-013"
+  verified_by: "TP-001 (stir bar seen turning and seen stopped, LEDs on and off)"
   as_built: "partly: the vial is seen from above through the open top; no window"
+- id: REQ-016
+  statement: "Cables: the controller connects to the first LED board, and the first LED board to the second, with straight ribbon cables that need no splicing or custom pin order."
+  source: "as built (custom 6-to-10 link harness spliced in-house; RISK-004)"
+  verification: inspection
+  verified_by: "G2 review of the cable BOM lines; build traveller (A04)"
+  as_built: "not met: the link between the two boards is a custom spliced harness"

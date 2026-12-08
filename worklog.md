@@ -77,3 +77,23 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **For the next review:** inventory lines marked "not identified".
 - **Time:** agent ~0.5 h on scope; human hands-on ~10-15 min on scope. Counted as product
   time, not qms: correct me if you see it differently.
+
+## 2026-12-08: design-agent (Claude Code) with kc
+- **Decided (kc):** UV is out of rev A; same wavelength first; look at two LEDs per board and
+  the heat. Carried: `future_improvements.csv` FI-001 to FI-007.
+- **Changed:** requirements, risks and plan for the visible-only scope. LED board redrawn: two
+  green LEDs in series, thermistor, 14-way straight-ribbon pinout; ERC, DRC and the routing
+  audit pass. Controller schematic redrawn: one 12 V rail, an eFuse per port (off by default,
+  1 A limit), 5 V supply for the Pico only, port expander, thermistor ADCs; ERC passes. The
+  controller PCB is placed, not routed. Design notes rewritten (heat, power budget, open
+  decisions in section 9). Review files in `02_design/reviews/pcb_draft_2026-12-08/`.
+- **Done ahead of the gate:** G0 is not approved yet; this is design-stage work drafted so
+  G0 to G2 can be reviewed in one pass (kc's way of working). No part number allocated,
+  nothing ordered.
+- **Blocked / unsure:** controller routing needs a person (or kc's approval to download an
+  autorouter); LCSC numbers missing on some parts; unconfirmed values listed in design notes
+  section 6; `electrical/automation/` tests still describe the as-found boards.
+- **For the next review:** design notes section 9, eight decisions with recommendations.
+- **Time:** agent about 5 h (research 1 h, LED board 1.5 h, controller 2 h, notes 0.5 h);
+  human hands-on about 15 to 25 min (scope and questions). Product time, activity design:
+  correct me if you see it differently.
