@@ -138,6 +138,25 @@ the adapter: the adapter is chosen again if that is ever built.
 - **Tach:** four Pi inputs, one per port.
 - **SD card** (RISK-018): the software side (read-only root) is not started.
 
+**Bring-up and protection parts** (kc, 2026-12-08: "all the small stuff thats easy to
+integrate i would do but dont overcomplicate things")
+
+- **5 V link (JP1), open as assembled.** The board is powered without the Pi, 5 V is checked
+  at TP2 (an LED shows it), and only then is JP1 bridged and the Pi fitted. Nothing clamps
+  5 V if the supply chip later fails shorted: a clamp that would save the Pi needs a crowbar
+  circuit, which was judged too much for this board.
+- **Port override (JP101 and so on), open as assembled.** Bridging it switches that port on
+  with no software, so a hub can be checked with a meter. The Pi must be plugged in: it
+  supplies the 3.3 V. Left open in use.
+- **ESD clamp on each port** (SRV05-4) on the tach, stir PWM and I2C lines at the connector.
+- **Test pads:** LED module: 12 V, ground, dim, thermistor, LED+ and LED-. Hub: 12 V, 3.3 V,
+  1.8 V, ground. Controller: 5 V before and after JP1, as well as the rails and ports.
+- **Bring-up order:** (1) controller alone, no Pi, on a bench supply limited to 0.2 A: 12 V
+  and 5 V at their test points; (2) bridge JP1, fit the Pi, check 3.3 V, all port LEDs off;
+  (3) one hub on one port, bridge that port's override: port LED on, 3.3 V and 1.8 V on the
+  hub; (4) open the override, run the software: I2C scan of that branch; (5) one LED module
+  at low dim, then the fans; (6) the remaining ports the same way.
+
 **12-wire cable, controller to hub**
 
 `1, 2 +12V; 3, 4 GND; 5 COOL_ON; 6 STIR_TACH; 7 STIR_PWM; 8 DIM_A; 9 DIM_B; 10 GND; 11 SDA;

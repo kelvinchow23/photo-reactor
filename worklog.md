@@ -112,6 +112,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   is not yet checked against the housing. The first draft of this morning (two-LED board,
   Pico controller) is removed. Design notes rewritten. Review files in
   `02_design/reviews/pcb_draft_2026-12-08_hub/`.
+- **Added later the same day (kc: "all the small stuff thats easy to integrate i would do but
+  dont overcomplicate things"):** 5 V link and LED, a port override jumper and an ESD clamp per
+  port, test pads on the hub and the LED module, a bring-up order in the design notes. kc: the
+  housing is designed around the boards, so the mounting pattern is no longer a blocker.
 - **Done ahead of the gate:** G0 is not approved yet; drafted so G0 to G2 can be reviewed in
   one pass. No project part number allocated, nothing ordered.
 - **Blocked / unsure:** the CAD was not reachable, so the housing fit is unchecked; Pico-Lock
