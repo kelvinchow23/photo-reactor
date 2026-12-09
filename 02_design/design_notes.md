@@ -483,13 +483,13 @@ holes (4x M3 at (6, 11), (36, 11), (6, 51), (36, 51): 30 x 40 mm) and the hub's 
 - **Front (faces the vial):** the two LEDs at (21, 25.5) and (21, 36.5), the thermistor between
   them at (21, 31), six test pads, three fiducials. Nothing else has height. The long runs
   (12 V, dimming, thermistor, the LED loop) are on the front.
-- **Back:** a kept-clear **heat-sink zone 30 x 30 mm**, x 6 to 36, y 14 to 44, between the
-  screw rows. Under it are two copper islands, one per LED, each joined to the LED's thermal
-  pad by 11 vias; no other part, track or via is in the zone.
+- **Back:** a kept-clear **heat-sink zone 30 x 30 mm**, x 6 to 36, y 15 to 45, between the
+  screw rows (1 mm from a 6 mm screw head at the top, 3 mm at the bottom). Under it are two copper islands, one per LED, each joined to the LED's thermal
+  pad by 20 vias (9 of them inside the pad); no other part, track or via is in the zone.
   - Above the zone: the cable header J1 at (25.3, 7.0), lying flat, mouth facing -x (toward
     the left edge seen from the front), so the cable leaves sideways across the back.
-  - Below the zone: the driver. R1 (12.6, 48.3), U1 (16.2, 48.3), D3 (19.8, 48.8), L1
-    (26.0, 49.9), C1 (18.4, 52.9), C2 (15.4, 45.6). The switch node is 7.4 mm of track; the
+  - Below the zone: the driver. R1 (12.6, 48.8), U1 (16.2, 48.8), D3 (19.8, 49.3), L1
+    (26.0, 50.4), C1 (18.4, 53.4), C2 (15.4, 46.1). The switch node is 7.4 mm of track; the
     100 nF capacitor is 1.8 mm from the supply pin and the 10 uF capacitor is at the diode.
   - Left strip (x under 6): the dimming filter R2, R3, C3 at x 3.0, y 38 to 45.6, and an
     **unfitted** two-pin fan header J2 (JST SH, 12 V and ground, on while the port is on)
@@ -526,3 +526,22 @@ footprint and chain against the LED datasheet p.8, the clear heat-sink zone and 
 clearances. Its one high finding is the cable (F-034, already open: the bought cable must be
 pin 1 to pin 4; a straight cable puts 12 V on the hub's thermistor input). New findings F-052
 to F-057; none is fixed yet. Also repeated: the cable from J1 passes the screw head (F-051).
+
+**After the sixth audit (kc: "Yes, fix them"), same day.** Changed on the layout only; the
+schematic is as audited.
+- F-052: the heat-sink zone is 1 mm lower (y 15 to 45) and the driver group 0.5 mm lower. The
+  zone is 1 mm from the upper screw heads, not the 2 mm recommended: the driver band has no
+  more room.
+- F-054: nine more vias per LED, inside the thermal pad in the cross between the paste
+  windows (0.3 mm holes). To ask the assembler whether they accept open vias in a pad.
+- F-055: the 12 V link to the 10 uF capacitor is 0.8 mm wide and about 9 mm shorter (it
+  leaves the trunk at y 51.5). It is still on the front through two vias: on the back the
+  filtered dimming track is in the way. Part done.
+- F-056: the zone is a rule area on the back (no track, pad or part) with a silkscreen
+  outline and "HEAT SINK ON INSULATING PAD". The pad itself goes on the part list.
+- F-057: no via within 0.2 mm of a pad; ground stitching added (every pour piece has at least
+  two vias, the driver's ground pocket has three); silkscreen text 1.0 mm, pin names at J1,
+  FAN and DNP at J2, crowded references hidden. Not done: net classes, part number on the
+  silkscreen, R2's supplier number (part-list time).
+- Checks: DRC 0 errors, 0 warnings, 0 unconnected, 0 parity. Route audit: no flags. Cable
+  check: unchanged, ok. A fresh audit of the changes follows (skill rule).

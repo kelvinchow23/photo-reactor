@@ -175,4 +175,6 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   back (design notes section 18, findings F-049 to F-051). Fifth hub audit recorded
   (F-041 to F-048). Open: fresh audit of the module, housing update. Product time, activity
   design: agent about 1.5 h, human about 10 min (my estimate from the messages).
+  Sixth audit (F-052 to F-057) and its layout fixes: agent about 45 min more, human about
+  5 min.
 
