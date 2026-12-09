@@ -15,7 +15,7 @@ controller) is superseded and removed; it is in the git history (commit 7fb4559)
 
 | Board | Folder | Size | State |
 |---|---|---|---|
-| Controller | `electrical/designs/controller/` | 120 x 78 mm | Schematic passes ERC (0). Placed, **not routed** |
+| Controller | `electrical/designs/controller/` | 120 x 78 mm, four layers | Schematic passes ERC (0). **Routed**: DRC 0 unconnected; 11 courtyard overlaps, all under the Pi (intended, exclusions to be written) |
 | Hub | `electrical/designs/hub/` | 42 x 55 mm, four layers | Schematic passes ERC (0). **Routed** (section 17) |
 | LED module | `electrical/designs/led_module/` | 42 x 55 mm, parts on both sides (section 18) | Schematic passes ERC (2 intended warnings: the LEDs' thermal pads connect to nothing). **Routed** (see below) |
 
@@ -593,3 +593,8 @@ cycles").** Audits 6 to 8 on this board: audit 6 found real, older problems (the
 was a schematic issue that two earlier schematic audits had missed); audit 7 mostly found
 faults in my fixes for audit 6; audit 8 found nothing above low. From here fixes are batched
 and audited once, at the end, with the other boards, before the fabrication outputs.
+
+**UV and the sink fan are out of scope (kc, 2026-12-09):** "forget about the fan on the uv
+leds that was just in case we needed more cooling. uv is out of scope anyway." The shroud is
+not widened for a fan. The unfitted fan header J2 stays on the module as drawn (it costs
+nothing unfitted); it is not on the part list.
