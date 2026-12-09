@@ -387,3 +387,23 @@ back to 55 and 40".
   sensor positions.
 - Not done from the same audit: ground vias beside the light sensor and its capacitor (the
   back of the board is occupied there), thermal copper at U1, fiducials, silkscreen.
+
+## 16. Hub: the extra length is all at the top, 2026-12-09
+
+Section 15's board (holes on 30 x 45 mm, light sensor on the board centre) did not fit the
+housing: the body is 58 mm high with the optical centre 26 mm above its bottom, on the base
+plate, and the stir fan is under the vial. The board reached 1.5 mm into the base plate
+(housing session's paper check). Lowering the optical centre in the housing is not possible
+without moving the vial away from the stir fan.
+
+Now: 38 x 55 mm, four layers. **The lower 48 mm is the old board**: holes 4x M3 on 30 x 40 mm
+at (4, 11), (34, 11), (4, 51), (34, 51), optical centre (19, 31), light sensor 2.5 mm above
+it at (19, 28.5), UV sensor position 2.5 mm below, notch 12 x 12 mm. The 7 mm is above: the
+fan terminals stay at the top edge and the can (centre (19, 17)) sits between them and the
+light sensor with 2.8 mm and 4.8 mm clear. The 12 V runs pass outside the upper holes'
+hardware. The hole pattern is the LED module's again, so REQ-020 stands as written.
+
+DRC 0 errors, 0 unconnected, 0 parity; route audit one flag (C10 4.5 mm from its pin, outside
+the can); connector and cable checks no flags. This supersedes section 15's dimensions.
+kc (same day): "in general the board seemed pretty tightly packed i wouldnt mind grwoing it
+bigger": width is open, asked of the housing.
