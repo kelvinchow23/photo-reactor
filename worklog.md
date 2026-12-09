@@ -158,3 +158,14 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   the schematic audit (design notes section 13), the layout audits, whether the LED module's
   connector moves to the back (housing session's question to kc). Product time, activity
   design: agent about 1.5 h, human about 10 to 15 min.
+
+- **Afternoon, hub again:** a fresh audit found the vial sensor's real can (10.2 mm) did not
+  fit the footprint I had used (my error); the hub was lengthened to 55 mm, first with new
+  holes (did not fit the housing), then with all the length at the top. Fourth independent
+  audit: no blocking finding, eight small ones. The housing session found the sensor would
+  sit above the liquid in a part-filled vial; kc: "it should be lower than middle". Hub
+  re-laid at 42 x 55 mm with the sensor below the optics and the audit's small fixes; Molex
+  header footprint checked against Molex's drawing (design notes section 17, findings F-023
+  to F-040). Open: fresh audit of this hub, then fabrication outputs. Product time, activity
+  design: agent about 3 h, human about 15 to 25 min (my estimate from the messages).
+

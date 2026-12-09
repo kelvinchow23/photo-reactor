@@ -16,7 +16,7 @@ controller) is superseded and removed; it is in the git history (commit 7fb4559)
 | Board | Folder | Size | State |
 |---|---|---|---|
 | Controller | `electrical/designs/controller/` | 120 x 78 mm | Schematic passes ERC (0). Placed, **not routed** |
-| Hub | `electrical/designs/hub/` | 38 x 48 mm | Schematic passes ERC (0). Placed, **not routed** |
+| Hub | `electrical/designs/hub/` | 42 x 55 mm, four layers | Schematic passes ERC (0). **Routed** (section 17) |
 | LED module | `electrical/designs/led_module/` | 38 x 48 mm | Schematic passes ERC (2 intended warnings: the LEDs' thermal pads connect to nothing). **Routed** (see below) |
 
 - **The LED module is routed** (2026-12-08): DRC 0 errors, 0 unconnected; the routing audit
@@ -184,7 +184,7 @@ Changed on 2026-12-09 after the independent review (section 12).
 
 ## 6. Hub
 
-38 x 48 mm, parts on both sides. The front faces the vial and carries only the sensors; the
+(Size and sensor positions are superseded by section 17: 42 x 55 mm.) 38 x 48 mm, parts on both sides. The front faces the vial and carries only the sensors; the
 back carries the connectors and everything else. A 12 x 12 mm notch in the lower edge leaves
 room for the viewing window (REQ-015).
 
@@ -407,3 +407,51 @@ DRC 0 errors, 0 unconnected, 0 parity; route audit one flag (C10 4.5 mm from its
 the can); connector and cable checks no flags. This supersedes section 15's dimensions.
 kc (same day): "in general the board seemed pretty tightly packed i wouldnt mind grwoing it
 bigger": width is open, asked of the housing.
+
+## 17. Hub: vial sensor below the optics, 42 mm wide, 2026-12-09
+
+**Why.** The housing session's paper check (F-039): with the can above the light sensor it
+sat about 30 mm above the vial's inside bottom, and in a part-filled vial it would read glass,
+not liquid. kc: "thats a good idea to consider it should be lower than middle. lets say 1/3
+of the way down?". The exact third is where the light sensor is (the optical centre is about
+16 mm above the vial's inside bottom, housing session's figure), so the can is directly below
+the optics: about 9.5 mm above the vial's inside bottom. The housing session checked this
+position on paper: it fits the current body and vial insert unchanged. kc had also offered a
+larger board ("i wouldnt mind grwoing it bigger"); the housing allows up to 43 mm.
+
+**Now: 42 x 55 mm, four layers** (inner 1 ground, inner 2 3.3 V). Origin top left, y down.
+- Holes 4x M3 on 30 x 40 mm at (6, 11), (36, 11), (6, 51), (36, 51): the LED module's pattern
+  (REQ-020 stands). Notch x 15 to 27, y 43 to 55.
+- Optical centre (21, 31). Light sensor U4 at (21, 28.5), 2.5 mm above it, as before.
+- Vial sensor U5: can centre (21, 37.5), 6.5 mm below the optical centre. Real can outline
+  (10.2 mm), no copper and no via on the front under it, 2.35 mm to the light sensor.
+- UV sensor position U6 (not fitted): (21, 22.0), 9 mm above the optical centre. It had to
+  leave the place below the optics. Not judged for a fitted UV sensor (F-040).
+- 1.8 V regulator U2 and its capacitors moved to the right of the sensor's pins; the 3.3 V
+  bus tracks on the back are gone (the plane carries 3.3 V), each part has its own via.
+- Width: the left connector J1 stays on its edge (3.8, 31), the right connectors moved out
+  4 mm (J2 (38.2, 20.9), J6 (38.6, 31), J3 (38.2, 41.1)), everything else 2 mm. Fan terminals
+  J4 (12.9, 2.6), J5 (26.5, 2.6).
+
+**Small fixes from the audit of the 38 x 55 mm board** (kc: "and fix all small changes"):
+tab mark and TAB label for the can (F-031); pin 1's front pad round, 1.2 mm (F-032); fan
+terminal poles labelled G + T P and + - (F-033); 12 V on the front 0.8 mm wide, two vias at
+each LED-module 12 V pin (F-035); the router is now shown its vias 0.4 mm larger, so no via
+ends closer than 0.2 mm to a pad (F-036); three fiducials each side (F-037).
+Not done: a ground via beside C9 (no room on the back; U4's ground is 5 mm of track to its
+via), silkscreen tidy-up (55 warnings, labels over pads), fabricator rule file.
+
+**Molex Pico-Lock header footprint, checked against the manufacturer's drawing** (kc: "we
+should absolutely look at the molex drwaing before we proceed"; F-038). Molex 5040500000-SD
+rev B, sheets 4 and 5 (even circuit sizes), read on molex.com: pads 0.6 x 1.0 mm on 1.5 mm
+pitch, span 16.5 mm (12-way) and 4.5 mm (4-way); nail pads 1.25 x 1.8 mm, inner edge 1.68 mm
+from the end pad's edge, centre 5.19 mm from the signal row; body 21.75 (9.75) x 6.1 x 2 mm;
+circuit 1 at the same end. The KiCad footprints used on all three boards agree on every one of
+these. Mated length 8.15 mm from the header's back: the plug stands about 2 mm out of the
+header's mouth before the wires. Not checked against a drawing: U1, U2, Q1, D1 packages.
+
+**Checks.** DRC 0 errors, 0 unconnected, 0 parity (56 silkscreen warnings and the edited U5
+footprint). Route audit: one acute corner, two router tracks leaving U5's pin 2 pad. No via
+under the can or within 0.2 mm of a pad. Connector check: no flags. Cable check: reversed
+cable ok on all three links. A fresh independent audit of this board is the next step
+(skill rule: a change after an audit is audited again).
