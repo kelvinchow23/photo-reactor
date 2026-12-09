@@ -169,3 +169,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   to F-040). Open: fresh audit of this hub, then fabrication outputs. Product time, activity
   design: agent about 3 h, human about 15 to 25 min (my estimate from the messages).
 
+- **Evening, LED module:** kc pointed out the module had been made single-sided, which was
+  never the plan. Re-laid on the hub's outline (42 x 55 mm): LEDs and thermistor on the
+  front; connector, driver, a 30 x 30 mm heat-sink zone and an unfitted fan header on the
+  back (design notes section 18, findings F-049 to F-051). Fifth hub audit recorded
+  (F-041 to F-048). Open: fresh audit of the module, housing update. Product time, activity
+  design: agent about 1.5 h, human about 10 min (my estimate from the messages).
+

@@ -17,7 +17,7 @@ controller) is superseded and removed; it is in the git history (commit 7fb4559)
 |---|---|---|---|
 | Controller | `electrical/designs/controller/` | 120 x 78 mm | Schematic passes ERC (0). Placed, **not routed** |
 | Hub | `electrical/designs/hub/` | 42 x 55 mm, four layers | Schematic passes ERC (0). **Routed** (section 17) |
-| LED module | `electrical/designs/led_module/` | 38 x 48 mm | Schematic passes ERC (2 intended warnings: the LEDs' thermal pads connect to nothing). **Routed** (see below) |
+| LED module | `electrical/designs/led_module/` | 42 x 55 mm, parts on both sides (section 18) | Schematic passes ERC (2 intended warnings: the LEDs' thermal pads connect to nothing). **Routed** (see below) |
 
 - **The LED module is routed** (2026-12-08): DRC 0 errors, 0 unconnected; the routing audit
   flags only two track corners that sit on pads and one ground via into the pours. The driver
@@ -85,13 +85,15 @@ LED: XINGLIGHT XL-HD6070UGC-A2-BD, green, 520 to 530 nm. Limits (p.3): 350 mA, 1
   (unconfirmed) and 5 to 10 C across the board and the pad: 80 to 85 C in a 25 C room, against
   the 120 C limit.
 - **New on the module:** the driver, inductor and diode add about 0.15 W on the LED side. All
-  parts are on the front so the back is flat for the heat sink.
+  parts are on the front so the back is flat for the heat sink. (Superseded by section 18: only
+  the LEDs and the thermistor are on the front.)
 - **First estimate for the cut-off (REQ-009):** LEDs off at 75 C at the thermistor, which sits
   between the two LEDs. The cooling test (REQ-012) sets the number.
 - **Consequences:** housing in ASA (RISK-015). The heat sink sits on copper that may be live
   (the LED's thermal pad connection is not stated), so the pad under it is insulating.
 - **Reflow:** the LED allows one reflow at 220 C for 6 s (p.3). The module is single-sided,
-  which the as-found board was not.
+  which the as-found board was not. (Superseded by section 18: parts on both sides, LED side
+  soldered last.)
 
 ## 5. Controller
 
@@ -467,3 +469,52 @@ Its plug arithmetic (F-042): the header mouths are 1.5 mm inside the board edge 
 stands 2.05 mm out of the mouth, so each plug's body ends about 0.55 mm outside the board
 edge, before the wires. The housing session has 12 mm from the board edge to the shroud wall
 on paper; plugs and cables are not in its model.
+## 18. LED module: hub outline, parts on both sides, room for a heat sink, 2026-12-09
+
+**Why.** kc: the plan was always LEDs and thermistor on one side and the connector on the
+other; "we still need room for a large heat sink on the back. heat sink + maybe a cooling fan
+on it for the uv ones"; "housing and hub should be same footprint". The single-sided 38 x 48 mm
+board (section 4) was my change and is withdrawn.
+
+**What it is now.** 42 x 55 mm, two layers, the hub's outline without its notch, the hub's
+holes (4x M3 at (6, 11), (36, 11), (6, 51), (36, 51): 30 x 40 mm) and the hub's optical centre
+(21, 31). Origin top-left, y down, seen from the front.
+
+- **Front (faces the vial):** the two LEDs at (21, 25.5) and (21, 36.5), the thermistor between
+  them at (21, 31), six test pads, three fiducials. Nothing else has height. The long runs
+  (12 V, dimming, thermistor, the LED loop) are on the front.
+- **Back:** a kept-clear **heat-sink zone 30 x 30 mm**, x 6 to 36, y 14 to 44, between the
+  screw rows. Under it are two copper islands, one per LED, each joined to the LED's thermal
+  pad by 11 vias; no other part, track or via is in the zone.
+  - Above the zone: the cable header J1 at (25.3, 7.0), lying flat, mouth facing -x (toward
+    the left edge seen from the front), so the cable leaves sideways across the back.
+  - Below the zone: the driver. R1 (12.6, 48.3), U1 (16.2, 48.3), D3 (19.8, 48.8), L1
+    (26.0, 49.9), C1 (18.4, 52.9), C2 (15.4, 45.6). The switch node is 7.4 mm of track; the
+    100 nF capacitor is 1.8 mm from the supply pin and the 10 uF capacitor is at the diode.
+  - Left strip (x under 6): the dimming filter R2, R3, C3 at x 3.0, y 38 to 45.6, and an
+    **unfitted** two-pin fan header J2 (JST SH, 12 V and ground, on while the port is on)
+    at (3.0, 24.5), for a fan on the heat sink of a UV module.
+- **Green (rev A):** two LEDs in series, as before. **UV (later):** one LED on the optical
+  centre; it needs its own layout of the front, on the same outline, holes, header and driver.
+
+**Heat sink.** The 21 x 21 x 6 mm sink of section 4 still fits; the zone takes up to
+30 x 30 mm. Which sink is fitted, and whether a UV module needs the fan, is not decided here:
+the estimates (my own, not from a datasheet) are about 2 W of heat for a 365 nm LED and about
+3.7 W for a 285 nm one, against 1.53 W for the two green LEDs.
+
+**Assembly.** Parts are now on both sides. The LED allows one reflow (220 C for 6 s), so the
+LED side is soldered last, or the back is the assembler's first side. To confirm with the
+assembler when the order is prepared.
+
+**Checks.** DRC: 0 errors, 0 unconnected, 0 parity (12 silkscreen warnings: reference text
+over neighbours in the driver group and at the thermistor). ERC: the same 2 intended warnings.
+Route audit: no flags. Cable check, hub J2 or J3 to module J1 with the reversed cable: every
+pin meets its counterpart (straight cable: danger, F-034). Connector check: J1 and J2 face
+into the board, which is intended; the cable crosses the back above the heat sink.
+
+**Open.**
+- The housing: the module is now the hub's size, so one face pattern serves both. A sink with
+  a fan (17 to 20 mm deep) needs the shroud wider; the housing session has the numbers.
+- J1's cable passes the head of the screw at (6, 11) on its way to the left edge; to check in
+  the housing model with the plug.
+- A fresh independent audit of this board (skill rule).
