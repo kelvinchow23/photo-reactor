@@ -338,3 +338,27 @@ watchdog. The layout audit had not reported when this was written.
 
 Sections 1, 3, 6 and 9 named an old hub connector order and two old part names (DMP3013SFV,
 AL8860); corrected on 2026-12-09 to match the schematics (DMP3018SFV, AL8861WT-7).
+
+## 14. Audit of the four-layer hub, 2026-12-09: the vial sensor does not fit as drawn
+
+A fresh reviewer audited the four-layer hub. Planes, current paths, connectors and fabricator
+limits were found sound. One finding blocks the hub order:
+
+- **U5, the vial temperature sensor (MLX90614ESF-BCC), is bigger than its footprint.** The
+  35-degree version has a 10.2 mm cap, 8.1 mm high (Melexis datasheet rev 021, figure 42); the
+  9.12 mm can in figure 41 is the 90-degree version. The footprint is a generic TO-39 drawn
+  at 8.5 mm. This is the design agent's error: the footprint was not checked against the
+  package drawing of the exact version.
+- With the real can there is 0.31 mm to C10, 0.45 mm to the light sensor and 0.23 mm to the
+  solder joint of the fan terminal's PWM pin. The can is ground. Tracks and vias run on the
+  front under it.
+- The can also stands 8.1 mm tall 2 mm from the light sensor's window.
+
+Not changed yet. At 38 x 48 mm the sensor column (terminal, U5, U4, the unfitted UV sensor
+position, the ADC) has no spare length, so making room is a choice for kc: a slightly longer
+board, giving up the unfitted UV sensor position, or the 90-degree version of the sensor.
+The other findings of this audit are in `reviews/findings.csv` (F-023 to F-030).
+
+How the route audit was run: with the critical nets named (`--critical`), which reports no
+flags. Run with no options it also lists the 0.2 to 0.4 mm stubs into fine-pitch pads on
+3.3 V and ground, and two vias into the planes.
