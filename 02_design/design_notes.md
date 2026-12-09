@@ -450,8 +450,20 @@ circuit 1 at the same end. The KiCad footprints used on all three boards agree o
 these. Mated length 8.15 mm from the header's back: the plug stands about 2 mm out of the
 header's mouth before the wires. Not checked against a drawing: U1, U2, Q1, D1 packages.
 
-**Checks.** DRC 0 errors, 0 unconnected, 0 parity (56 silkscreen warnings and the edited U5
+**Checks.** DRC 0 errors, 0 unconnected, 0 parity (48 silkscreen warnings and the edited U5
 footprint). Route audit: one acute corner, two router tracks leaving U5's pin 2 pad. No via
 under the can or within 0.2 mm of a pad. Connector check: no flags. Cable check: reversed
 cable ok on all three links. A fresh independent audit of this board is the next step
 (skill rule: a change after an audit is audited again).
+
+**Fifth independent audit (fresh agent, this board at 370fcfe): nothing critical or high.**
+It opened the Melexis, Phoenix, ams, Torex, Holtek and AOS documents and confirmed the can
+area (no via or front track inside it), U5's pin order and tab side, both planes, the 12 V
+path (about 2 A at 10 C rise against 1.3 A), the regulators' capacitors and the pinouts of
+the moved parts. Findings F-041 to F-048. One was fixed afterwards, on the silkscreen only
+(no copper changed, so no re-audit): the fan pole labels were hidden under reference text;
+the references of J4, J5, C1, D1, R1, R2 are now hidden and the labels are 1.0 mm.
+Its plug arithmetic (F-042): the header mouths are 1.5 mm inside the board edge and the plug
+stands 2.05 mm out of the mouth, so each plug's body ends about 0.55 mm outside the board
+edge, before the wires. The housing session has 12 mm from the board edge to the shroud wall
+on paper; plugs and cables are not in its model.
