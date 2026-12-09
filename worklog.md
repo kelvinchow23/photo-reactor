@@ -178,3 +178,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Sixth audit (F-052 to F-057) and its layout fixes: agent about 45 min more, human about
   5 min.
 
+
+- **Evening, QMS:** the project moved from the pre-release template (731bab2) to minimalQMS
+  1.0.0 (QMS-rev-A) with `copier update`, before G0: lifecycle tracker (`tools/lifecycle.py`),
+  current forms, README in the template's structure (kc: "i still want the lifecycle tracker
+  and all these documents immediately even as im designing this"). qms time: agent about
+  30 min, human about 2 min.
