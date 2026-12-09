@@ -539,9 +539,16 @@ schematic is as audited.
   filtered dimming track is in the way. Part done.
 - F-056: the zone is a rule area on the back (no track, pad or part) with a silkscreen
   outline and "HEAT SINK ON INSULATING PAD". The pad itself goes on the part list.
-- F-057: no via within 0.2 mm of a pad; ground stitching added (every pour piece has at least
-  two vias, the driver's ground pocket has three); silkscreen text 1.0 mm, pin names at J1,
+- F-057: no via within 0.2 mm of a pad; ground stitching added (my claim here that the driver's ground pocket has three vias to the
+  rest of ground was wrong: the seventh audit found only one of them reaches it, F-059); silkscreen text 1.0 mm, pin names at J1,
   FAN and DNP at J2, crowded references hidden. Not done: net classes, part number on the
   silkscreen, R2's supplier number (part-list time).
 - Checks: DRC 0 errors, 0 warnings, 0 unconnected, 0 parity. Route audit: no flags. Cable
   check: unchanged, ok. A fresh audit of the changes follows (skill rule).
+
+**Seventh independent audit (fresh agent, the changes at c853002): nothing critical.** It
+confirmed the zone and its rule area, the via counts and spacings, that no via is within
+0.4 mm of another part's pad, the LED chain, and judged the 12 V link to C1 acceptable (it
+carries only inductor current; the switching loop is on the back). New findings F-058 to
+F-060, not fixed: the high one is that four in-pad vias per LED touch the paste and will take
+solder from the joint.
