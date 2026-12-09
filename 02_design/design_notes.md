@@ -572,3 +572,24 @@ the paste, the new ground track and via (four vias now join the driver's ground 
 pour), no copper between the islands, and that nothing else moved; DRC 0 errors, 0
 unconnected, 0 parity. Two low notes, no change made: the centre in-pad via is 0.12 mm from
 the paste corners, and the new ground track is 0.25 mm from U1 pins 4 and 5.
+
+**Inductor 330 uH in place of 68 uH (F-053; kc: "sure change inductor"), same day.** The
+driver switches when the LED current has moved 13 % either side of its set value, so its
+on-time shrinks as the current is dimmed. With 68 uH the on-time is about 0.8 us at 233 mA
+and falls under the chip's 500 ns minimum below about 63 % (my arithmetic from the datasheet
+equations p.12; the audit said about 75 %, counting the 1 MHz limit). With 330 uH it is about
+3.8 us at full current (about 150 kHz) and stays above 500 ns down to about 13 %, which is
+where the dimming input's dead band begins (section 12).
+- Part: Changjiang FNR8040S331MT, the same series and footprint as before; the supplier
+  listing gives 1.156 ohm and 700 / 750 mA (which of the two is the saturation current is not
+  labelled; the peak here is about 0.26 A). To read from the manufacturer's datasheet at
+  part-list time.
+- Loss in the inductor rises to about 0.06 W.
+- Only the value changed: tracks, vias and footprints are identical to the audited board
+  (compared by script), so no further audit was run. DRC 0 errors, 0 unconnected, 0 parity.
+
+**How audits are run from here (kc: "at some point we gotta stop going through these
+cycles").** Audits 6 to 8 on this board: audit 6 found real, older problems (the inductor
+was a schematic issue that two earlier schematic audits had missed); audit 7 mostly found
+faults in my fixes for audit 6; audit 8 found nothing above low. From here fixes are batched
+and audited once, at the end, with the other boards, before the fabrication outputs.
