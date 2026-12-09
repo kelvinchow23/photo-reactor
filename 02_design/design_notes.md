@@ -21,7 +21,7 @@ controller) is superseded and removed; it is in the git history (commit 7fb4559)
 
 - **The LED module is routed** (2026-12-08): DRC 0 errors, 0 unconnected; the routing audit
   flags only two track corners that sit on pads and one ground via into the pours. The driver
-  was re-placed above the LEDs as the AL8860 layout asks (sense resistor at the chip, short
+  was re-placed above the LEDs as the AL8861 layout asks (sense resistor at the chip, short
   switch node). The LED loop is on the front; 12 V, dim and the thermistor cross on the back;
   each LED's thermal pad has its own copper island on both sides joined by vias. Left to
   tidy by hand: silkscreen references that overlap, and test pads and jumpers not yet marked
@@ -67,7 +67,7 @@ controller) is superseded and removed; it is in the git history (commit 7fb4559)
 | Damage on live plugging | 12 V and signal pins mate together; with ground late, current returns through signal pins | Plausible | Port switched and limited; every signal line has series resistance; the Pi is behind the PWM chip and the I2C switch, not on the cable |
 | 5 V buck failures | TPS563200 (17 V rating) behind a clamp that limits near 26 V; fans and the Pico on one rail | Plausible | Fans on 12 V; AP63205 (32 V rating) feeds the Pi only |
 | Input fuse | 2 A hold against about 2.2 A at full command | Limit | 5 A hold; part to choose |
-| Reverse-polarity FET | SOT-23 part carrying the whole input current | Limit | Larger package (DMP3013SFV), same circuit |
+| Reverse-polarity FET | SOT-23 part carrying the whole input current | Limit | Larger package (DMP3018SFV), same circuit |
 | Custom link harness | Spliced 6-to-10 harness between boards (RISK-004) | Confirmed | Bought cables only |
 | No test points | Rails could not be probed | Confirmed | Test points on every rail and each port |
 
@@ -201,7 +201,7 @@ room for the viewing window (REQ-015).
   terminals, switched by a FET with a diode across the fan.
 - **Supplies:** 3.3 V (HT7533-1) and 1.8 V (XC6206) from the port's 12 V; about 15 mA.
 - **Qwiic socket** on the hub's bus, for a later sensor.
-- **LED module connectors** A and B: `1 +12V, 2 GND, 3 DIM, 4 NTC`.
+- **LED module connectors** A and B: `1 NTC, 2 DIM, 3 GND, 4 +12V` on the hub (the mirror of the module, section 5).
 
 ## 7. Detector position (transmission unit)
 
@@ -239,7 +239,7 @@ assembler stock on 2026-12-08 for the AS7341, PCA9685, TCA9546A and both Pico-Lo
    current rating, and the `LCSC` field on several resistors, diodes and the FET.
 7. **OTS part numbers** (`PN` field): allocated once kc accepts the part list.
 8. **Bench checks:** stir fan at 1.5 kHz PWM; the LED's thermal pad (isolated or not); the
-   AL8860 control pin held off; each fan at 0% PWM.
+   AL8861 control pin held off; each fan at 0% PWM.
 9. **Software:** the firmware in `firmware/` is the Pico's. Nothing is written for the Pi.
 10. **The automation tests** in `electrical/automation/` and the outputs in
     `electrical/outputs/` describe the as-found boards.
@@ -336,5 +336,5 @@ to measure on the chosen fan (medium); USB on either Pi socket back-feeds the 5 
 to widen); thermistor reading not ratiometric; hub I2C pull-ups 4k7 to 10k; a software
 watchdog. The layout audit had not reported when this was written.
 
-Sections 3, 5 and 6 above still name the old hub connector order and two old part names
-(DMP3013SFV is DMP3018SFV; AL8860 is AL8861WT-7): the schematics are right.
+Sections 1, 3, 6 and 9 named an old hub connector order and two old part names (DMP3013SFV,
+AL8860); corrected on 2026-12-09 to match the schematics (DMP3018SFV, AL8861WT-7).

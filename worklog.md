@@ -149,3 +149,12 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   agent time on the KiCad skill and branch clean-up: qms time. Correct me if you see it
   differently.
 
+- **Later the same day:** connector-direction and cable pin-order checks written and added to
+  the KiCad skill (qms time, about 40 min agent). Second independent schematic audit: no
+  blocking finding; Molex's 12-way and 4-way drawings confirm the reversed cable. kc: D2 stays
+  ("lets just not make that mistake"); hub to four layers at the same size ("do the same for
+  the hub. same size"); housing with four columns and no cuts (passed to the housing session).
+  Hub re-routed on four layers and a fresh layout audit of it started. Open: six findings of
+  the schematic audit (design notes section 13), the layout audits, whether the LED module's
+  connector moves to the back (housing session's question to kc). Product time, activity
+  design: agent about 1.5 h, human about 10 to 15 min.
