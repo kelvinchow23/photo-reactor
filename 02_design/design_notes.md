@@ -362,3 +362,28 @@ The other findings of this audit are in `reviews/findings.csv` (F-023 to F-030).
 How the route audit was run: with the critical nets named (`--critical`), which reports no
 flags. Run with no options it also lists the 0.2 to 0.4 mm stubs into fine-pitch pads on
 3.3 V and ground, and two vias into the planes.
+
+## 15. Hub lengthened to 38 x 55 mm, 2026-12-09
+
+kc, on making room for the vial sensor's real can: "sure do it. we can increase width slightly
+too if it helps make it a nice number like 40 and spread it out a bit. almost tempted to go
+back to 55 and 40".
+
+- **Board 38 x 55 mm, four layers, holes 4x M3 on 30 x 45 mm.** The width stays 38 mm: the
+  width was not what was short, and the connectors on both side edges would all have had to be
+  re-drawn for 40 mm. Decided by the agent; kc may still ask for 40.
+- The fan terminals and the parts under them stay at the top edge. Everything else is 6 mm
+  lower. The notch is still 12 mm wide and now 13 mm deep.
+- **U5** has the real can outline (10.2 mm) and a courtyard 0.5 mm larger. Centre (19, 17).
+  Clear of the fan terminal's solder joints by 2.8 mm, of C10 by 1.4 mm, of the light sensor
+  by more than 3 mm. No track or via on the front under the can. C10 is 4.5 mm from the pin
+  because it has to sit outside the can; it has its own via to each plane.
+- **Light sensor U4 is on the board's centre, (19, 27.5).** The UV sensor position is kept.
+- DRC 0 errors, 0 unconnected, 0 parity; route audit (critical nets named): one flag, C10's
+  distance, reason above; connector check no flags; cable check as before.
+- **Consequences:** the hub and the LED module (38 x 48 mm, holes 30 x 40 mm) no longer share
+  an outline or hole pattern, which REQ-020 and the hub's sheet note said they did. The
+  requirement is to be reworded at the review. The housing gets the new outline, holes and
+  sensor positions.
+- Not done from the same audit: ground vias beside the light sensor and its capacitor (the
+  back of the board is occupied there), thermal copper at U1, fiducials, silkscreen.
