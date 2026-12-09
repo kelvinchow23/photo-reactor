@@ -310,3 +310,31 @@ temperature in the housing.
 
 A second audit, of the fixes, by two more fresh reviewers was started on 2026-12-09. Its
 findings are added here when it reports.
+
+## 13. After the second schematic audit, 2026-12-09
+
+A second fresh reviewer read the three schematics after the fixes. Nothing found that stops the
+unit working on a 12 V adapter. It opened Molex's drawings 151321200 (12-way) and 151320400
+(4-way): both are wired pin 1 to pin N, as the boards assume. The 12-way chart has a typing
+error (two entries read 10), so one cable is still checked with a meter before ordering.
+
+Decided by kc:
+
+- **Input diode D2 stays a 16 V part.** The reviewer's finding: on a 19 to 24 V adapter it
+  conducts continuously and fails. kc: "cant we just not plug in over 12v? lets just not make
+  that mistake." The rule is 12 V only; label the jack.
+- **Hub: four layers, same 38 x 48 mm outline** (kc: "do the same for the hub. same size").
+  Inner layer 1 is a ground plane and inner layer 2 a 3.3 V plane, both in one piece; signals
+  and 12 V on the outer layers. The 11 stitching vias are gone: the plane does their job.
+  DRC 0 errors, 0 unconnected, 0 parity; route audit, connector check and cable check with
+  no flags.
+- **Controller: four layers accepted** (kc: "sure thats fine").
+
+Open, from the same audit, not yet accepted or rejected: series resistors in the I2C lines to
+the cable and the ESD part's supply pin (medium); the stir fan's PWM low level through 1.1k,
+to measure on the chosen fan (medium); USB on either Pi socket back-feeds the 5 V buck (rule
+to widen); thermistor reading not ratiometric; hub I2C pull-ups 4k7 to 10k; a software
+watchdog. The layout audit had not reported when this was written.
+
+Sections 3, 5 and 6 above still name the old hub connector order and two old part names
+(DMP3013SFV is DMP3018SFV; AL8860 is AL8861WT-7): the schematics are right.
