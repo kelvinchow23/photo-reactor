@@ -2,7 +2,7 @@
 involvement: agent-driven   # G0+G1+G2 in one approval of the build package, then G3+G4 (SOP-004 section 3a)
 product: null              # top assembly part number (PHR-A-nnnn), allocated in the design stage
 origin: existing           # adopted design (SOP-004 section 7a); as found: 02_design/as_found/ and git tag as-found
-qms_rev: "731bab2"         # the minimalQMS revision this project runs under; move to QMS-rev-A when tagged
+qms_rev: "1.0.0"           # the minimalQMS release this project runs under (1.0.0 is QMS-rev-A); moved from 731bab2 on 2026-12-09, before G0
 goal: >-
   Bring the photoreactor under minimalQMS as revision A, with visible (green) LEDs, redesigned
   as one controller (Raspberry Pi Zero 2 W) that runs one to four reactors, each reactor one
@@ -10,6 +10,11 @@ goal: >-
   housings: the photoreactor and a transmission (light through the vial) unit. The package is
   one from which a controller and a reactor are built and pass bring-up without the original
   unit to copy from.
+problem: >-                # what problem it solves, and for whom (G0); draft, for the G0 review
+  The as-found photoreactor cannot be rebuilt from its files and has faults found on the bench
+  (docs/bench-results.md). The self-driving-lab scientists need a photoreactor that can be built
+  again from its package and that runs one to four reactors from one controller.
+addresses: []              # after the first release: the ECRs in work, by ID
 scope:
   in:
     - "Controller PCB: Raspberry Pi Zero 2 W on a 40-pin header; four identical reactor ports on one board edge, each switched and current-limited, off when the Pi is unpowered, booting or not running; one 12 V supply and no separate fan supply (as-found faults: docs/bench-results.md, and the PCB review of 2026-11-21 summarized in 02_design/design_notes.md)"
@@ -58,3 +63,6 @@ gates:                     # gates passed together share one actual date and app
   - {gate: G3, target: null, actual: null, approval: null}
   - {gate: G4, target: null, actual: null, approval: null}
 skipped_gates: []
+items: [hardware, software]  # the boards and housings; the bring-up test firmware (SOP-004 section 5)
+releases: [hardware]         # the firmware is bring-up test software, stored with its test procedure; draft, for the G0 review
+next: []                     # written at G4: what comes next, in plain sentences (SOP-004 section 10a)
