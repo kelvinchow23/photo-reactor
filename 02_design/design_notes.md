@@ -518,3 +518,11 @@ into the board, which is intended; the cable crosses the back above the heat sin
 - J1's cable passes the head of the screw at (6, 11) on its way to the left edge; to check in
   the housing model with the plug.
 - A fresh independent audit of this board (skill rule).
+
+**Sixth independent audit (fresh agent, this board at 2ba1c47): nothing critical.** It opened
+the AL8861 datasheet and confirmed the chip's pinout, the sense resistor (233 mA), the dimming
+divider (2.48 V at 3.3 V in, LEDs off with the input open), the diode's direction, the LED
+footprint and chain against the LED datasheet p.8, the clear heat-sink zone and the copper
+clearances. Its one high finding is the cable (F-034, already open: the bought cable must be
+pin 1 to pin 4; a straight cable puts 12 V on the hub's thermistor input). New findings F-052
+to F-057; none is fixed yet. Also repeated: the cable from J1 passes the screw head (F-051).
