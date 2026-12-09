@@ -565,3 +565,10 @@ solder from the joint.
   polarity text are left as they are.
 - Checks: DRC 0 errors, 0 warnings, 0 unconnected, 0 parity; route audit no flags; no via
   within 0.2 mm of a pad; cable check ok.
+
+**Eighth independent audit (fresh agent, the three changes at 518761b): no critical, high or
+medium finding.** It confirmed 16 vias per LED with the four outer in-pad vias 0.2 mm clear of
+the paste, the new ground track and via (four vias now join the driver's ground to the front
+pour), no copper between the islands, and that nothing else moved; DRC 0 errors, 0
+unconnected, 0 parity. Two low notes, no change made: the centre in-pad via is 0.12 mm from
+the paste corners, and the new ground track is 0.25 mm from U1 pins 4 and 5.
