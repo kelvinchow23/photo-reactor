@@ -485,7 +485,7 @@ holes (4x M3 at (6, 11), (36, 11), (6, 51), (36, 51): 30 x 40 mm) and the hub's 
   (12 V, dimming, thermistor, the LED loop) are on the front.
 - **Back:** a kept-clear **heat-sink zone 30 x 30 mm**, x 6 to 36, y 15 to 45, between the
   screw rows (1 mm from a 6 mm screw head at the top, 3 mm at the bottom). Under it are two copper islands, one per LED, each joined to the LED's thermal
-  pad by 20 vias (9 of them inside the pad); no other part, track or via is in the zone.
+  pad by 16 vias (5 of them inside the pad); no other part, track or via is in the zone.
   - Above the zone: the cable header J1 at (25.3, 7.0), lying flat, mouth facing -x (toward
     the left edge seen from the front), so the cable leaves sideways across the back.
   - Below the zone: the driver. R1 (12.6, 48.8), U1 (16.2, 48.8), D3 (19.8, 49.3), L1
@@ -552,3 +552,16 @@ confirmed the zone and its rule area, the via counts and spacings, that no via i
 carries only inductor current; the switching loop is on the back). New findings F-058 to
 F-060, not fixed: the high one is that four in-pad vias per LED touch the paste and will take
 solder from the joint.
+
+**After the seventh audit (kc: "Yes, fix them"), same day.** Layout only.
+- F-058: the four in-pad vias per LED that touched the paste are removed; five remain inside
+  each pad (centre, and four at 2.5 mm), at least 0.12 mm of copper clear of the paste. Still
+  to ask the assembler about open vias in a pad.
+- F-059: a 0.4 mm ground track on the back runs under U1 from C2's ground pad past pin 2 to
+  a new via at (16.2, 50.9) into the front pour (0.25 mm and 0.3 mm from the pins beside it).
+  The driver's ground now joins the rest through three vias: (18.5, 51.0), (16.2, 50.9),
+  (17.5, 46.1).
+- F-060: no pour between the two islands. The bottom-edge distances and the 0.8 mm LED
+  polarity text are left as they are.
+- Checks: DRC 0 errors, 0 warnings, 0 unconnected, 0 parity; route audit no flags; no via
+  within 0.2 mm of a pad; cable check ok.
