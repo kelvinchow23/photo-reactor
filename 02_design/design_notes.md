@@ -166,11 +166,21 @@ integrate i would do but dont overcomplicate things")
 
 **12-wire cable, controller to hub**
 
-`1, 2 +12V; 3, 4 GND; 5 COOL_ON; 6 STIR_TACH; 7 STIR_PWM; 8 DIM_A; 9 DIM_B; 10 GND; 11 SDA;
-12 SCL`
+Changed on 2026-12-09 after the independent review (section 12).
 
-Whether the bought cable joins pin 1 to pin 1 or pin 1 to pin 12 is **unconfirmed** (section
-9, item 2). If it reverses, the hub's connector is renumbered; nothing else changes.
+- Hub end (J1): `1 +12V; 2 GND; 3 STIR_TACH; 4 GND; 5 STIR_PWM; 6 DIM_A; 7 DIM_B; 8 COOL_ON;
+  9 SDA; 10 SCL; 11 GND; 12 +12V`
+- Controller end (J101 to J401) is the mirror: `1 +12V; 2 GND; 3 SCL; 4 SDA; 5 COOL_ON;
+  6 DIM_B; 7 DIM_A; 8 STIR_PWM; 9 GND; 10 STIR_TACH; 11 GND; 12 +12V`
+- **Why mirrored:** Molex's drawing for this cable series (151320500, the 5-way) wires pin 1
+  to pin 5. The 12-way and 4-way drawings could not be opened, so they are **taken to be the
+  same, not confirmed**. Check a cable with a meter before the boards are ordered.
+- **Why the power pins mirror each other:** if the cable turns out to be wired 1 to 1, the
+  signals are swapped and the hub does not work, but 12 V still lands on 12 V and ground on
+  ground. Nothing is damaged.
+- 4-wire cable: the LED module is `1 +12V; 2 GND; 3 DIM; 4 NTC`; the hub's J2 and J3 are the
+  mirror, `1 NTC; 2 DIM; 3 GND; 4 +12V`. With a 1 to 1 cable the module stays dark and is not
+  damaged.
 
 ## 6. Hub
 
@@ -215,10 +225,12 @@ assembler stock on 2026-12-08 for the AS7341, PCA9685, TCA9546A and both Pico-Lo
 1. **Mounting pattern against the housing.** 4x M3 on 30 x 40 mm and the 38 x 48 mm outline
    are a proposal. The CAD was not reachable in this session. Check that it fits a housing
    face, that the heat sink fits between the holes, and where the sensor holes land.
-2. **Pico-Lock cable:** pin order end to end; that a 4-way cable of the needed length is
-   stocked; how the latch feels after repeated plugging (kc's concern with small connectors).
-3. **Routing** of all three boards, by a person or an autorouter (Freerouting: a download kc
-   must approve), then DRC, the routing audit and the fabricator rule file.
+2. **Pico-Lock cable:** pin order end to end with a meter on a real cable (section 5); that
+   a 4-way cable of the needed length is stocked; how the latch feels after repeated plugging
+   (kc's concern with small connectors).
+3. **Routing:** done for all three boards (2026-12-09). Still needed: the fabricator rule
+   file, written reasons for the 11 courtyard overlaps under the Pi, silkscreen clean-up,
+   fiducials.
 4. **AS7331 footprint:** drawn from the package drawing; the datasheet gives no land pattern.
    What to do with its unused SYN and READY pins was not found. Not fitted in rev A.
 5. **MLX90614:** pin 1 against the can's tab on the real part.
@@ -261,3 +273,40 @@ interlock, materials, and an EHS review.
 8. **Layers:** two for all three boards (recommended), four for the controller if routing two
    proves untidy.
 9. **Still open from 2026-12-01:** several vial sizes through the insert; pickup by a gripper.
+
+## 12. Independent review, 2026-12-09
+
+Two reviewers with no history of the design (fresh agent sessions, one for the schematics and
+one for the layouts) read all three boards. kc: "yea do all it sounds sound". What was found
+and what was done:
+
+| Finding | Done |
+|---|---|
+| Hub: all four cable connectors faced into the board | Each turned 180 degrees; hub re-routed |
+| Cable pin order unconfirmed; a reversed 12-wire cable would put 12 V on the hub's I2C lines | Pin order made mirror-safe and set for the reversed cable Molex's drawing shows (section 5). **Still to confirm on a real cable** |
+| Controller: tracks under the Pi's standoffs | No track or via within 3 mm of the Pi's four holes; 5 V to the Pi now runs above the header row |
+| Controller: ground returns thinner than the supply (barrel jack on four thermal spokes; each port on one small via; one via per eFuse pad) | 1.5 mm ground track on the back from the jack with vias; one 0.8 mm via per cable ground pin; six vias in each eFuse pad |
+| Controller: buck input loop long; switch node under the chip | 100 nF (C8) across the supply and ground pins; switch node leaves by the side |
+| Controller: inner planes slotted under the Pi header | Plane clearance 0.2 mm; both planes are one piece with copper between the pins |
+| Hub: ground pour in pieces hanging on single vias | 11 stitching vias; light-sensor grounds tied by tracks |
+| LED dimming: 7 % ripple at 1.5 kHz; off below about 12 % duty | Filter now 33k / 100k / 1 uF (25 ms). The dead band stays: map duty to current in software |
+| A 19 to 24 V adapter on the same plug reaches the fans and hubs | One divider to the OVP pin of all four eFuses: off above about 15.6 V. The TVS (D2) can still be damaged by such an adapter: label the jack "12 V only" |
+| Light-sensor level shifter: BSS138 has no margin with its gate at 1.8 V | RUC002N05T116, specified at 1.8 V and below, same footprint |
+| The Pi's USB 5 V and the 5 V buck are tied together | **Rule, no part:** no USB power while the Pi is on the controller; use Wi-Fi or a data-only cable |
+
+**Not changed, for kc:**
+
+- The input fuse (5 A hold) cannot open with the 3 A adapter. The adapter is the protection
+  upstream of the eFuses; the fuse is not counted as a safeguard.
+- The tach clamp is a 1N4148 and the tach filter is 1 us. Check on the chosen fan; a Schottky
+  and 10 to 22 nF fit the same footprints.
+- The LED module's sense resistor is 9 mm from the driver: about 3 % low on LED current.
+- The stir PWM is 3.3 V push-pull at 1.5 kHz (RISK-021): bench check, as planned.
+
+**Parts under the Pi:** with a standard 8.5 mm socket there is about 11 mm from the board to
+the Pi's component face; the tallest part beneath is 2.0 mm and the Pi's tallest about 3.5 mm.
+The socket has no part number yet. The Pi's processor faces a closed gap: check its
+temperature in the housing.
+
+A second audit, of the fixes, by two more fresh reviewers was started on 2026-12-09. Its
+findings are added here when it reports.

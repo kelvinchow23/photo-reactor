@@ -125,3 +125,27 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Time:** agent about 4 h (architecture and part research 1.5 h, boards 2 h, documents
   0.5 h); human hands-on about 45 to 60 min (architecture discussion). Product time, activity
   design: correct me if you see it differently.
+
+## 2026-12-09: design-agent (Claude Code) with kc
+- **Decided (kc):** hub and controller redrawn with the power nets by hand; version 2 of each
+  replaces version 1 ("Yes, use v2", "yes use v2"). An independent review of schematic and
+  layout, then all of its recommended fixes ("yea do all it sounds sound"). The independent
+  review becomes mandatory in the KiCad skill.
+- **Done:** hub, controller and LED module routed and passing DRC (controller: 11 intended
+  courtyard overlaps under the Pi, not yet excluded), route audit with no flags. Two
+  independent reviewers found the hub's cable connectors facing into the board, tracks under
+  the Pi's standoffs and thin ground returns; all fixed (design notes section 12).
+- **Decided by the agent, for kc to accept or change:** cable pin order set for a cable wired
+  1 to 12, from Molex's drawing of the 5-way cable, with power pins that are safe either way;
+  one over-voltage divider shared by the four eFuses, made from values already on the board
+  (about 15.6 V); the 33k resistor for the LED module's filter has no LCSC number yet.
+- **Blocked / unsure:** the 12-way and 4-way cable drawings could not be opened: a cable must
+  be checked with a meter before the boards are ordered. The second independent audit (of the
+  fixes) was still running when this was written.
+- **Not done:** fabricator rule file, courtyard exclusions, silkscreen clean-up, fiducials,
+  part list and OTS numbers, BOM, build document, make files, the G0 to G2 review.
+- **Time:** agent about 7 h (boards 5 h, reviews and fixes 2 h); human hands-on about 20 to
+  30 min (decisions by message). Product time, activity design. Separately about 20 min of
+  agent time on the KiCad skill and branch clean-up: qms time. Correct me if you see it
+  differently.
+
