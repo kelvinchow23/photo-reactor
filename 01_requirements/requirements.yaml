@@ -8,102 +8,119 @@
 # temperature and light sensing; back in rev A as REQ-017 and REQ-018), REQ-013 and REQ-014
 # (UV containment and materials, now FI-003 and FI-004).
 - id: REQ-001
+  item: hardware
   statement: "Illumination: a photoreactor has two LED modules on opposite faces, each with two green LEDs (520-530 nm) stacked vertically. On command each module switches on and off and dims by PWM independently of the other."
   source: "as built (one LED per board); kc 2026-12-08 (two LEDs per board, same wavelength, stacked)"
   verification: test
   verified_by: TP-001
   as_built: "one LED per board: met on all four ports at 20% duty; low-end dimming threshold not characterized"
 - id: REQ-002
+  item: hardware
   statement: "Stirring: on command the stir fan runs at a commanded speed with tach feedback, and turns a magnetic stir bar in an 8 mL vial seated in the insert."
   source: "as built; kc 2026-12-08 (mixing fan needs control and feedback)"
   verification: test
   verified_by: TP-001, with a vial and stir bar (test equipment)
   as_built: "fan and tach met; turning a stir bar in a vial not known"
 - id: REQ-004
+  item: hardware
   statement: "Power: one controller on one 12 V supply runs four reactors with all fans and all LEDs at full command together. Every fan runs from the 12 V supply; there is no separate fan supply. The controller input carries 5 A and each port 2 A, so a later LED module can draw more with a larger supply and no new controller."
   source: "as built; kc 2026-12-07 (fix the power faults; one supply, no 12 V to 5 V split for the fans); kc 2026-12-08 (headroom for more LEDs)"
   verification: test, inspection
   verified_by: "TP-001 (all four reactors at full command for 30 min; supply current and port voltages measured); G2 review of part ratings"
   as_built: "not met: two controllers had 5 V buck faults; the working unit runs with the buck removed and an external 5 V fan supply"
 - id: REQ-005
+  item: hardware
   statement: "Mounting: the reactor holds an 8 mL vial between its two LED modules and bolts to a 25 mm grid breadboard with two M6 screws. Other vial sizes through the insert, and pickup by a gripper: not decided."
   source: "as built; kc 2026-12-01"
   verification: inspection
   verified_by: build traveller (A04)
   as_built: "met for the breadboard; vial fit not known (outside diameter assumed 17 mm)"
 - id: REQ-006
+  item: hardware
   statement: "Safe idle: with the supply applied and the Pi unpowered, booting, not running the control program, or stopped by its watchdog, every fan and LED stays off and no reactor port carries power."
   source: "kc 2026-12-07 (fans spin with power and no controller); kc 2026-12-08 (Pi Zero 2 W)"
   verification: test
   verified_by: "TP-001 (port voltage and PWM lines measured from supply-on through boot; and with the control program killed)"
   as_built: "not met: the fan supply is not switched and the fan PWM floats high when the Pico is unpowered"
 - id: REQ-007
+  item: hardware
   statement: "Connection survival: plugging or unplugging a reactor cable with the supply applied, or a short circuit at a reactor, damages neither the controller, the hub nor the LED modules, and the other ports keep running."
   source: "kc 2026-12-07 (a ribbon plugged in with power on preceded the loss of 12 V on one controller)"
   verification: test
   verified_by: "TP-001 (a port's cable plugged and unplugged 10 times with the port on; port output shorted to ground for 10 s; then the full bring-up test)"
   as_built: "not met: one controller lost 12 V after a ribbon was plugged in with power on"
 - id: REQ-008
+  item: hardware
   statement: "LED current: each LED module drives its LEDs at a constant current set on the module at build (233 mA nominal for the green LEDs), dimmable by PWM. The driver parts on the module are rated for at least 700 mA."
   source: "kc 2026-12-07 (if we don't need to be conservative, bulk it up to future-proof for more power); kc 2026-12-08 (driver on the module, so an LED change is a module change)"
   verification: inspection, test
   verified_by: "G2 review of part ratings; TP-001 (LED current measured at full command)"
   as_built: "233 mA met; inductor and diode rated near 1 A"
 - id: REQ-009
+  item: hardware
   statement: "LED module temperature: the temperature of each LED module is measured, and the firmware switches that module's LEDs off above a set limit (limit not decided; first estimate in 02_design/design_notes.md section 3)."
   source: "kc 2026-12-07; kc 2026-12-08 (two LEDs per board, consider the heat)"
   verification: test
   verified_by: TP-001 (reading plausible at room temperature; cut-off shown with the limit set low)
   as_built: "not met: no temperature sensor"
 - id: REQ-012
+  item: hardware
   statement: "Cooling: with all LEDs at full current continuously at 25 C ambient and the cooling fan switched by the firmware, every LED module stays below its temperature limit, and the vial temperature rise is known (limit and duration not decided)."
   source: "kc 2026-12-07 (side fan not shown to do anything; more heat with more LED power); kc 2026-12-08 (cooling fan on/off from the reactor temperature)"
   verification: test
   verified_by: "TP-001 (module and vial temperatures logged to steady state with the fan off and on; water in the vial also measured with a thermometer)"
   as_built: "not known: bench tests ran for seconds; the side fan's effect was never measured"
 - id: REQ-015
+  item: hardware
   statement: "Viewing: the hub face of the housing has an opening in line with the vial that takes either a blanking plug or a clear insert. With the clear insert fitted, a person standing at the bench can tell that the stir bar is turning, with the LEDs on or off."
   source: "kc 2026-12-07 (a window to check that the fan and stirring work); kc 2026-12-08 (optional viewing window)"
   verification: test
   verified_by: "TP-001 (stir bar seen turning and seen stopped, LEDs on and off)"
   as_built: "partly: the vial is seen from above through the open top; no window"
 - id: REQ-016
+  item: hardware
   statement: "Cables: one bought, locking cable assembly joins the controller to each reactor, and one joins the hub to each LED module. No cable is spliced, crimped or soldered at build; fan leads go into push-in terminals."
   source: "as built (custom 6-to-10 link harness spliced in-house; RISK-004); kc 2026-12-08 (no custom harness, thin locking cable, not eight connectors on the controller)"
   verification: inspection
   verified_by: "G2 review of the cable BOM lines; build traveller (A04)"
   as_built: "not met: the link between the two boards is a custom spliced harness; the ribbon connectors do not lock"
 - id: REQ-017
+  item: hardware
   statement: "Vial temperature: a sensor on the hub, facing the vial, reads the vial's surface temperature without contact, and the firmware reports it."
   source: "kc 2026-12-04 notes (FI-005); kc 2026-12-08 (a temperature sensor faced inwards into the reactor cell)"
   verification: test
   verified_by: "TP-001 (reading within 3 C of a thermometer in a vial of water at room temperature and at about 40 C)"
   as_built: "not met: no sensor"
 - id: REQ-018
+  item: hardware
   statement: "Light reading: a sensor on the hub, facing the vial, gives a relative reading in bands from about 415 to 680 nm, and the firmware reports it. The hub has a place for a UV sensor (about 240 to 410 nm) on the same bus, and a Qwiic socket for another sensor. The reading is not a calibrated spectrum."
   source: "kc 2026-12-04 notes (FI-006); kc 2026-12-08 (light sensor on the hub facing inward; coverage from UV to the green LED)"
   verification: test
   verified_by: "TP-001 (green band rises with LED duty and is not saturated at full command; reading near zero with the LEDs off)"
   as_built: "not met: no sensor"
 - id: REQ-019
+  item: hardware
   statement: "Ports: the four controller ports are identical. The controller runs with one to four reactors connected, in any ports and any mix of the two housings, and a fault on one port does not stop the others."
   source: "kc 2026-12-08 (each controller should run independently, 1 up to 4; 3 photoreactors and 1 transmission unit on one controller)"
   verification: test
   verified_by: "TP-001 (bring-up repeated with one reactor in each port in turn, and with an empty port between two reactors)"
   as_built: "four ports, each needed its reactor wired; not shown with ports empty"
 - id: REQ-020
+  item: hardware
   statement: "Interchangeable boards: the hub and the LED module share one mounting pattern and one optical centre relative to it. Changing the LED module for another type changes no other board, cable or housing part."
   source: "kc 2026-12-08 (LED module changes completely, the photoreactor stays the same; cables and controller do not change)"
   verification: inspection
   verified_by: "G2 review of the board drawings; build traveller (A04): an LED module and a hub each fitted on the same housing face"
   as_built: "not met: the LED driver is on the controller and the LED board carries the fan connectors"
 - id: REQ-021
+  item: hardware
   statement: "Transmission unit: a second housing places one LED module directly opposite the hub, with the vial between. With the same boards, cables and controller port, the light reading falls when a coloured sample replaces a clear one."
   source: "kc 2026-12-08 (an emitter and detector setup reusing the boards; part of rev A)"
   verification: test
   verified_by: "TP-001 (reading with water, then with a dyed sample, at a fixed LED duty; not saturated with water)"
   as_built: "not met: no such unit"
 - id: REQ-022
+  item: hardware
   statement: "Controller computer: the controller is a Raspberry Pi Zero 2 W running Linux, reachable over the network. Removing the supply at any time does not stop it from starting again."
   source: "kc 2026-12-08 (Pi Zero 2 W to run a Linux server)"
   verification: test

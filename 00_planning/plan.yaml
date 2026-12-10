@@ -35,6 +35,8 @@ scope:
     - "A calibrated spectrum or absorbance: the light sensors give relative band readings only"
     - "The original 2024-25 AC-SDL4 photoreactor (breadboard Pico, camera): kept in the upstream remote, not rebuilt"
     - "Other Fusion designs in SDL4 (Photoreactor, Risa's Models, Antiquated, obsolete folders)"
+    - "A fan on the LED module heat sink (kc 2026-12-09: \"forget about the fan on the uv leds that was just in case we needed more cooling. uv is out of scope anyway\"). The unfitted fan header stays on the LED module, not on the part list"
+    - "Assembly instructions, operating guide and build document while the design is still moving (kc 2026-12-09: \"we just need everything up to the cad design and pcb\"); written from the first build. Proposed in minimalQMS PR #82; until it is merged SOP-004 still asks for them at G2"
   not_decided:
     - "Open decisions in 02_design/design_notes.md section 9"
     - "LED module temperature limit and cooling test duration (REQ-009, REQ-012)"
@@ -57,9 +59,9 @@ decisions:
   - "Transmission unit in rev A (kc, 2026-12-08: \"this could be a separate config. reusing the pcb parts for a different setup\"; then: \"it can still be part of rev A\")."
   - "One to four reactors per controller, in any mix of the two housings (kc, 2026-12-08: \"each controller should be able to run indepentently. either 1 up to 4\")."
 gates:                     # gates passed together share one actual date and approval
-  - {gate: G0, target: null, actual: null, approval: null}   # targets not decided
-  - {gate: G1, target: null, actual: null, approval: null}
-  - {gate: G2, target: null, actual: null, approval: null}
+  - {gate: G0, target: 2026-12-11, actual: null, approval: null}   # draft: kc's order date (purchase by Friday 2026-12-11)
+  - {gate: G1, target: 2026-12-11, actual: null, approval: null}
+  - {gate: G2, target: 2026-12-11, actual: null, approval: null}
   - {gate: G3, target: null, actual: null, approval: null}
   - {gate: G4, target: null, actual: null, approval: null}
 skipped_gates: []
