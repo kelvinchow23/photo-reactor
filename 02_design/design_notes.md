@@ -674,3 +674,36 @@ green/blue module (section 19) with one LED.
   0.2 mm of a pad of another net; ground-pour pieces the same as the audited green board.
   Renders and the schematic: `02_design/reviews/pcb_2026-12-10_deep_uv/`. No audit of its own:
   it goes into the one final audit with the other boards (batch rule).
+
+## 21. LED modules single-sided on metal core, 2026-12-10
+
+kc, 2026-12-10, asked for a single-sided board that keeps a clean column for the housing, laid
+out first as a dummy board in CAD. The housing session's study (Fusion `scratch - single-sided
+LED module` v7) gave the layout; both LED modules (green/blue and deep UV) now follow it.
+Supersedes the back-side layout of sections 19 and 20 and the FR4 heat limit in section 20.
+
+- **Board:** aluminium metal core, 1.6 mm, one copper layer, parts on the LED side only, no
+  vias; the metal back lies on the heat sink directly, without an insulating pad.
+- **Outline and holes as before:** 42 x 55 mm, 4x M3 on 30 x 40 mm, optical centre (21, 31).
+  New: a notch x 14..28, y 0..7 at the top edge; the cable runs from J1 through it to the back.
+  The hub keeps its outline and holes (REQ-020); no housing change.
+- **Parts with height only in the channel x 10.5..31.5** (up to 5 mm); the housing's columns lie
+  on flat copper outside it. J1 horizontal, mouth to the top edge, at (21, 14.1); DIM filter
+  top left; driver at the bottom; thermistor just above the first LED (visible) or 4 mm beside
+  the LED (deep UV).
+- **Single-layer routing:** 12 V runs from J1 between the first LED's anode pad and its thermal
+  pad, then down the right lane; LED+ runs from the sense resistor along the bottom edge and up
+  the right lane; the input capacitors' ground runs under L1, between its pads. The deep-UV
+  module needs one 0 ohm link (R4, 1206) where LED+ crosses 12 V.
+- **Removed:** J2 (sink-fan header, not fitted) and the back-side fiducials; the visible module's
+  LED- test pad (no room; probe L1 pin 1).
+- **Trade-off:** C1 (10 uF) is 7.5 mm and C2 (100 nF) 12.6 mm from U1's VIN pin, as the single
+  layer allows. The whole LED string is inside the switching loop anyway; listed for the final
+  audit.
+- **Heat, deep UV:** on metal core the LED's heat goes through about 0.1 mm of dielectric to the
+  aluminium and the sink, so it can run at 256 mA (R1 0.39 ohm). Estimate, not measured: the
+  cooling test (REQ-012) with this module sets the limit.
+- **Checks (both boards):** DRC 0 violations, 0 unconnected, 0 parity; ERC only the intended
+  thermal-pad label warnings; route audit (critical /VIN, /SW, /LED_P, /NTC): the capacitor
+  distance above, nothing else. Renders and schematics:
+  `02_design/reviews/pcb_2026-12-10_single_sided/`.
