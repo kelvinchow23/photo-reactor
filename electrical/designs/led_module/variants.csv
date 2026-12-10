@@ -1,4 +1,3 @@
 variant,LED_VARIANT,D1_D2_mpn,D1_D2_lcsc,wavelength_nm,led_rating,vf_at_rating_V,jlc_stock_2026-12-10,use_in_rev_A,source
 green,GREEN 520-530nm,XL-HD6070UGC-A2-BD,C42458855,520-530,350 mA 1 W,2.8-3.4 at 350 mA,1140,run,LED of the earlier revision (kc 2026-12-10: use the same green led); datasheet read for section 3
 blue,BLUE 455-470nm,XL-HD6070UBC-A4-BD,C48586653,455-470,700 mA 3 W,2.8-3.4 at 700 mA,508,run,datasheet C48586653 pages 3 (ratings) 4 (optical-electrical) 8 (outline: same land pattern as green)
-uv,UV 365-375nm,XL-HD6070UVA1-A4-BD,C48586659,365-375,700 mA 3 W,2.8-3.4 at 700 mA,1240,built not powered,datasheet C48586659 pages 4 and 8 (same land pattern); the 1 W UVA1-A2-BD (C48586657) had 1 in stock

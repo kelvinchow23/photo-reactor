@@ -9,8 +9,8 @@
 # (UV containment and materials, now FI-003 and FI-004).
 - id: REQ-001
   item: hardware
-  statement: "Illumination: a photoreactor has two LED modules on opposite faces, each with two LEDs of one colour stacked vertically: green (520-530 nm) or blue (455-470 nm). On command each module switches on and off and dims by PWM independently of the other. A UV module (365-375 nm) on the same board is built and kept for the UV change, not powered in a reactor in rev A."
-  source: "as built (one LED per board); kc 2026-12-08 (two LEDs per board, same wavelength, stacked); kc 2026-12-10 (blue and a UV board added; same green LED as before)"
+  statement: "Illumination: a photoreactor has two LED modules on opposite faces, each with two LEDs of one colour stacked vertically: green (520-530 nm) or blue (455-470 nm). On command each module switches on and off and dims by PWM independently of the other."
+  source: "as built (one LED per board); kc 2026-12-08 (two LEDs per board, same wavelength, stacked); kc 2026-12-10 (blue added; same green LED as before; no UV board)"
   verification: test
   verified_by: TP-001
   as_built: "one LED per board: met on all four ports at 20% duty; low-end dimming threshold not characterized"
