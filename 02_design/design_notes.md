@@ -707,3 +707,20 @@ Supersedes the back-side layout of sections 19 and 20 and the FR4 heat limit in 
   thermal-pad label warnings; route audit (critical /VIN, /SW, /LED_P, /NTC): the capacitor
   distance above, nothing else. Renders and schematics:
   `02_design/reviews/pcb_2026-12-10_single_sided/`.
+
+## 22. JLCPCB rule files on every board, 2026-12-10
+
+Each board now has its fabricator rule file next to it (`<project>.kicad_dru`), copied from the
+organization add-on: 4-layer for the controller and the hub, aluminium for both LED modules.
+The files were read from JLCPCB's capabilities page on 2026-12-10. New in them: a via at least
+0.20 mm from every pad, any net (tented vias, 0.10 mm mask bridge with margin), and silkscreen
+text at least 1.0 mm. Earlier the boards were checked against KiCad's defaults only, so vias
+touching their own pads passed.
+
+- LED modules (both): pass. The LED footprint's polarity text and the board labels went from
+  0.8 mm to 1.0 mm.
+- Hub: pass. Nine vias moved.
+- Controller: 91 vias moved by script, each with a short track back to where it was; DRC shows
+  no new clearance or connection problem. The thermal vias in the exposed pads of U101 to U401
+  are intended and excepted in the board's rule file. 18 vias remain under 0.20 mm (F-061).
+
