@@ -722,5 +722,6 @@ touching their own pads passed.
 - Hub: pass. Nine vias moved.
 - Controller: 91 vias moved by script, each with a short track back to where it was; DRC shows
   no new clearance or connection problem. The thermal vias in the exposed pads of U101 to U401
-  are intended and excepted in the board's rule file. 18 vias remain under 0.20 mm (F-061).
+  are intended and excepted in the board's rule file. A second pass moved 13 of the 18 left;
+  5 remain under 0.20 mm, all same net (F-061).
 
