@@ -767,6 +767,8 @@ again and routed again with it. Not yet audited independently.
 
 **Not done**
 
-- Independent audit of the new board.
+- Independent audit 9 (fresh agent, at fd63ad0): nothing that stops the order; it confirmed by its own
+  geometry that no via is under 0.20 mm from a pad and that F-003, F-008, F-019 to F-022 and F-061 are
+  done on this board. Its findings are F-063 to F-068, not yet decided.
 - F-009 (stir PWM low level), F-010 and F-013 (software and build-document rules) are unchanged.
 
