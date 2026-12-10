@@ -598,3 +598,33 @@ and audited once, at the end, with the other boards, before the fabrication outp
 leds that was just in case we needed more cooling. uv is out of scope anyway." The shroud is
 not widened for a fan. The unfitted fan header J2 stays on the module as drawn (it costs
 nothing unfitted); it is not on the part list.
+
+## 19. LED module variants: green, blue and UV, 2026-12-10
+
+kc, 2026-12-10, asked for a blue and a UV module on the same board ("same footprint same heatsink
+pad"), with "the same green led" as the earlier revision, and chose "Green, blue, UV board": the
+UV module is built and kept, not powered in a reactor in rev A (plan.yaml).
+
+- **One board, three variants.** The three LEDs are from one family (XINGLIGHT XL-HD6070, the
+  "6070 bracket"). The outline drawings of the blue and UV parts (datasheets C48586653 and
+  C48586659, page 8) give the same land pattern as the green part's footprint: 2.5 x 1.8 mm
+  leads offset 1.15 mm, a 6 mm round slug. No layout change. The variants differ only in D1 and
+  D2 (`electrical/designs/led_module/variants.csv`).
+- **Parts:** green XL-HD6070UGC-A2-BD (C42458855, 520-530 nm, 350 mA); blue
+  XL-HD6070UBC-A4-BD (C48586653, 455-470 nm, 700 mA); UV XL-HD6070UVA1-A4-BD (C48586659,
+  365-375 nm, 700 mA). No blue part in the family reaches 450 nm; 455-470 nm is the band used
+  for photoredox chemistry. The 1 W UV part (C48586657) had 1 in stock at the assembler on
+  2026-12-10, so the 3 W part is used, run at the same current.
+- **Driver unchanged.** All three run at 233 mA (R1 0.43 ohm). Forward voltage is 2.8 to 3.4 V
+  per LED at the rated current, lower at 233 mA: at most 6.8 V for the string at 12 V. The
+  330 uH inductor and the on-time reasoning of section 18 hold. Heat per module is about the
+  same (about 1.5 W); the blue and UV parts run at a third of their rating.
+- **Marking.** The front silkscreen reads `${LED_VARIANT}` beside the draft date. The project
+  sets it to `GREEN 520-530nm`; the fabrication outputs of each variant set it with
+  `kicad-cli ... --define-var LED_VARIANT="BLUE 455-470nm"` (or `UV 365-375nm`), so each
+  variant's boards say what they carry (RISK-008: UV modules marked and stored apart).
+- **Light reading:** the hub's band sensor covers the blue (REQ-018). It does not see 365 nm;
+  the UV sensor footprint stays empty until the UV change.
+- **Checks after the change:** DRC 0 violations, 0 unconnected, 0 parity; ERC the 2 intended
+  warnings; tracks, vias and footprints identical to b0c0f17 (only the silkscreen text
+  changed), so no audit (batch rule).

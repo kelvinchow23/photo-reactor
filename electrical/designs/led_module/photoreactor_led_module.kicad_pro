@@ -313,7 +313,9 @@
     "top_level_sheets": []
   },
   "sheets": [],
-  "text_variables": {},
+  "text_variables": {
+    "LED_VARIANT": "GREEN 520-530nm"
+  },
   "tuning_profiles": {
     "meta": {
       "version": 0
