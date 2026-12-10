@@ -15,7 +15,7 @@ controller) is superseded and removed; it is in the git history (commit 7fb4559)
 
 | Board | Folder | Size | State |
 |---|---|---|---|
-| Controller | `electrical/designs/controller/` | 120 x 78 mm, four layers | Schematic passes ERC (0). **Routed**: DRC 0 unconnected; 11 courtyard overlaps, all under the Pi (intended, exclusions to be written) |
+| Controller | `electrical/designs/controller/` | 120 x 84 mm, four layers (section 23) | Schematic passes ERC (0). **Re-routed 2026-12-10**: DRC 0 unconnected, no via-to-pad violation; 15 courtyard overlaps, all under the Pi (intended, exclusions to be written) |
 | Hub | `electrical/designs/hub/` | 42 x 55 mm, four layers | Schematic passes ERC (0). **Routed** (section 17) |
 | LED module | `electrical/designs/led_module/` | 42 x 55 mm, parts on both sides (section 18) | Schematic passes ERC (2 intended warnings: the LEDs' thermal pads connect to nothing). **Routed** (see below) |
 
@@ -724,4 +724,49 @@ touching their own pads passed.
   no new clearance or connection problem. The thermal vias in the exposed pads of U101 to U401
   are intended and excepted in the board's rule file. A second pass moved 13 of the 18 left;
   5 remain under 0.20 mm, all same net (F-061).
+
+## 23. Controller re-placed and re-routed, 2026-12-10
+
+The first routing left vias touching pads (section 22, F-061) because the autorouter was run
+without the via rule; the hub had been routed with it and had none. The controller was placed
+again and routed again with it. Not yet audited independently.
+
+**What limited the old board**
+
+- The autorouter put vias at the pad toes. Moving them afterwards works only where there is room.
+- The four logic chips under the Pi were 10 to 11 mm apart: no lane for a fan-out at 0.65 mm pitch.
+- Two hand-drawn vias per port were too close to a pad (12 V between the input capacitors, one
+  ground via at C101).
+- Port passives were on a 2.2 mm pitch: a via only just fits between two 0603 parts.
+
+**What changed**
+
+- **Board 120 x 84 mm** (was 120 x 78): 6 mm added between the port blocks and the Pi. The
+  mounting holes are now 111 x 75 mm apart. Connectors and the Pi keep their places relative to
+  their edges. **The housing must follow.**
+- **Logic chips** still under the Pi, 13.5 mm apart. **Port passives** on a 2.6 mm pitch.
+- **Router** shown its vias 0.4 mm larger (as on the hub), so every routed via is at least
+  0.2 mm from every pad. Hand-drawn vias corrected.
+- **Findings taken up in the same pass:** F-008 (100R in SDA and SCL at each port, R117 and
+  R118; the ESD array's supply pin left open), F-019 (ground copper on the front around the
+  5 V supply), F-020 (barrel jack flush with the board edge), F-021 (100 nF at each ADC input,
+  C27 to C30), F-022 (three fiducials; silkscreen text 1.0 mm; references of small parts
+  hidden).
+- Kept from earlier findings (F-003): keep-outs at the Pi's standoffs, six vias per eFuse pad,
+  the buck input loop, 0.2 mm plane clearance.
+
+**Checked**
+
+- ERC 0. DRC with the JLCPCB 4-layer rule file: 0 unconnected, schematic and board agree,
+  0 via-to-pad violations, 15 courtyard overlaps under the Pi (intended). Warnings left:
+  20 silkscreen overlaps and 12 silkscreen over pads (port labels over the connector
+  references, jumper references at the ESD arrays), 3 at the jack, which now reaches the edge.
+- Route audit (`pcb_route_audit.py`): no flags. 183 parts, 376 vias, 3.1 m of track on the
+  front and 2.8 m on the back.
+- Pictures and the schematic: `reviews/pcb_2026-12-10_controller_reroute/`.
+
+**Not done**
+
+- Independent audit of the new board.
+- F-009 (stir PWM low level), F-010 and F-013 (software and build-document rules) are unchanged.
 
