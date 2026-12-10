@@ -184,3 +184,17 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   current forms, README in the template's structure (kc: "i still want the lifecycle tracker
   and all these documents immediately even as im designing this"). qms time: agent about
   30 min, human about 2 min.
+
+- **2026-12-10, late, controller:** JLCPCB rule files written (4-layer, aluminium) and put on
+  all four boards; they had been checked against KiCad's defaults only (my omission). The
+  controller had 173 vias under 0.20 mm from a pad; scripted moves left 5. kc asked for the
+  board to be placed and routed again: now 120 x 84 mm, routed with the via rule, no via
+  under 0.20 mm, earlier findings F-008 and F-019 to F-022 taken up (design notes sections 22
+  and 23). Independent audit 9: nothing blocking, findings F-063 to F-068. One of them is
+  real and mine: the 100 nF I added sits on the eFuse's IMON pin, which the datasheet
+  forbids. **Open, in progress when the session stopped:** the fixes for F-063 to F-067 are
+  written into the generator and a re-route was running; that board is not checked and not
+  committed. The committed controller (fd63ad0) must not be ordered. Product time, activity
+  design: agent about 3.5 h, human about 20 to 30 min (my estimate from the messages).
+  qms time (rule files, private playbook PR 27): agent about 30 min, human about 5 min.
+
