@@ -629,3 +629,48 @@ module. UV stays out of rev A, as before; rev A has green and blue modules.
 - **Checks after the change:** DRC 0 violations, 0 unconnected, 0 parity; ERC the 2 intended
   warnings; tracks, vias and footprints identical to b0c0f17 (only the silkscreen text and the
   schematic note changed), so no audit (batch rule).
+
+## 20. Deep-UV LED module, 2026-12-10
+
+kc, 2026-12-10: "im ok with one deep uv led its higher power anyway. the pcb footprint needs to
+be the same ... no i would say we include uv deep led in this scope at least to order. it should
+work with the same controller". Design: `electrical/designs/led_module_uv/`, generated from the
+green/blue module (section 19) with one LED.
+
+- **LED:** BeyondUV ZXS39E-285 (C47967134, 363 in stock at the assembler on 2026-12-10, about
+  4.36 USD each). Datasheet read (pages 2 to 7, 13, 14): peak 285 nm (primary bins 280 to
+  300 nm), 65 mW typical at 350 mA, Vf 5.0 to 7.5 V (primary bins 5.8 to 6.6 V), If max 500 mA,
+  Pd 3.75 W, **junction 85 C max**, operating -40 to +80 C; ceramic 3.9 x 3.9 x 3.1 mm with a
+  central thermal pad; reflow once, peak 245 C for 10 s; the maker recommends a copper-based
+  metal-core board and a heat sink. Footprint `LED_BeyondUV_ZXS39E` drawn from the solder-pad
+  drawing (page 6): electrode pads 0.45 x 3.3 mm, gaps 0.53 mm, thermal pad 1.34 x 3.3 mm;
+  anode left, cathode right (top view, cathode mark at the top right). Paste on the thermal pad
+  in two 0.3 mm strips at its sides, so three vias run down its centre line.
+- **Light, compared with the green module:** about 2 % of the electrical power comes out as
+  light at 285 nm (65 mW for about 2.2 W at 350 mA). The green pair gives several times more
+  optical power (estimate; the green datasheet states no radiant power). A 285 nm photon
+  carries 1.8 times the energy of a 525 nm one.
+- **Same outline, holes, connector, cable, driver, filter, thermistor, test pads and heat-sink
+  zone** as the green/blue module; one LED at the optical centre (21, 31). The hub, the cable
+  and the controller do not change (REQ-020). D1 is the only new part; R1 becomes 0.39 ohm
+  (FRL1206FR390TS, C2907353): 0.1 V / 0.39 ohm = 256 mA, below the 350 mA rating. The buck
+  goes from 12 V to about 6.2 V; on-time at 330 uH about 4 us; inductor peak about 0.29 A, well
+  inside its rating.
+- **Heat is the limit, and this FR4 board cannot run the LED at 256 mA continuously.** Heat at
+  256 mA is about 1.5 W. Path from the thermal pad to the back: three 0.3 mm vias in the pad
+  (about 170 C/W each, 58 C/W together) and one beside it; the thermal pad is too narrow to
+  spread on the front. With an estimated 10 C/W in the package and 8 C/W for the sink with the
+  cooling fan running, about 80 C/W in all: the junction stays below 85 C only up to about
+  0.7 W, about 120 mA (about 25 mW of UV). Estimate, not measured. A metal-core board
+  (copper or aluminium, parts on one side) would allow full current; that is a second layout.
+- **Use in rev A:** not powered in a reactor (plan.yaml, RISK-008). On the bench, enclosed and
+  with eyewear, the firmware holds DIM low enough for about 120 mA until the cooling test
+  (REQ-012) with this module sets the limit; the thermistor sits 5 mm above the LED and reads
+  below the junction.
+- **Marking:** front silkscreen "PHOTOREACTOR DEEP-UV MODULE" and "UV-C 285nm EYE HAZARD", back
+  "UV-C 285nm DEEP-UV MODULE".
+- **Checks:** DRC 0 violations, 0 unconnected, 0 parity; ERC the 1 intended warning (the
+  thermal-pad label); route audit (critical /VIN, /SW, /LED_P, /NTC) no flags; no via within
+  0.2 mm of a pad of another net; ground-pour pieces the same as the audited green board.
+  Renders and the schematic: `02_design/reviews/pcb_2026-12-10_deep_uv/`. No audit of its own:
+  it goes into the one final audit with the other boards (batch rule).
