@@ -248,4 +248,9 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Trial for kc's question on a UV-A module: JLCPCB accepts the 365 nm 3 W LED (C48586659) on
   the aluminium board when it is selected by hand; it is flagged difficult to process and
   reviewed after ordering (F-110). No design change yet. Agent about 20 min, human about 3 min.
+  JLCPCB cart built on kc's account, nothing ordered (USD, before shipping): controller 5 PCBs,
+  3 assembled Standard 173.95; hub 5 assembled both sides 172.61; LED module green 10 at 80.62;
+  blue 10 at 81.37 (LED selected by hand); deep-UV 10 at 75.49 without its LED. Total 584.04.
+  Product description set to DIY (HS 902300) on each. New findings F-111 (blue LED polarity in
+  the preview) and F-112 (surface finish). Agent about 45 min, human about 10 min.
 
