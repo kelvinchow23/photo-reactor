@@ -206,3 +206,17 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Hub: notch removed, parts on the back spread out (kc: "Re-space it"), independent audit 11
   (F-077 to F-081) and its rework. Housing session briefed on the new controller, the hub
   and the wiring sketch kc asked for. Agent about 1.5 h, human about 5 min.
+
+- **2026-12-11, hub fan terminals and final audits (side session started by the design session):**
+  F-082 fixed on the hub: stir and cooling fan terminals moved to the lower edge, wires entering
+  from below. KF239 rejected (top entry); JILN JL212R-SMT chosen (4-pole C5118793, 2-pole
+  C5118791). Regulators to the top, vial sensor turned 180 degrees, re-routed; fans and power
+  budget updated (design notes section 25, F-085 to F-088). Independent audits 12 (hub), 13
+  (controller since audit 10) and 14 (both LED modules): nothing blocking on the controller; two
+  clear defects fixed the same day: the terminals' rear pads were drawn too short and too far back
+  (my misreading of the drawing, F-089), and R2 on both LED modules had no LCSC number, so the
+  modules would not have lit (F-100). Also fixed: terminal edge distance, fiducials, tach/PWM links,
+  controller J1/A21 marked DNP. Open for kc: F-085 to F-088, F-091, F-093, F-095 to F-099,
+  F-101 to F-108. The fixes are not audited again. Hub STEP for the housing exported (untracked).
+  Product time, activity design: agent about 5 h (much of it routing runs and the audits), human
+  none in this session (driven by the design session; my reading).

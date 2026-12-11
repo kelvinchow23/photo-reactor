@@ -94,8 +94,9 @@
   (condition "(A.Reference == 'J4' && B.Reference == 'H3') || (A.Reference == 'H3' && B.Reference == 'J4') || (A.Reference == 'J5' && B.Reference == 'H4') || (A.Reference == 'H4' && B.Reference == 'J5')")
   (constraint courtyard_clearance (min 0mm)))
 
-# The stir-fan terminal's rear latch (4.4 to 6.9 mm above the board) hangs over the vial sensor's
-# ground pin. The sensor's leads are trimmed to 2.5 mm before it is fitted; see the design notes.
+# The stir-fan terminal's rear latch (4.4 to 6.9 mm above the back) hangs over the vial sensor's
+# ground pin (F-085). This rule silences only "PTH inside courtyard" for U5's pin in J4's courtyard;
+# the courtyards themselves are on opposite sides and are not compared (audit 12).
 (rule "Stir-fan terminal latch over the vial sensor's pin (intended)"
   (severity ignore)
   (condition "(A.Reference == 'J4' && B.Reference == 'U5') || (A.Reference == 'U5' && B.Reference == 'J4')")

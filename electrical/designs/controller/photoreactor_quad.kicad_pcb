@@ -19414,7 +19414,7 @@
 			)
 		)
 		(path "/856f68d4-f052-5b10-8107-2a95793a7db4/7a78dae1-e965-5009-a9ea-2f01dd3375cf")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -4.9 -1.3)
@@ -38639,7 +38639,7 @@
 			)
 		)
 		(path "/713979d3-d5f3-56db-ae44-5b8d0301f437/9680d63a-6c7a-51db-a91a-d796b4fbc40e")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 1.67 57.89)

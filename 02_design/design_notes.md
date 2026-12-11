@@ -806,7 +806,8 @@ this board, except the items listed last:
   parts; "draft" text removed, J21 labelled. The line "Not done: the line from each IMON pin to
   R119 was left to the router" above no longer applies. Checked: ERC 0; DRC 0 errors, 0 unconnected,
   schematic and board agree, 17 silkscreen warnings; route audit no flags; no via under 0.20 mm
-  from a pad; 366 vias. This last version has not been audited independently.
+  from a pad; 366 vias. This last version has not been audited independently. (Correction 2026-12-11, audit 13: that pass also re-routed
+  about 70 router-drawn nets, not only the fixes listed; audit 13 checked it, section 25.)
 - **Through-hole parts are hand-fitted** (kc, 2026-12-10): J1 (barrel jack) and the Pi socket are not
   in the JLCPCB assembly order.
 - **Open for the order:** no part number or revision on the silkscreen; the board's input limit is 3 A.
@@ -875,8 +876,8 @@ length with 0.14 or 0.25 mm² ferrules.
 
 **What moved (all on the back unless said)**
 
-- J4 at (22.0, 52.7) and J5 at (30.5, 52.7) (front pad centres), wire entries 1.9 mm inside the
-  lower edge, facing down. Poles left to right as seen from the back: cooling +12 V, - (switched
+- J4 at (22.0, 52.5) and J5 at (30.5, 52.5) (front pad centres; front pads end 0.5 mm from the
+  edge), wire entries 2.1 mm inside the lower edge, facing down. Poles left to right as seen from the back: cooling +12 V, - (switched
   ground); stir G(round), +12 V, T(ach), P(WM). Pole labels on the back above each terminal; "STIR FAN" and "COOL FAN" on
   the front at the lower edge.
 - The bodies fit between the lower screw holes with 0.4 mm to a 6 mm M3 head (J4 body x 9.4 to
@@ -884,7 +885,7 @@ length with 0.14 or 0.25 mm² ferrules.
   with the 8 mm hole courtyards as intended (F-087).
 - Where the terminals were, at the top: the 3.3 V regulator (U1, C2, C3, TP3, TP6) and the 1.8 V
   regulator (U2, C4, C5, TP5). C1 (12 V bulk) to (15.65, 33.75); R1, R2 (fan signal series
-  resistors) beside J4 at the left edge; fiducials FID3/FID6 to (13.0, 16.5).
+  resistors) beside J4 at the left edge; fiducials FID3/FID6 to (28.25, 36.75).
 - **U5, the vial sensor, turned 180 degrees** about the can's centre: its ground pin now faces the
   terminals and its TAB mark is lower right. The can's centre (the optical centre) is unchanged.
   SDA leaves upward and SCL to the right on hand stubs, as before. J4's rear latch (4.4 to 6.9 mm
@@ -893,8 +894,10 @@ length with 0.14 or 0.25 mm² ferrules.
 - C10 (U5's 100 nF) moved to the left of the can, 3 mm from U5's 3.3 V pin (was 9.6 mm after the
   turn), with its own vias to both planes.
 - Fan current on hand tracks as before: 12 V 0.6 mm on both outer layers from the trunk to J4 and
-  J5, cooling return (COOL_N) 0.5 mm from Q1 to J5, stir ground 0.6 mm to a via at J4. Every other
-  net routed again (Freerouting, hand tracks kept).
+  J5, cooling return (COOL_N) 0.5 mm from Q1 to J5, stir ground 0.6 mm to a via at J4; the power
+  poles' front and rear pads joined by a track, vias at y 46.6 between the pad rows. The stir
+  tach and PWM lines reach their poles' rear pads only, on hand tracks. Every other net routed
+  again (Freerouting, hand tracks kept).
 
 **Fans (now chosen)**
 
@@ -915,3 +918,30 @@ length with 0.14 or 0.25 mm² ferrules.
   fine-pitch pads, as before.
 - Script fixes found on the way (KiCad 10 Python): removing a zone with `Remove()` breaks later
   calls in the same script; the routing scripts now use `Delete()`.
+
+**Independent audits 12 to 14 (fresh agents, 2026-12-11)** Reports:
+`reviews/pcb_2026-12-11_final_audits/` (with renders and the hub schematic).
+
+- **Audit 12, hub at 77d4ecd:** nothing stops it working; one footprint error to fix before
+  ordering. Findings F-089 to F-093. Fixed the same day: J4/J5 rear pads were 1.6 x 2.6 mm at
+  9.95 mm (I had read the drawing's 2.60, the lead foot, as the pad); now 1.6 x 4.0 mm at 9.25 mm as
+  drawn, models' rear feet corrected (F-089). Terminals 0.2 mm up so the front pads end 0.5 mm from
+  the edge (F-091). The 12 V, cooling and ground vias moved from y 45.2 to 46.6, clear of the longer
+  rear pads; tach and PWM redrawn to the rear pads only and the router's extra links to the front
+  pads removed (F-090). Fiducials FID3/FID6 into the lower half (F-092). The auditor read the J4/U5
+  board rule as doing nothing; it does silence one real check (U5's through-hole pin inside J4's
+  courtyard), so it stays, with its comment corrected.
+- **Audit 13, controller at 99d9a3d:** nothing stops it working; the audit 10 fixes are on the board
+  and correct. 99d9a3d also re-routed about 70 router-drawn nets (46 vias removed, 183 added, about
+  880 track pieces); the locked port lines are unchanged; this was not written down in section 23
+  (F-094). Findings F-094 to F-099. Fixed: J1 (barrel jack) and A21 (Pi socket), both through-hole
+  and hand-fitted, marked DNP for assembly (F-097).
+- **Audit 14, LED modules at 77d4ecd:** neither board would light as ordered: R2 (33k, CTRL divider)
+  had no LCSC number, so JLCPCB would leave it off and CTRL would sit at 0.14 V, under the 0.2 V
+  off threshold. Fixed: R2 LCSC C4216 (UNI-ROYAL 0603WAF3302T5E, checked on LCSC) on both boards
+  (F-100). With that, the circuits are correct; findings F-100 to F-108 (switching loop, deep-UV paste
+  and junction temperature, silkscreen, UV LED datasheet, blue variant BOM, layer count).
+- **Checked after the fixes:** ERC 0 errors on all four boards. DRC 0 errors, 0 unconnected,
+  schematic and board agree on all four (hub: 8 silkscreen warnings, J4's outline clipped at U5's
+  pad, U5's edited footprint). Hub route audit: no acute corners or layer-less vias. The fixes have
+  not been audited again.
