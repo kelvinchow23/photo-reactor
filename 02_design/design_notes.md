@@ -105,14 +105,14 @@ each schematic sheet cites the pages.
 | Load | Each | Count | Total |
 |---|---|---|---|
 | LED module, 1.53 W at about 90% | 1.7 W | 8 | 13.6 W |
-| Stir fan, 12 V (0.17 A) | 2.0 W | 4 | 8.2 W |
-| Cooling fan, 12 V, 20 mm (0.05 A) | 0.6 W | 4 | 2.4 W |
+| Stir fan, Wakefield DC0401012V2B-BT0, 12 V (about 0.18 A) | 2.2 W | 4 | 8.6 W |
+| Cooling fan, Same Sky CFM-4010-13-10, 12 V, 40 mm (0.10 A) | 1.2 W | 4 | 4.8 W |
 | Hub (sensors, regulators) | 0.2 W | 4 | 0.8 W |
 | Pi Zero 2 W at its peak, through the 5 V supply | 3 W | 1 | 3 W |
-| **Total** | | | **about 28 W (2.3 A)** |
+| **Total** | | | **about 31 W (2.6 A)** |
 
-With the largest cooling fan considered (30 mm, 0.17 A) the total is about 33 W. The adapter
-is 36 W (3 A). A port draws about 0.55 A; its limit is 2.0 A, which leaves room for a later
+(Fans updated 2026-12-11, section 25; the table had the 20 mm cooling fan at 0.05 A and a total of
+about 28 W.) The adapter is 36 W (3 A). A port draws about 0.6 A; its limit is 2.0 A, which leaves room for a later
 module of up to about 6 W per side (section 10), but four ports at their limit would exceed
 the adapter: the adapter is chosen again if that is ever built.
 
@@ -200,7 +200,8 @@ room for the viewing window (REQ-015).
 - **LED module thermistors:** ADS1115 (0x48); 10k to 3.3 V on the hub, the thermistor on the
   module.
 - **Stir fan:** four push-in terminals (12 V, ground, PWM, tach). **Cooling fan:** two
-  terminals, switched by a FET with a diode across the fan.
+  terminals, switched by a FET with a diode across the fan. (Terminals at the lower edge, wires
+  entering from below, since section 25.)
 - **Supplies:** 3.3 V (HT7533-1) and 1.8 V (XC6206) from the port's 12 V; about 15 mA.
 - **Qwiic socket** on the hub's bus, for a later sensor.
 - **LED module connectors** A and B: `1 NTC, 2 DIM, 3 GND, 4 +12V` on the hub (the mirror of the module, section 5).
@@ -237,7 +238,7 @@ assembler stock on 2026-12-08 for the AS7341, PCA9685, TCA9546A and both Pico-Lo
    What to do with its unused SYN and READY pins was not found. Not fitted in rev A.
 5. **MLX90614:** pin 1 against the can's tab on the real part.
 6. **Parts with no number yet:** the 5 A input fuse, the 5 V supply's inductor, the hub's
-   push-in terminals (Phoenix PTSM, order number and stock not looked up), the barrel jack's
+   push-in terminals (chosen 2026-12-11: JILN JL212R-SMT, section 25), the barrel jack's
    current rating, and the `LCSC` field on several resistors, diodes and the FET.
 7. **OTS part numbers** (`PN` field): allocated once kc accepts the part list.
 8. **Bench checks:** stir fan at 1.5 kHz PWM; the LED's thermal pad (isolated or not); the
@@ -847,3 +848,70 @@ connector, hole and the optical centre are unchanged, so the housing is not affe
   wrong on the controller). Pictures and the audit report: `reviews/pcb_2026-12-10_hub_respaced/`.
 - The rework has not been audited independently.
 
+## 25. Hub: fan terminals at the lower edge, 2026-12-11
+
+F-082: the stir and cooling fan terminals (J4, J5) took their wires from above at the hub's top
+edge, 1 mm under the shroud top. kc's decision (2026-12-11): a 3.5 mm pitch push-in terminal that
+takes ferrules and that JLCPCB can fit, wires entering parallel to the board; fan leads cut to
+length with 0.14 or 0.25 mm² ferrules.
+
+**Terminal chosen: JILN JL212R-SMT, 3.5 mm pitch, horizontal entry, surface mount**
+
+| Ref | Fan | Part | LCSC | Stock seen 2026-12-11 |
+|---|---|---|---|---|
+| J4 | stir, 4 poles | JILN JL212R-SMT-35004BP1 | C5118793 | 120 (LCSC page), JLCPCB extended part |
+| J5 | cooling, 2 poles | JILN JL212R-SMT-35002BP1 | C5118791 | about 170 (JLCPCB search) |
+
+- Datasheet (JILN, from LCSC): push-in spring, wire entry parallel to the board, 0.2 to 1.5 mm²
+  (28 to 14 AWG), strip 8 to 9 mm, 12 A, 300 V, -40 to +130 °C, body 12.3 mm deep (13.8 with the
+  rear latch) and 8.5 mm tall. **Ferrules are not mentioned in the datasheet** (F-086).
+- Rejected: Cixi Kefa KF239-3.5 (the candidate in the brief): its drawing has the wire entering
+  from the top, at right angles to the board, which is the fault being fixed. JILN JL212R-350xxB01
+  (the through-hole version): the 4-pole is out of stock at LCSC. DORABO DB241R-3.5: 13.5 mm tall
+  and 16 to 24 AWG only.
+- Footprints and models drawn from the datasheet's drawing (`photoreactor.pretty`,
+  `libraries/3dmodels/`, boxes only). Each pole has a front pad (at the wire entry) and a rear pad
+  joined inside the part; KiCad treats the two as one pin ("duplicate pad numbers are jumpers").
+
+**What moved (all on the back unless said)**
+
+- J4 at (22.0, 52.7) and J5 at (30.5, 52.7) (front pad centres), wire entries 1.9 mm inside the
+  lower edge, facing down. Poles left to right as seen from the back: cooling +12 V, - (switched
+  ground); stir G(round), +12 V, T(ach), P(WM). Pole labels on the back above each terminal; "STIR FAN" and "COOL FAN" on
+  the front at the lower edge.
+- The bodies fit between the lower screw holes with 0.4 mm to a 6 mm M3 head (J4 body x 9.4 to
+  24.1, J5 24.9 to 32.6; holes at x 6 and 36). A board rule records the overlap of their courtyards
+  with the 8 mm hole courtyards as intended (F-087).
+- Where the terminals were, at the top: the 3.3 V regulator (U1, C2, C3, TP3, TP6) and the 1.8 V
+  regulator (U2, C4, C5, TP5). C1 (12 V bulk) to (15.65, 33.75); R1, R2 (fan signal series
+  resistors) beside J4 at the left edge; fiducials FID3/FID6 to (13.0, 16.5).
+- **U5, the vial sensor, turned 180 degrees** about the can's centre: its ground pin now faces the
+  terminals and its TAB mark is lower right. The can's centre (the optical centre) is unchanged.
+  SDA leaves upward and SCL to the right on hand stubs, as before. J4's rear latch (4.4 to 6.9 mm
+  above the board) hangs over U5's ground pin, 0.16 mm from its pad (F-085). A board rule records
+  the courtyard overlap as intended.
+- C10 (U5's 100 nF) moved to the left of the can, 3 mm from U5's 3.3 V pin (was 9.6 mm after the
+  turn), with its own vias to both planes.
+- Fan current on hand tracks as before: 12 V 0.6 mm on both outer layers from the trunk to J4 and
+  J5, cooling return (COOL_N) 0.5 mm from Q1 to J5, stir ground 0.6 mm to a via at J4. Every other
+  net routed again (Freerouting, hand tracks kept).
+
+**Fans (now chosen)**
+
+- Cooling: Same Sky CFM-4010-13-10, 40 mm, 12 V, 2-wire, 0.10 A (was 20 mm, 0.05 A). Q1
+  (AO3400A, 5.7 A) and D1 (B5819W, 1 A) are far above this. Stir: Wakefield DC0401012V2B-BT0,
+  12 V, 4-wire PWM, about 0.18 A.
+- Power: about 31 W of the 36 W adapter at full command; a port about 0.6 A of its 2.0 A limit
+  (section 5, table updated).
+
+**Checked**
+
+- ERC 0. DRC with the JLCPCB rule file: 0 errors, 0 unconnected, schematic and board agree;
+  warnings: 8 silkscreen overlaps (test point references at their circles, the I2C label, as
+  before), J4's outline clipped at U5's ground pad, U5's library footprint differs from KiCad's
+  copy (as before).
+- Route audit (`pcb_route_audit.py`): no acute corners or layer-less vias left (one router corner
+  on NTC_A squared by hand); C10 within 3.9 mm; ground tracks of 0.2 to 0.25 mm at the sensors'
+  fine-pitch pads, as before.
+- Script fixes found on the way (KiCad 10 Python): removing a zone with `Remove()` breaks later
+  calls in the same script; the routing scripts now use `Delete()`.
