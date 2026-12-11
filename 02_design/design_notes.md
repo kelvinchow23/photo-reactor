@@ -810,4 +810,15 @@ this board, except the items listed last:
   in the JLCPCB assembly order.
 - **Open for the order:** no part number or revision on the silkscreen; the board's input limit is 3 A.
 
+## 24. Hub: notch removed, 2026-12-10
+
+The 12 x 12 mm notch in the hub's lower edge (x 15 to 27, y 43 to 55) is gone: the outline is a
+plain 42 x 55 mm rectangle. Holes, parts and tracks are unchanged; the ground and 3.3 V planes
+now fill the area. ERC 0; DRC 0 errors, 0 unconnected, schematic and board agree.
+
+- The notch was there for a viewing window (REQ-015). A window, if kept, is now a matter for the
+  housing alone.
+- Parts were not re-spaced. The freed area is at the bottom edge, away from the crowded places
+  (around the ADC and the level shifters); spreading those means drawing the hub's hand tracks
+  again.
 
