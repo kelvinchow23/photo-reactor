@@ -239,4 +239,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   quoted. Found in the quote: JLCPCB drops a part number that is on two parts-list lines
   (hub J2, J3); the export now writes one line per LCSC number. Agent about 40 min, human
   about 5 min.
+  Quotes repeated at kc's quantities (USD, before shipping, nothing in a cart): green LED
+  module 10 assembled 80.62; blue 10 assembled 73.80 without its LED; deep-UV 10 assembled
+  75.49 without its LED (the LED is 37.29 for ten); hub 5 assembled with J2 and J3 172.61.
+  Controller: Economic assembly offers 2 or 5 boards only, Standard 2 to 5; 3 not quoted.
+  JLCPCB would not let the deep-UV LED be selected on the aluminium board, and left the blue
+  LED unselected (F-110). Agent about 40 min, human about 5 min.
 
