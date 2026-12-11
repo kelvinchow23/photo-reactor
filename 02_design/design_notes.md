@@ -767,8 +767,32 @@ again and routed again with it. Not yet audited independently.
 
 **Not done**
 
-- Independent audit 9 (fresh agent, at fd63ad0): nothing that stops the order; it confirmed by its own
-  geometry that no via is under 0.20 mm from a pad and that F-003, F-008, F-019 to F-022 and F-061 are
-  done on this board. Its findings are F-063 to F-068, not yet decided.
 - F-009 (stir PWM low level), F-010 and F-013 (software and build-document rules) are unchanged.
+
+**Audit 9 and its fixes (same day)**
+
+Independent audit 9 (fresh agent, at fd63ad0) found nothing that stops the order and confirmed by
+its own geometry that no via is under 0.20 mm from a pad. Its findings F-063 to F-068 are fixed on
+this board, except the items listed last:
+
+- **IMON (F-067):** the eFuse datasheet (SLVSDG2G, p.25) says the IMON pin must not have a bypass
+  capacitor. The 100 nF added for F-021 sat on that pin. Now a 10k (R119, one per port) is between
+  the pin and the ADC line, and the capacitor is on the ADC side. 187 parts.
+- **Sensitive lines drawn by hand (F-063, F-065):** on every port MODE, stir PWM, tach, SDA and SCL
+  are hand tracks, the same on all four ports; the router adds nothing to them. Each cable line runs
+  connector pin, ESD array pad, then its series resistor. The ESD array moved to where the lines
+  come down, with R117 and R118 beside it.
+- **Ground at the 5 V supply (F-064):** three vias at the TVS, two at C6; the front zone has no
+  sliver.
+- **Silkscreen (F-066):** test points, LEDs and the jack's polarity are labelled; port connector
+  references hidden so "PORT n" reads.
+- **Parts under the Pi (F-068):** a rule in the board's rule file records those courtyard overlaps
+  as intended, so DRC reports no errors.
+- **Checked:** ERC 0. DRC 0 errors, 0 unconnected, schematic and board agree; 21 silkscreen
+  warnings. Route audit: no flags. No via under 0.20 mm from a pad. 412 vias.
+- **Not done:** the line from each IMON pin to R119 was left to the router and runs 30 to 48 mm
+  with two to four vias (it carries a slow signal from a 10k source and is filtered after R119);
+  from F-068, P2_IMON under the buck's switch node, C3's orientation and TP2's tap point were not
+  looked at again after the re-route. No independent audit of this version yet.
+
 

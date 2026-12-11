@@ -197,4 +197,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   committed. The committed controller (fd63ad0) must not be ordered. Product time, activity
   design: agent about 3.5 h, human about 20 to 30 min (my estimate from the messages).
   qms time (rule files, private playbook PR 27): agent about 30 min, human about 5 min.
-
+  Later the same day: the audit fixes finished and committed (design notes section 23). The
+  controller in the repo no longer has the capacitor on IMON. Open: independent audit of
+  this version, the rest of F-068, the housing (F-062). Agent about 1.5 h more (mostly
+  routing runs), human about 5 min.

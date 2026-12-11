@@ -91,3 +91,10 @@
 (rule "Thermal vias in the port drivers' exposed pads"
   (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Number == '17' && B.memberOfFootprint('U?01')")
   (constraint physical_clearance (min 0mm)))
+
+# The logic chips and their capacitors sit under the Pi, which is plugged face down on a socket
+# about 11 mm above the board; every part there is 1.8 mm tall or less.
+(rule "Parts under the Pi (intended)"
+  (severity ignore)
+  (condition "A.Reference == 'A21' || B.Reference == 'A21'")
+  (constraint courtyard_clearance (min 0mm)))
