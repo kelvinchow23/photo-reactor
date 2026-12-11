@@ -30,7 +30,7 @@
   as_built: "not met: two controllers had 5 V buck faults; the working unit runs with the buck removed and an external 5 V fan supply"
 - id: REQ-005
   item: hardware
-  statement: "Mounting: the reactor holds an 8 mL vial between its two LED modules and bolts to a 25 mm grid breadboard with two M6 screws. Other vial sizes through the insert, and pickup by a gripper: not decided."
+  statement: "Mounting: the reactor holds an 8 mL vial between its two LED modules and bolts to a 25 mm grid breadboard with two M6 screws."
   source: "as built; kc 2026-12-01"
   verification: inspection
   verified_by: build traveller (A04)
@@ -126,3 +126,18 @@
   verification: test
   verified_by: "TP-001 (supply removed 10 times while running, then a normal start and the bring-up test)"
   as_built: "not met: Pico with USB serial"
+- id: REQ-023
+  item: hardware
+  statement: "Robot loading: an external gripper places a vial in the reactor and takes it out from above, with nothing on the reactor to open, remove or hold by hand."
+  source: "LEDbyXample README (vials placed by a robotic arm with a gripper); kc 2026-12-11 (accessible by an external gripper; kept general)"
+  verification: test
+  verified_by: "TP-001 (a vial placed and removed from above with a gripper or by hand along the same straight path, 10 times, with the reactor closed as in use)"
+  as_built: "met by hand: the vial drops in through the open top; not shown with a gripper"
+- id: REQ-024
+  item: hardware
+  statement: "Vial size: another vial size is accommodated by changing printed parts only, with no change to a board, a cable or the controller."
+  source: "LEDbyXample README (printed files altered for larger vials); kc 2026-12-11 (make it easy to accommodate)"
+  verification: inspection
+  verified_by: "G2 review of the housing design (the parts that set the vial size are named)"
+  as_built: "partly: the insert sets the vial diameter; not shown with a second size"
+

@@ -6,8 +6,9 @@ qms_rev: "1.0.0"           # the minimalQMS release this project runs under (1.0
 goal: >-
   A photoreactor for self-driving labs. It lights a reaction in an 8 mL vial from two sides at
   one wavelength, stirs it, keeps it from overheating, and reports the vial temperature and the
-  light passing through it, all set and read from software. LED modules swap to change the
-  wavelength (green and blue in rev A). One controller runs one to four reactors. A second
+  light passing through it, all set and read from software. An external gripper loads and unloads the vial.
+  LED modules swap to change the wavelength (green and blue in rev A), and printed parts
+  change to take another vial size. One controller runs one to four reactors. A second
   housing from the same boards measures light through a vial (transmission unit).
 problem: >-                # what problem it solves, and for whom (G0); draft, for the G0 review
   Scientists running photochemistry in a self-driving lab need to light and stir many small
