@@ -779,8 +779,9 @@ this board, except the items listed last:
   capacitor. The 100 nF added for F-021 sat on that pin. Now a 10k (R119, one per port) is between
   the pin and the ADC line, and the capacitor is on the ADC side. 187 parts.
 - **Sensitive lines drawn by hand (F-063, F-065):** on every port MODE, stir PWM, tach, SDA and SCL
-  are hand tracks, the same on all four ports; the router adds nothing to them. Each cable line runs
-  connector pin, ESD array pad, then its series resistor. The ESD array moved to where the lines
+  are hand tracks, the same on all four ports; the router adds nothing to them. Stir PWM and SDA run
+  connector pin, ESD array pad, then the series resistor; on SCL and tach the array pad is on a
+  1.1 to 1.4 mm stub beside the line (F-071). The ESD array moved to where the lines
   come down, with R117 and R118 beside it.
 - **Ground at the 5 V supply (F-064):** three vias at the TVS, two at C6; the front zone has no
   sliver.
@@ -793,6 +794,10 @@ this board, except the items listed last:
 - **Not done:** the line from each IMON pin to R119 was left to the router and runs 30 to 48 mm
   with two to four vias (it carries a slow signal from a 10k source and is filtered after R119);
   from F-068, P2_IMON under the buck's switch node, C3's orientation and TP2's tap point were not
-  looked at again after the re-route. No independent audit of this version yet.
+  looked at again after the re-route. 
+- **Independent audit 10** (fresh agent, at 2bc407c): nothing that stops the board working or being
+  built; it confirmed the IMON change, the via spacing (minimum 0.200 mm) and that the two board rules
+  hide nothing else. Findings F-069 to F-076, not yet decided. Report:
+  `reviews/pcb_2026-12-10_controller_reroute/audit10_controller.md`.
 
 
