@@ -818,7 +818,22 @@ now fill the area. ERC 0; DRC 0 errors, 0 unconnected, schematic and board agree
 
 - The notch was there for a viewing window (REQ-015). A window, if kept, is now a matter for the
   housing alone.
-- Parts were not re-spaced. The freed area is at the bottom edge, away from the crowded places
-  (around the ADC and the level shifters); spreading those means drawing the hub's hand tracks
-  again.
+
+**Parts spread out on the back (same day; kc: "Re-space it").** The front (sensors) and every
+connector, hole and the optical centre are unchanged, so the housing is not affected.
+
+- 1.8 V regulator (U2, C4, C5, TP5) moved to the lower edge, where the notch was.
+- Thermistor filters beside the ADC (C6, C7, R5 to R8) on a wider pitch, 0.5 to 0.8 mm between
+  courtyards instead of touching.
+- 3.3 V regulator's capacitors and test points (C2, C3, TP3, TP6) given a gap; level-shifter
+  pull-ups (R9 to R12) and TP1 moved 0.3 to 0.4 mm.
+- Not moved: the parts under the fan terminals (fan current on hand tracks, no room to gain).
+- Hand tracks that ended on a moved part were dropped (30 of 149: the thermistor lines, the
+  regulators' stubs, 12 V to U1) and the router redrew them; they are slow or DC. The 12 V trunk,
+  the sensor supplies and the level-shifted bus are still hand tracks.
+- References of resistors, capacitors, transistors and fiducials hidden; "DRAFT" text removed.
+- Checked: ERC 0; DRC 0 errors, 0 unconnected, schematic and board agree; 15 silkscreen overlaps
+  (was 35); no via under 0.20 mm from a pad; route audit: one flag as before (C10 4.5 mm from the
+  vial sensor's pin, outside the can). Pictures: `reviews/pcb_2026-12-10_hub_respaced/`.
+- Not yet audited independently.
 
