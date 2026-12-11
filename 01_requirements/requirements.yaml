@@ -79,10 +79,10 @@
   as_built: "partly: the vial is seen from above through the open top; no window"
 - id: REQ-016
   item: hardware
-  statement: "Cables: one bought, locking cable assembly joins the controller to each reactor, and one joins the hub to each LED module. No cable is spliced, crimped or soldered at build; fan leads go into push-in terminals."
-  source: "as built (custom 6-to-10 link harness spliced in-house; RISK-004); kc 2026-12-08 (no custom harness, thin locking cable, not eight connectors on the controller)"
+  statement: "Build: a person with basic soldering skill builds a reactor and a controller from the package. Boards arrive assembled; hand soldering is limited to a few through-hole parts on a board. No wire is soldered, spliced or crimped: boards are joined by bought locking cables, and fan leads go into push-in terminals."
+  source: "LEDbyXample build (LED stars, spliced connectors and prototype boards soldered by hand; a student could not rebuild it reliably); kc 2026-12-08 (no custom harness, thin locking cable); kc 2026-12-11 (soldering stays, without the mess it was before)"
   verification: inspection
-  verified_by: "G2 review of the cable BOM lines; build traveller (A04)"
+  verified_by: "G2 review of the BOM (cables and hand-fitted parts); build traveller (A04)"
   as_built: "not met: the link between the two boards is a custom spliced harness; the ribbon connectors do not lock"
 - id: REQ-017
   item: hardware

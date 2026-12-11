@@ -4,16 +4,18 @@ product: null              # top assembly part number (PHR-A-nnnn), allocated in
 origin: existing           # adopted design (SOP-004 section 7a); as found: 02_design/as_found/ and git tag as-found
 qms_rev: "1.0.0"           # the minimalQMS release this project runs under (1.0.0 is QMS-rev-A); moved from 731bab2 on 2026-12-09, before G0
 goal: >-
-  Bring the photoreactor under minimalQMS as revision A, with visible (green) LEDs, redesigned
-  as one controller (Raspberry Pi Zero 2 W) that runs one to four reactors, each reactor one
-  hub board and up to two identical LED modules on one bought cable. The same boards build two
-  housings: the photoreactor and a transmission (light through the vial) unit. The package is
-  one from which a controller and a reactor are built and pass bring-up without the original
-  unit to copy from.
+  A photoreactor for self-driving labs. It lights a reaction in an 8 mL vial from two sides at
+  one wavelength, stirs it, keeps it from overheating, and reports the vial temperature and the
+  light passing through it, all set and read from software. LED modules swap to change the
+  wavelength (green and blue in rev A). One controller runs one to four reactors. A second
+  housing from the same boards measures light through a vial (transmission unit).
 problem: >-                # what problem it solves, and for whom (G0); draft, for the G0 review
-  The as-found photoreactor cannot be rebuilt from its files and has faults found on the bench
-  (docs/bench-results.md). The self-driving-lab scientists need a photoreactor that can be built
-  again from its package and that runs one to four reactors from one controller.
+  Scientists running photochemistry in a self-driving lab need to light and stir many small
+  reactions at a chosen wavelength and intensity, run from software and loaded by a robot,
+  at a cost far below commercial photoreactors. The lab's own design (LEDbyXample, 2024,
+  https://github.com/AC-SDL4/photo-reactor) does this for one vial; rev A carries it to four
+  reactors per controller, adds temperature and light readings, and is built from ordered
+  boards and bought cables.
 addresses: []              # after the first release: the ECRs in work, by ID
 scope:
   in:
