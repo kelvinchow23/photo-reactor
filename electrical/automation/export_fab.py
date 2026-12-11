@@ -101,8 +101,16 @@ def export(out_root, name, folder, project, layers, variables, swaps, note):
     placed = {r: i for r, i in info.items() if not i["dnp"] and i["lcsc"]}
     groups = {}
     for ref, i in placed.items():
-        groups.setdefault((i["value"], i["fp"], i["lcsc"]), []).append(ref)
-    rows = [[k[0], ",".join(sorted(v, key=refkey)), k[1], k[2]] for k, v in groups.items()]
+        # One line per LCSC number: JLCPCB drops a number that appears on two lines.
+        groups.setdefault((i["lcsc"], i["fp"]), []).append(ref)
+    rows = []
+    for (lcsc, fp), refs in groups.items():
+        refs.sort(key=refkey)
+        values = []
+        for r in refs:
+            if placed[r]["value"] not in values:
+                values.append(placed[r]["value"])
+        rows.append([" / ".join(values), ",".join(refs), fp, lcsc])
     rows.sort(key=lambda r: refkey(r[1].split(",")[0]))
     write_csv(os.path.join(out, name + "_bom_jlcpcb.csv"),
               ["Comment", "Designator", "Footprint", "LCSC Part #"], rows)

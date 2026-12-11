@@ -232,4 +232,11 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   numbers and revisions in the file names (none allocated yet). These are drafts for the G2
   review, not a release. New finding F-109 (hub U5 not marked DNP). Product time, activity
   design: agent about 40 min, human about 2 min (my estimate from the messages).
+  Later the same day, JLCPCB quotes on kc's account (nothing saved to a cart, nothing ordered),
+  USD, before shipping: controller 142.95 (5 boards, 2 assembled, Economic); hub 166.82
+  (5 assembled, Standard, both sides; quoted without J2 and J3); green LED module 69.65
+  (5 assembled; aluminium boards get Standard assembly only). Blue and deep-UV modules not
+  quoted. Found in the quote: JLCPCB drops a part number that is on two parts-list lines
+  (hub J2, J3); the export now writes one line per LCSC number. Agent about 40 min, human
+  about 5 min.
 
