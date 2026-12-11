@@ -203,3 +203,6 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   routing runs), human about 5 min.
   Independent audit 10 (nothing blocking, F-069 to F-076) and its fixes on the board: agent
   about 1 h more, human about 5 min.
+  Hub: notch removed, parts on the back spread out (kc: "Re-space it"), independent audit 11
+  (F-077 to F-081) and its rework. Housing session briefed on the new controller, the hub
+  and the wiring sketch kc asked for. Agent about 1.5 h, human about 5 min.

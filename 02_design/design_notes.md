@@ -829,11 +829,21 @@ connector, hole and the optical centre are unchanged, so the housing is not affe
   pull-ups (R9 to R12) and TP1 moved 0.3 to 0.4 mm.
 - Not moved: the parts under the fan terminals (fan current on hand tracks, no room to gain).
 - Hand tracks that ended on a moved part were dropped (30 of 149: the thermistor lines, the
-  regulators' stubs, 12 V to U1) and the router redrew them; they are slow or DC. The 12 V trunk,
-  the sensor supplies and the level-shifted bus are still hand tracks.
+  regulators' stubs, 12 V to U1). Every router-drawn net is drawn again in each run, so about half
+  the board's track pieces changed, including the 3.3 V side of the I2C bus, the dim lines and
+  some front copper. Hand tracks now: the 12 V trunk, the sensor supplies, the 1.8 V side of the
+  bus, the regulator's output capacitor, ground vias at the capacitors.
 - References of resistors, capacitors, transistors and fiducials hidden; "DRAFT" text removed.
-- Checked: ERC 0; DRC 0 errors, 0 unconnected, schematic and board agree; 15 silkscreen overlaps
-  (was 35); no via under 0.20 mm from a pad; route audit: one flag as before (C10 4.5 mm from the
-  vial sensor's pin, outside the can). Pictures: `reviews/pcb_2026-12-10_hub_respaced/`.
-- Not yet audited independently.
+- **Independent audit 11** (fresh agent, at 76b00f3): nothing that stops the board working or being
+  built; findings F-077 to F-081, all from the re-route. Reworked the same day: router keep-outs
+  around the vial sensor's hand-soldered pads and between the pads of J2 and J3 (they stay in the
+  board as rule areas), SCL and SDA leave the sensor's pins on hand stubs, C3 back on a 0.5 mm
+  track from U1's output with its own vias, a ground via each at C6, C7 and C4, TAB text 1.0 mm,
+  connectors labelled A, B, I2C, CTRL.
+- **Checked after the rework:** ERC 0; DRC 0 errors, 0 unconnected, schematic and board agree;
+  23 silkscreen warnings; no via under 0.20 mm from a pad; no other net's track within 0.6 mm of a
+  back pad of U5, J2 or J3; route audit flags C10 (4.5 mm from the vial sensor's pin, as before) and
+  one via on SDA at (28.2, 35.5) that it reads as changing no layer (not removed: the same flag was
+  wrong on the controller). Pictures and the audit report: `reviews/pcb_2026-12-10_hub_respaced/`.
+- The rework has not been audited independently.
 
