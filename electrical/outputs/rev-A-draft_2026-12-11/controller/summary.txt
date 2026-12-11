@@ -1,0 +1,12 @@
+controller
+4-layer FR-4 1.6 mm. J1 (barrel jack) and A21 (Pi socket) are DNP: fitted by hand.
+
+gerbers: exit 0
+drill: exit 0
+gerber zip: 14 files: photoreactor_quad-B_Cu.gbl, photoreactor_quad-B_Mask.gbs, photoreactor_quad-B_Paste.gbp, photoreactor_quad-B_Silkscreen.gbo, photoreactor_quad-Edge_Cuts.gm1, photoreactor_quad-F_Cu.gtl, photoreactor_quad-F_Mask.gts, photoreactor_quad-F_Paste.gtp, photoreactor_quad-F_Silkscreen.gto, photoreactor_quad-In1_Cu.g1, photoreactor_quad-In2_Cu.g2, photoreactor_quad-NPTH.drl, photoreactor_quad-PTH.drl, photoreactor_quad-job.gbrjob
+DRC: 0 errors, 17 warnings, 0 unconnected, 0 parity
+ERC: 0 errors, 0 warnings
+placed by JLCPCB: 155 parts in 31 BOM lines (155 front, 0 back)
+DNP (not placed): A21, J1, R110, R210, R310, R410
+NOT DNP AND NO LCSC NUMBER (check): none
+in the BOM but not in the placement file (check): none

@@ -220,3 +220,16 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   F-101 to F-108. The fixes are not audited again. Hub STEP for the housing exported (untracked).
   Product time, activity design: agent about 5 h (much of it routing runs and the audits), human
   none in this session (driven by the design session; my reading).
+
+- **2026-12-11, draft fabrication files (design session):** after the hub and audit session's
+  commits (77d4ecd, 19224fa), ERC and DRC re-run on all four boards: 0 errors, 0 unconnected,
+  0 parity. Draft JLCPCB files exported with `electrical/automation/export_fab.py` into
+  `electrical/outputs/rev-A-draft_2026-12-11/`: Gerbers and drill zip, parts list, placement
+  file, schematic PDF and reports for the controller, the hub, the green and blue LED modules
+  and the deep-UV module. The blue module's LED number is set in the exported parts list only
+  (from variants.csv, F-106). Every placed part has an LCSC number; the LED modules have no
+  plated holes. Not done: stock check on the day, JLCPCB's placement preview (rotations), part
+  numbers and revisions in the file names (none allocated yet). These are drafts for the G2
+  review, not a release. New finding F-109 (hub U5 not marked DNP). Product time, activity
+  design: agent about 40 min, human about 2 min (my estimate from the messages).
+

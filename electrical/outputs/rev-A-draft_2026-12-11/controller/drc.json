@@ -1,0 +1,429 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-11T12:03:34",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.3",
+    "schematic_parity": [],
+    "source": "photoreactor_quad.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 84.0
+                    },
+                    "uuid": "0068f756-4c5b-4321-96de-8f7b6b29d8a0"
+                },
+                {
+                    "description": "Segment of J1 on F.Silkscreen",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 84.2
+                    },
+                    "uuid": "4073a9ea-8480-42ac-9b44-9235f71c7a72"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 84.0
+                    },
+                    "uuid": "0068f756-4c5b-4321-96de-8f7b6b29d8a0"
+                },
+                {
+                    "description": "Segment of J1 on F.Silkscreen",
+                    "pos": {
+                        "x": 18.6,
+                        "y": 75.7
+                    },
+                    "uuid": "b0d198b8-bb73-4fc3-80ce-c212d563b97a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.1400 mm)",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 84.0
+                    },
+                    "uuid": "0068f756-4c5b-4321-96de-8f7b6b29d8a0"
+                },
+                {
+                    "description": "Segment of J1 on F.Silkscreen",
+                    "pos": {
+                        "x": 18.6,
+                        "y": 84.2
+                    },
+                    "uuid": "b6d4e77c-4a5a-4dde-8dfa-f7ce41f1354c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of C4 on F.Silkscreen",
+                    "pos": {
+                        "x": 35.72942,
+                        "y": 42.11
+                    },
+                    "uuid": "13a7de61-7d0d-48c9-9941-e810d4c864ae"
+                },
+                {
+                    "description": "Reference field of U1",
+                    "pos": {
+                        "x": 35.5,
+                        "y": 42.6
+                    },
+                    "uuid": "855d5a2f-0f08-4d1e-963a-bfca0ea825e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.1012 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5V' on F.Silkscreen",
+                    "pos": {
+                        "x": 30.9,
+                        "y": 76.2
+                    },
+                    "uuid": "7afb4988-5a8a-487d-af0f-7fd4c656b8e6"
+                },
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 29.59,
+                        "y": 75.345563
+                    },
+                    "uuid": "ffca3db0-1522-47e2-b495-0869a30f12bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.1440 mm)",
+            "items": [
+                {
+                    "description": "PCB text '5V' on F.Silkscreen",
+                    "pos": {
+                        "x": 30.9,
+                        "y": 76.2
+                    },
+                    "uuid": "7afb4988-5a8a-487d-af0f-7fd4c656b8e6"
+                },
+                {
+                    "description": "Segment of C1 on F.Silkscreen",
+                    "pos": {
+                        "x": 30.654437,
+                        "y": 76.41
+                    },
+                    "uuid": "823bd1d7-01d9-4456-afed-864b60cf0dc8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.1252 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U24",
+                    "pos": {
+                        "x": 86.0,
+                        "y": 61.05
+                    },
+                    "uuid": "8e053ab8-9268-4d39-b9c7-973fd18bf4a4"
+                },
+                {
+                    "description": "Segment of U24 on F.Silkscreen",
+                    "pos": {
+                        "x": 83.69,
+                        "y": 61.765
+                    },
+                    "uuid": "ae5ab318-3d5b-4701-a471-b7101a9aae40"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of A21 on F.Silkscreen",
+                    "pos": {
+                        "x": 112.43,
+                        "y": 47.23
+                    },
+                    "uuid": "025071f8-c823-4970-8384-1ca6692573ef"
+                },
+                {
+                    "description": "PCB text 'I2C 3V3' on F.Silkscreen",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 57.2
+                    },
+                    "uuid": "5a99b273-c4f3-4a7f-923a-af2ec69bb7ba"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segment of A21 on F.Silkscreen",
+                    "pos": {
+                        "x": 112.43,
+                        "y": 47.23
+                    },
+                    "uuid": "025071f8-c823-4970-8384-1ca6692573ef"
+                },
+                {
+                    "description": "Reference field of J21",
+                    "pos": {
+                        "x": 112.32,
+                        "y": 62.0
+                    },
+                    "uuid": "f0516f01-7792-46d6-b9cc-7ac53ee43eee"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.0120 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U22",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 62.05
+                    },
+                    "uuid": "084983c4-520e-4f58-b663-e264a62d946f"
+                },
+                {
+                    "description": "Segment of C22 on F.Silkscreen",
+                    "pos": {
+                        "x": 98.85942,
+                        "y": 61.71
+                    },
+                    "uuid": "8e0fd633-ea83-4d51-b432-13ba5a2b072b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U1",
+                    "pos": {
+                        "x": 35.5,
+                        "y": 42.6
+                    },
+                    "uuid": "855d5a2f-0f08-4d1e-963a-bfca0ea825e6"
+                },
+                {
+                    "description": "Pad 1 [/Power/BST_5V] of C4 on F.Cu",
+                    "pos": {
+                        "x": 35.095,
+                        "y": 41.6
+                    },
+                    "uuid": "cdd9e513-1ee5-4f2c-9a6d-daadd40d147a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'PORT 2' on F.Silkscreen",
+                    "pos": {
+                        "x": 46.1,
+                        "y": 9.4
+                    },
+                    "uuid": "0a97b150-e9b8-4d2e-878a-490f308b5bf0"
+                },
+                {
+                    "description": "Pad 2 [GND] of C204 on F.Cu",
+                    "pos": {
+                        "x": 49.8,
+                        "y": 10.595
+                    },
+                    "uuid": "726871c8-5f65-45b3-8d07-af0e4868c8cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'PORT 1' on F.Silkscreen",
+                    "pos": {
+                        "x": 20.6,
+                        "y": 9.4
+                    },
+                    "uuid": "7be55a9d-6220-439a-8e5c-46a618f1e30b"
+                },
+                {
+                    "description": "Pad 2 [GND] of C104 on F.Cu",
+                    "pos": {
+                        "x": 24.3,
+                        "y": 10.595
+                    },
+                    "uuid": "86b9e3f5-7f54-4ebf-b751-3e745741b1d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U24",
+                    "pos": {
+                        "x": 86.0,
+                        "y": 61.05
+                    },
+                    "uuid": "8e053ab8-9268-4d39-b9c7-973fd18bf4a4"
+                },
+                {
+                    "description": "Pad 2 [GND] of C24 on F.Cu",
+                    "pos": {
+                        "x": 84.975,
+                        "y": 60.2
+                    },
+                    "uuid": "36658c47-24c9-4872-a5a5-512c1f9fe7b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'PORT 4' on F.Silkscreen",
+                    "pos": {
+                        "x": 97.1,
+                        "y": 9.4
+                    },
+                    "uuid": "c4cff37c-9a5a-4d8c-ba6a-b0f23238a0a2"
+                },
+                {
+                    "description": "Pad 2 [GND] of C404 on F.Cu",
+                    "pos": {
+                        "x": 100.8,
+                        "y": 10.595
+                    },
+                    "uuid": "a20d276d-d25d-4941-a305-ecd6885ed2b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U22",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 62.05
+                    },
+                    "uuid": "084983c4-520e-4f58-b663-e264a62d946f"
+                },
+                {
+                    "description": "Pad 1 [+3V3] of C22 on F.Cu",
+                    "pos": {
+                        "x": 98.225,
+                        "y": 61.2
+                    },
+                    "uuid": "7970fe70-06e6-4154-9f77-8e080bf01b21"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of U22",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 62.05
+                    },
+                    "uuid": "084983c4-520e-4f58-b663-e264a62d946f"
+                },
+                {
+                    "description": "Pad 2 [GND] of C22 on F.Cu",
+                    "pos": {
+                        "x": 99.775,
+                        "y": 61.2
+                    },
+                    "uuid": "d5806544-a70f-4581-b413-406b6ab33c75"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

@@ -1,0 +1,260 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-11T12:03:44",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.3",
+    "schematic_parity": [],
+    "source": "photoreactor_hub.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Footprint 'TO-39-4' does not match copy in library 'Package_TO_SOT_THT'",
+            "items": [
+                {
+                    "description": "Footprint U5",
+                    "pos": {
+                        "x": 23.54,
+                        "y": 37.5
+                    },
+                    "uuid": "c15ec125-f2f7-47e7-808d-08670172438b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.1278 mm)",
+            "items": [
+                {
+                    "description": "Circle of TP4 on B.Silkscreen",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 20.0
+                    },
+                    "uuid": "1d8ff4d7-02ea-4ef3-8c0d-35994934a5f3"
+                },
+                {
+                    "description": "Reference field of TP4",
+                    "pos": {
+                        "x": 14.0,
+                        "y": 21.448
+                    },
+                    "uuid": "3690cd5f-84aa-49ca-8b82-e9450d9060d7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.1307 mm)",
+            "items": [
+                {
+                    "description": "Segment of J5 on B.Silkscreen",
+                    "pos": {
+                        "x": 32.72,
+                        "y": 40.48
+                    },
+                    "uuid": "159955d1-ee0e-49e9-b03a-6b3201694f3c"
+                },
+                {
+                    "description": "PCB text 'B' on B.Silkscreen",
+                    "pos": {
+                        "x": 33.2,
+                        "y": 46.0
+                    },
+                    "uuid": "5c7833d7-a384-410a-a890-e1d0c26a6e14"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J6",
+                    "pos": {
+                        "x": 34.62,
+                        "y": 31.0
+                    },
+                    "uuid": "0a6000fc-0b0f-4a94-9419-444a461e126c"
+                },
+                {
+                    "description": "PCB text 'I2C' on B.Silkscreen",
+                    "pos": {
+                        "x": 34.0,
+                        "y": 31.0
+                    },
+                    "uuid": "f93acf57-d1c0-4454-a070-71011f17a813"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.1342 mm)",
+            "items": [
+                {
+                    "description": "Circle of TP1 on B.Silkscreen",
+                    "pos": {
+                        "x": 25.4,
+                        "y": 32.6
+                    },
+                    "uuid": "ccbf416b-da34-459b-8677-68d1fa12809a"
+                },
+                {
+                    "description": "Reference field of TP1",
+                    "pos": {
+                        "x": 25.4,
+                        "y": 34.248
+                    },
+                    "uuid": "dd0655d7-1f14-49ff-bf99-4aa49b9e3bd2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.1281 mm)",
+            "items": [
+                {
+                    "description": "Reference field of TP3",
+                    "pos": {
+                        "x": 12.4,
+                        "y": 11.048
+                    },
+                    "uuid": "3c931fba-8995-4b00-83c2-81c392bb3ed5"
+                },
+                {
+                    "description": "Circle of TP3 on B.Silkscreen",
+                    "pos": {
+                        "x": 12.4,
+                        "y": 9.6
+                    },
+                    "uuid": "fe2acdeb-564f-4203-befb-6a636972adbe"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.1278 mm)",
+            "items": [
+                {
+                    "description": "Circle of TP6 on B.Silkscreen",
+                    "pos": {
+                        "x": 16.6,
+                        "y": 9.6
+                    },
+                    "uuid": "6a980011-6015-4976-ac71-2ee0e3a9fef9"
+                },
+                {
+                    "description": "Reference field of TP6",
+                    "pos": {
+                        "x": 16.6,
+                        "y": 11.048
+                    },
+                    "uuid": "bab2a39e-b25a-4332-89ed-f85a10b6d0ba"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.1281 mm)",
+            "items": [
+                {
+                    "description": "Circle of TP5 on B.Silkscreen",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 2.6
+                    },
+                    "uuid": "00055909-285f-41b4-81ff-5d474b4fd297"
+                },
+                {
+                    "description": "Reference field of TP5",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 4.048
+                    },
+                    "uuid": "ab056801-d02b-4a0d-a95c-4f4e3821fa18"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance (rule 'JLC silk to pad' clearance 0.1500 mm; actual 0.0978 mm)",
+            "items": [
+                {
+                    "description": "Segment of C5 on B.Silkscreen",
+                    "pos": {
+                        "x": 28.738748,
+                        "y": 4.715
+                    },
+                    "uuid": "60d163f3-1f50-4203-aef8-5e601281d4d9"
+                },
+                {
+                    "description": "Reference field of TP5",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 4.048
+                    },
+                    "uuid": "ab056801-d02b-4a0d-a95c-4f4e3821fa18"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of J4 on B.Silkscreen",
+                    "pos": {
+                        "x": 24.22,
+                        "y": 40.48
+                    },
+                    "uuid": "1d9b4b26-3dea-459e-b1c1-8e5466a57afb"
+                },
+                {
+                    "description": "PTH pad 4 [GND] of U5",
+                    "pos": {
+                        "x": 21.0,
+                        "y": 40.04
+                    },
+                    "uuid": "48fa6f58-0b55-4853-a436-71d60761f9e1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}
