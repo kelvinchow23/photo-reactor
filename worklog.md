@@ -201,3 +201,5 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   controller in the repo no longer has the capacitor on IMON. Open: independent audit of
   this version, the rest of F-068, the housing (F-062). Agent about 1.5 h more (mostly
   routing runs), human about 5 min.
+  Independent audit 10 (nothing blocking, F-069 to F-076) and its fixes on the board: agent
+  about 1 h more, human about 5 min.

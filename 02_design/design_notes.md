@@ -799,5 +799,14 @@ this board, except the items listed last:
   built; it confirmed the IMON change, the via spacing (minimum 0.200 mm) and that the two board rules
   hide nothing else. Findings F-069 to F-076, not yet decided. Report:
   `reviews/pcb_2026-12-10_controller_reroute/audit10_controller.md`.
+- **After audit 10 (same day):** J21 has its LCSC number (C160404); the two thermal vias in each
+  eFuse pad's paste opening are removed (four remain); R119 sits beside the IMON pin and the line
+  from pin to R105, R119 and the test point is a hand track; the Pi courtyard rule names its 15
+  parts; "draft" text removed, J21 labelled. The line "Not done: the line from each IMON pin to
+  R119 was left to the router" above no longer applies. Checked: ERC 0; DRC 0 errors, 0 unconnected,
+  schematic and board agree, 17 silkscreen warnings; route audit no flags; no via under 0.20 mm
+  from a pad; 366 vias. This last version has not been audited independently.
+- **Open for the order:** J1 (barrel jack) and the Pi socket are through-hole with no LCSC number
+  (hand-fitted); no part number or revision on the silkscreen; the board's input limit is 3 A.
 
 

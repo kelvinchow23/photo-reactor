@@ -96,5 +96,5 @@
 # about 11 mm above the board; every part there is 1.8 mm tall or less.
 (rule "Parts under the Pi (intended)"
   (severity ignore)
-  (condition "A.Reference == 'A21' || B.Reference == 'A21'")
+  (condition "(A.Reference == 'A21' || B.Reference == 'A21') && (A.Reference == 'U21' || B.Reference == 'U21' || A.Reference == 'U22' || B.Reference == 'U22' || A.Reference == 'U23' || B.Reference == 'U23' || A.Reference == 'U24' || B.Reference == 'U24' || A.Reference == 'C21' || B.Reference == 'C21' || A.Reference == 'C22' || B.Reference == 'C22' || A.Reference == 'C23' || B.Reference == 'C23' || A.Reference == 'C24' || B.Reference == 'C24' || A.Reference == 'C25' || B.Reference == 'C25' || A.Reference == 'C27' || B.Reference == 'C27' || A.Reference == 'C28' || B.Reference == 'C28' || A.Reference == 'C29' || B.Reference == 'C29' || A.Reference == 'C30' || B.Reference == 'C30' || A.Reference == 'R21' || B.Reference == 'R21' || A.Reference == 'R22' || B.Reference == 'R22')")
   (constraint courtyard_clearance (min 0mm)))
