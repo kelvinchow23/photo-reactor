@@ -806,7 +806,8 @@ this board, except the items listed last:
   R119 was left to the router" above no longer applies. Checked: ERC 0; DRC 0 errors, 0 unconnected,
   schematic and board agree, 17 silkscreen warnings; route audit no flags; no via under 0.20 mm
   from a pad; 366 vias. This last version has not been audited independently.
-- **Open for the order:** J1 (barrel jack) and the Pi socket are through-hole with no LCSC number
-  (hand-fitted); no part number or revision on the silkscreen; the board's input limit is 3 A.
+- **Through-hole parts are hand-fitted** (kc, 2026-12-10): J1 (barrel jack) and the Pi socket are not
+  in the JLCPCB assembly order.
+- **Open for the order:** no part number or revision on the silkscreen; the board's input limit is 3 A.
 
 
