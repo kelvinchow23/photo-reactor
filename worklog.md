@@ -245,4 +245,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Controller: Economic assembly offers 2 or 5 boards only, Standard 2 to 5; 3 not quoted.
   JLCPCB would not let the deep-UV LED be selected on the aluminium board, and left the blue
   LED unselected (F-110). Agent about 40 min, human about 5 min.
+  Trial for kc's question on a UV-A module: JLCPCB accepts the 365 nm 3 W LED (C48586659) on
+  the aluminium board when it is selected by hand; it is flagged difficult to process and
+  reviewed after ordering (F-110). No design change yet. Agent about 20 min, human about 3 min.
 
