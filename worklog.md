@@ -274,3 +274,5 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   (F-118), re-exported; hub sensor change held, neither sensor in stock at JLCPCB (F-119).
   Agent about 40 min, human about 2 min (estimate; kc's words came through the housing session).
   Hub sensors (F-119): kc keeps the hub as it is; no pre-order, no board change. Agent about 5 min.
+  JLCPCB cart: controller item replaced with the JP1 header version on kc's word (Y29, 174.38 USD);
+  five rev A items 652.69 USD before shipping. Nothing ordered. Agent about 15 min, human about 1 min.

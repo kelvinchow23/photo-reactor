@@ -970,4 +970,5 @@ reroute and breaks everything we've worked up until this point."
   jack's library footprint, as before). ERC 0 errors. Placement check passes; the JLCPCB BOM and
   placement files are unchanged, since JP1 is not placed by the assembler. Outputs re-exported to
   `electrical/outputs/rev-A/PHR-A-0001_revA_controller`. Not audited by an independent agent.
-- **JLCPCB cart:** still holds the controller before this change (Y23).
+- **JLCPCB cart:** the controller item was replaced on kc's word, 2026-12-12 (Y23 removed, Y29 saved,
+  174.38 USD). Nothing ordered.
