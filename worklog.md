@@ -266,3 +266,5 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   JLCPCB cart replaced on kc's instruction: the five earlier uploads removed, the five rev A
   projects saved in their place (Y23 to Y27), 635.02 USD before shipping; nothing ordered. All
   five are at the default finish, HASL with lead (F-112 open). Agent about 30 min, human about 2 min.
+  Hub cart item changed to ENIG on kc's decision (F-112): 243.37 USD; cart total for the five
+  rev A items 652.72 USD before shipping. Nothing ordered. Agent about 10 min, human about 1 min.
