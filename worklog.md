@@ -273,3 +273,4 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   2026-12-12: controller JP1 changed to a 2-pin header with a jumper cap on kc's decision
   (F-118), re-exported; hub sensor change held, neither sensor in stock at JLCPCB (F-119).
   Agent about 40 min, human about 2 min (estimate; kc's words came through the housing session).
+  Hub sensors (F-119): kc keeps the hub as it is; no pre-order, no board change. Agent about 5 min.
