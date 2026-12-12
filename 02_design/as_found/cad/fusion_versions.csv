@@ -1,0 +1,30 @@
+folder,design,ext,version,last_modified_utc,lineage_id,exported
+SDL4/Photoreactor/RevB,PR_RevB_assembly,f3d,14,2026-11-22,urn:adsk.wipprod:dm.lineage:Z6S_PbskTKCGsSC_Gj4Zww,STEP
+SDL4/Photoreactor/RevB,PR_RevB_Base,f3d,2,2026-11-07,urn:adsk.wipprod:dm.lineage:2uJQHJg3SLK_8iQhNKBikA,f3d+STEP
+SDL4/Photoreactor/RevB,PR_RevB_Tower2,f3d,3,2026-11-10,urn:adsk.wipprod:dm.lineage:VWeV0IRoRw2wb6JjNFHf9g,f3d+STEP
+SDL4/Photoreactor/RevB,PR_RevB_Insert_8mL,f3d,3,2026-11-07,urn:adsk.wipprod:dm.lineage:GUACCZvhRqKb-UlnW7ZSwg,f3d+STEP
+SDL4/Photoreactor/RevB,magnet-holder,f3d,2,2026-11-11,urn:adsk.wipprod:dm.lineage:obhj2nt-Qp-nn4T6soSVCQ,f3d+STEP
+SDL4/Photoreactor/RevB,Magnet_NdFeB_6x2,f3d,1,2026-11-06,urn:adsk.wipprod:dm.lineage:u9tvdJldTgWIqyriQQ_8sw,f3d+STEP
+SDL4/Photoreactor/RevB,Vial_8mL_envelope,f3d,1,2026-11-06,urn:adsk.wipprod:dm.lineage:V-v7gFhfQKWQGp0xVjeibw,f3d+STEP
+SDL4/Photoreactor/RevB/obsolete,PR_RevB_Tower,f3d,14,2026-11-09,urn:adsk.wipprod:dm.lineage:f37I5ncgQx-rTiLmHGkTlw,no
+SDL4/Photoreactor/RevB/OTS parts,Wakefield_DC0401005V2B-BT0,f3d,1,2026-11-16,urn:adsk.wipprod:dm.lineage:oWYB71HtSHOuu38ViQQfrg,in assembly STEP
+SDL4/Photoreactor/pcb-photoreactor-rev,SDL4-0001_REV_A_mechanical-assembly,f3d,1,2026-11-05,urn:adsk.wipprod:dm.lineage:YAJrSv9cQY2AvmDcTmeMFQ,no (STEP in git electrical/outputs)
+SDL4/Photoreactor/pcb-photoreactor-rev,SDL4-0002_REV_A_mechanical-assembly,f3d,1,2026-11-05,urn:adsk.wipprod:dm.lineage:pMyPK203SWevM8UutJZB7w,in assembly STEP
+SDL4/Photoreactor/pcb-photoreactor-rev,Same_Sky_CFM-2006CF-1100-189-20,f3d,1,2026-11-06,urn:adsk.wipprod:dm.lineage:J_oCGj3-R0-jEYowguAHPQ,in assembly STEP
+SDL4/Photoreactor,HSB08-212106,f3d,2,2026-11-06,urn:adsk.wipprod:dm.lineage:CEGfNppUTLu4O8HzyHGfEQ,in assembly STEP
+SDL4/Photoreactor,assembly_photoreactor,f3d,3,2026-11-05,urn:adsk.wipprod:dm.lineage:rrUBGql1R7-WBF0a2HDvKQ,no (original 2024-25 design)
+SDL4/Photoreactor,Base_North,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:Zu411vNMSPKtQO5bA0AnQQ,no (original 2024-25 design)
+SDL4/Photoreactor,Blank_Holder,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:pbQaeNTBQ7KCEcRnFqCVFg,no (original 2024-25 design)
+SDL4/Photoreactor,camera_spacer,f3d,2,2025-01-15,urn:adsk.wipprod:dm.lineage:CNGT7IONRdyesM9cX1QkfA,no (original 2024-25 design)
+SDL4/Photoreactor,Electronics Holder,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:p4-mmDUGQLOlW2B35FWO8A,no (original 2024-25 design)
+SDL4/Photoreactor,Electronics Holder Lid,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:4AosQDORRt2yJKQXjy6F8g,no (original 2024-25 design)
+SDL4/Photoreactor,Fan_Base_New,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:IloiHcDGQl2a6dYZxh2yvA,no (original 2024-25 design)
+SDL4/Photoreactor,Fan Holder,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:DY_7f_wAQwiRpUeBTomK5Q,no (original 2024-25 design)
+SDL4/Photoreactor,LED Holder 25x25 heat sink,f3d,5,2024-08-12,urn:adsk.wipprod:dm.lineage:HwJwiwqpQj24qYFC7Bn9zg,no (original 2024-25 design)
+SDL4/Photoreactor,Reactor_Shield,f3d,4,2024-07-25,urn:adsk.wipprod:dm.lineage:HRvfT3-3RCqtxsAneHR9fw,no (original 2024-25 design)
+SDL4/Photoreactor,Vial_Base_8mL,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:-iYcD0a4T-y5DscORiPfYg,no (original 2024-25 design)
+SDL4/Photoreactor,Vial_Base_20mL,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:186douFqQdCX_--OjXMuFg,no (original 2024-25 design)
+SDL4/Photoreactor/Antiquated,LED Holder,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:6BCcfFwMRr2U4Ug6sP_4yA,no (original 2024-25 design)
+SDL4/Photoreactor/Antiquated,OLED Holder LId,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:8DNQu_0gQDuYbVxXwFkMrA,no (original 2024-25 design)
+SDL4/Photoreactor/Antiquated,Reactor_Base,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:sfoY2jGtQ4eXPfcAPEiFOg,no (original 2024-25 design)
+SDL4/Photoreactor/Antiquated,Reactor_Shield_Large,f3d,1,2024-07-04,urn:adsk.wipprod:dm.lineage:7dII22R0RwqLeRqnRpmOIA,no (original 2024-25 design)

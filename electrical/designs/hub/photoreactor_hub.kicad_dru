@@ -1,0 +1,103 @@
+(version 1)
+# JLCPCB, 4-layer FR-4, 1.6 mm, 1 oz outer copper (multilayer limits).
+# Source: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-10.
+# Published limits entered as they are. Design to the comfortable values in the public
+# kicad-design skill, not to these. Copy this file next to the board as <project>.kicad_dru.
+
+# --- Copper ---------------------------------------------------------------
+(rule "JLC track width"
+  (constraint track_width (min 0.09mm)))
+
+(rule "JLC copper clearance"
+  (constraint clearance (min 0.09mm)))
+
+(rule "JLC pad to pad, different nets"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint clearance (min 0.15mm)))
+
+(rule "JLC copper to board edge (routed)"
+  (constraint edge_clearance (min 0.20mm)))
+
+# --- Vias -----------------------------------------------------------------
+(rule "JLC via hole"
+  (condition "A.Type == 'Via'")
+  (constraint hole_size (min 0.15mm)))
+
+(rule "JLC via diameter"
+  (condition "A.Type == 'Via'")
+  (constraint via_diameter (min 0.25mm)))
+
+(rule "JLC via to copper"
+  (condition "A.Type == 'Via'")
+  (constraint hole_clearance (min 0.20mm)))
+
+# --- Solder mask (openings are 1:1 with the pads since June 2025) -------------------------
+# Order with via covering "Tented": the mask then needs a 0.10 mm bridge between a pad opening
+# and the via (JLCPCB, "Soldermask bridge"); 0.20 mm leaves margin. Applies to every net: a via
+# touching its own pad lets solder wick down it. Vias "Plugged" with mask need 0.35 mm instead
+# (JLCPCB, "Plugged vias"). A deliberate via-in-pad needs JLCPCB's filled-and-capped process and
+# a rule exception for that pad.
+(rule "JLC via to pad (mask)"
+  (condition "A.Type == 'Via' && B.Type == 'Pad'")
+  (constraint physical_clearance (min 0.20mm)))
+
+# --- Plated and non-plated holes ------------------------------------------
+(rule "JLC PTH drill"
+  (condition "A.Type == 'Pad' && A.isPlated()")
+  (constraint hole_size (min 0.15mm)))
+
+(rule "JLC PTH annular ring"
+  (condition "A.Type == 'Pad' && A.isPlated()")
+  (constraint annular_width (min 0.15mm)))
+
+(rule "JLC via annular ring"
+  (condition "A.Type == 'Via'")
+  (constraint annular_width (min 0.15mm)))
+
+(rule "JLC PTH hole to copper"
+  (condition "A.Type == 'Pad' && A.isPlated()")
+  (constraint hole_clearance (min 0.30mm)))
+
+(rule "JLC NPTH drill"
+  (condition "A.Type == 'Pad' && !A.isPlated()")
+  (constraint hole_size (min 0.50mm)))
+
+(rule "JLC NPTH hole to copper"
+  (condition "A.Type == 'Pad' && !A.isPlated()")
+  (constraint hole_clearance (min 0.20mm)))
+
+(rule "JLC hole to hole"
+  (constraint hole_to_hole (min 0.20mm)))
+
+(rule "JLC pad hole to pad hole"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint hole_to_hole (min 0.45mm)))
+
+# --- Silkscreen -----------------------------------------------------------
+(rule "JLC silk line and text stroke"
+  (layer "?.Silkscreen")
+  (constraint text_thickness (min 0.15mm)))
+
+(rule "JLC silk text height"
+  (layer "?.Silkscreen")
+  (constraint text_height (min 1.0mm)))
+
+(rule "JLC silk to pad"
+  (layer "?.Silkscreen")
+  (constraint silk_clearance (min 0.15mm)))
+
+# --- Intended courtyard overlaps ----------------------------------------------
+# The fan terminals sit at the lower edge between the two lower screw holes (F-082). Their bodies
+# clear a 6 mm M3 screw head by 0.4 mm; the 8 mm hole courtyards overlap them on paper only.
+(rule "Fan terminals beside the lower screw holes (intended)"
+  (severity ignore)
+  (condition "(A.Reference == 'J4' && B.Reference == 'H3') || (A.Reference == 'H3' && B.Reference == 'J4') || (A.Reference == 'J5' && B.Reference == 'H4') || (A.Reference == 'H4' && B.Reference == 'J5')")
+  (constraint courtyard_clearance (min 0mm)))
+
+# The stir-fan terminal's rear latch (4.4 to 6.9 mm above the back) hangs over the vial sensor's
+# ground pin (F-085). This rule silences only "PTH inside courtyard" for U5's pin in J4's courtyard;
+# the courtyards themselves are on opposite sides and are not compared (audit 12).
+(rule "Stir-fan terminal latch over the vial sensor's pin (intended)"
+  (severity ignore)
+  (condition "(A.Reference == 'J4' && B.Reference == 'U5') || (A.Reference == 'U5' && B.Reference == 'J4')")
+  (constraint courtyard_clearance (min 0mm)))
