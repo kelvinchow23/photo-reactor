@@ -281,3 +281,5 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   cart item not replaced. Agent about 60 min, human about 5 min (estimate). Activity: design.
   JLCPCB cart: deep-UV board replaced with the Violumas version on kc's word (Y30, 74.41 USD; Y25 removed);
   five rev A items 652.45 USD before shipping. Nothing ordered. Agent about 15 min, human about 1 min.
+  Independent audit of the deep-UV LED change (commit 65e2502): no defect in the footprint, nets, tracks or
+  exports; findings F-122 to F-125 open. Agent about 10 min, human about 1 min.
