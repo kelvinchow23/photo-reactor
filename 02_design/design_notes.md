@@ -150,8 +150,9 @@ the adapter: the adapter is chosen again if that is ever built.
 **Bring-up and protection parts** (kc, 2026-12-08: "all the small stuff thats easy to
 integrate i would do but dont overcomplicate things")
 
-- **5 V link (JP1), open as assembled.** The board is powered without the Pi, 5 V is checked
-  at TP2 (an LED shows it), and only then is JP1 bridged and the Pi fitted. Nothing clamps
+- **5 V link (JP1), open as assembled.** A 2-pin 2.54 mm header with a jumper cap (a solder
+  jumper until 2026-12-12, see the last section). The board is powered without the Pi, 5 V is
+  checked at TP2 (an LED shows it), and only then is the cap fitted on JP1 and the Pi fitted. Nothing clamps
   5 V if the supply chip later fails shorted: a clamp that would save the Pi needs a crowbar
   circuit, which was judged too much for this board.
 - **Port override (JP101 and so on), open as assembled.** Bridging it switches that port on
@@ -161,7 +162,7 @@ integrate i would do but dont overcomplicate things")
 - **Test pads:** LED module: 12 V, ground, dim, thermistor, LED+ and LED-. Hub: 12 V, 3.3 V,
   1.8 V, ground. Controller: 5 V before and after JP1, as well as the rails and ports.
 - **Bring-up order:** (1) controller alone, no Pi, on a bench supply limited to 0.2 A: 12 V
-  and 5 V at their test points; (2) bridge JP1, fit the Pi, check 3.3 V, all port LEDs off;
+  and 5 V at their test points; (2) fit the JP1 cap, fit the Pi, check 3.3 V, all port LEDs off;
   (3) one hub on one port, bridge that port's override: port LED on, 3.3 V and 1.8 V on the
   hub; (4) open the override, run the software: I2C scan of that branch; (5) one LED module
   at low dim, then the fans; (6) the remaining ports the same way.
@@ -945,3 +946,28 @@ length with 0.14 or 0.25 mm² ferrules.
   schematic and board agree on all four (hub: 8 silkscreen warnings, J4's outline clipped at U5's
   pad, U5's edited footprint). Hub route audit: no acute corners or layer-less vias. The fixes have
   not been audited again.
+
+## 26. Controller: JP1 is a header with a jumper cap, 2026-12-12
+
+Decided by kc, 2026-12-12: "sure yea do the hader and cap for jp1. as long is its not a major
+reroute and breaks everything we've worked up until this point."
+
+- **JP1** (the 5 V link from the supply to the Pi) is now a through-hole 1x02 2.54 mm pin header
+  (KiCad `PinHeader_1x02_P2.54mm_Vertical`), closed with a jumper cap. Pin 1 (supply side) at
+  (41.6, 60.27), pin 2 (Pi side) at (41.6, 57.73); the old solder jumper sat between them.
+- **Board change, local only:** the +5V front track now ends on pin 2, the supply track was
+  extended 0.62 mm to pin 1, the planes were refilled and the JP1 label moved left of the header.
+  No other track, via or part moved. The pads pass through all four layers; the nearest other
+  net is the back track of P2_DIM_A, 0.56 mm from pin 1.
+- **Fitting:** hand-fitted with the Pi socket and the barrel jack (marked DNP for the assembler,
+  on the BOM). The header and the cap are not chosen as parts yet and are not in the parts
+  library. Height with the cap: about 8.5 mm above the board, unconfirmed until the part is chosen.
+- **Build document rules** (not written yet): the cap is off at first power-up; check 5 V at TP2,
+  then fit the cap. Pull the cap before plugging USB into the Pi: with the cap off, the Pi is cut
+  off from the controller's 5 V (answers F-010).
+- **JP101 to JP401** (port overrides) stay open solder jumpers.
+- **Checked:** DRC 0 errors, 0 unconnected, schematic and board agree (1 warning: the barrel
+  jack's library footprint, as before). ERC 0 errors. Placement check passes; the JLCPCB BOM and
+  placement files are unchanged, since JP1 is not placed by the assembler. Outputs re-exported to
+  `electrical/outputs/rev-A/PHR-A-0001_revA_controller`. Not audited by an independent agent.
+- **JLCPCB cart:** still holds the controller before this change (Y23).

@@ -7,7 +7,7 @@ gerber zip: 14 files: photoreactor_quad-B_Cu.gbl, photoreactor_quad-B_Mask.gbs, 
 DRC: 0 errors, 1 warnings, 0 unconnected, 0 parity
 ERC: 0 errors, 0 warnings
 placed by JLCPCB: 155 parts in 31 BOM lines (155 front, 0 back)
-DNP (not placed): A21, J1, R110, R210, R310, R410
+DNP (not placed): A21, J1, JP1, R110, R210, R310, R410
 NOT DNP AND NO LCSC NUMBER (check): none
 in the BOM but not in the placement file (check): none
 JLCPCB rotation corrections: Q1 +270, U1 +270, U22 +270, U24 +270, U101 +270, U102 +270, U201 +270, U202 +270, U301 +270, U302 +270, U401 +270, U402 +270
