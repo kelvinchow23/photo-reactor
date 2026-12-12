@@ -6607,7 +6607,7 @@
 		(descr "SMD pad as test Point, diameter 1.5mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
-			(at 0 1.648 180)
+			(at 0 2.148 180)
 			(layer "B.SilkS")
 			(uuid "dd0655d7-1f14-49ff-bf99-4aa49b9e3bd2")
 			(effects
@@ -8151,7 +8151,7 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP3"
-			(at 0 1.448 180)
+			(at 0 1.948 180)
 			(layer "B.SilkS")
 			(uuid "3c931fba-8995-4b00-83c2-81c392bb3ed5")
 			(effects
@@ -9356,7 +9356,7 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP4"
-			(at 0 1.448 180)
+			(at 2.5 1.198 180)
 			(layer "B.SilkS")
 			(uuid "3690cd5f-84aa-49ca-8b82-e9450d9060d7")
 			(effects
@@ -9742,7 +9742,7 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP6"
-			(at 0 1.448 180)
+			(at 0 1.948 180)
 			(layer "B.SilkS")
 			(uuid "bab2a39e-b25a-4332-89ed-f85a10b6d0ba")
 			(effects
@@ -10791,7 +10791,7 @@
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP5"
-			(at 0 1.448 180)
+			(at 2.5 0.948 180)
 			(layer "B.SilkS")
 			(uuid "ab056801-d02b-4a0d-a95c-4f4e3821fa18")
 			(effects
@@ -12002,16 +12002,6 @@
 		)
 		(fp_line
 			(start -2.22 12.02)
-			(end 12.719999 12.02)
-			(stroke
-				(width 0.12)
-				(type default)
-			)
-			(layer "B.SilkS")
-			(uuid "1d9b4b26-3dea-459e-b1c1-8e5466a57afb")
-		)
-		(fp_line
-			(start -2.22 12.02)
 			(end -2.22 -0.52)
 			(stroke
 				(width 0.12)
@@ -12546,6 +12536,17 @@
 			)
 		)
 	)
+	(gr_rect
+		(start 15.95 3.7)
+		(end 25.95 5.7)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "a0e1d4b5-58ab-4c16-9612-fbe00e6d95e4")
+	)
 	(gr_line
 		(start 0 0)
 		(end 42 0)
@@ -12601,6 +12602,17 @@
 		(at 16.75 53.6 0)
 		(layer "F.SilkS")
 		(uuid "1491f36e-949a-4e2f-8320-c468bd2ee778")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "PHR-0002 rev A"
+		(at 21 7 0)
+		(layer "F.SilkS")
+		(uuid "632b6d55-e07b-49af-88ae-97ad73735afd")
 		(effects
 			(font
 				(size 1 1)
@@ -12748,7 +12760,7 @@
 		)
 	)
 	(gr_text "B"
-		(at 33.2 46 0)
+		(at 33.7 46 0)
 		(layer "B.SilkS")
 		(uuid "5c7833d7-a384-410a-a890-e1d0c26a6e14")
 		(effects
@@ -12784,7 +12796,7 @@
 		)
 	)
 	(gr_text "I2C"
-		(at 34 31 90)
+		(at 34 28.25 90)
 		(layer "B.SilkS")
 		(uuid "f93acf57-d1c0-4454-a070-71011f17a813")
 		(effects

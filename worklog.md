@@ -254,3 +254,12 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Product description set to DIY (HS 902300) on each. New findings F-111 (blue LED polarity in
   the preview) and F-112 (surface finish). Agent about 45 min, human about 10 min.
 
+  Placement and polarity re-check on all five boards (F-115, F-116, F-117, F-105, F-111, F-113):
+  placement export corrected against JLCPCB's own footprints, with a check script kept in
+  `electrical/automation/`; LED footprints checked against the three datasheets; silkscreen
+  warnings cleared; serial-number boxes and rev A title blocks added; all five re-exported and
+  uploaded to JLCPCB as new projects named by part number, each preview checked. Quotes (USD,
+  before shipping): controller 3 assembled 174.41; hub 10 at 225.67; green 10 at 79.77; blue 10
+  at 80.52; deep-UV 10 at 74.65 without its LED. Total 635.02. Nothing saved to the cart or
+  ordered; the cart still holds the five earlier uploads. Product time, activity design: agent
+  about 3 h, human about 20 min (estimate from the session).

@@ -1,0 +1,14 @@
+PHR-A-0002 rev A: hub (bare PCB PHR-0002 rev A)
+4-layer FR-4 1.6 mm, parts on both sides (Standard PCBA). U5 is fitted by hand, after J4.
+
+gerbers: exit 0
+drill: exit 0
+gerber zip: 14 files: photoreactor_hub-B_Cu.gbl, photoreactor_hub-B_Mask.gbs, photoreactor_hub-B_Paste.gbp, photoreactor_hub-B_Silkscreen.gbo, photoreactor_hub-Edge_Cuts.gm1, photoreactor_hub-F_Cu.gtl, photoreactor_hub-F_Mask.gts, photoreactor_hub-F_Paste.gtp, photoreactor_hub-F_Silkscreen.gto, photoreactor_hub-In1_Cu.g1, photoreactor_hub-In2_Cu.g2, photoreactor_hub-NPTH.drl, photoreactor_hub-PTH.drl, photoreactor_hub-job.gbrjob
+DRC: 0 errors, 2 warnings, 0 unconnected, 0 parity
+ERC: 0 errors, 0 warnings
+placed by JLCPCB: 36 parts in 20 BOM lines (3 front, 33 back)
+DNP (not placed): C11, C12, R13, U6
+NOT DNP AND NO LCSC NUMBER (check): U5 (MLX90614ESF-BCC)
+in the BOM but not in the placement file (check): none
+JLCPCB rotation corrections: J2 +180, J3 +180, J4 +180, J5 +180, Q1 +180, Q2 +180, Q3 +180, U1 +180, U2 +180, U3 +270, U4 +270
+JLCPCB position set to the pad centre: J4 (22.000000, -52.500000) -> (16.7500, -47.8750); J5 (30.500000, -52.500000) -> (28.7500, -47.8750)
