@@ -263,3 +263,6 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   at 80.52; deep-UV 10 at 74.65 without its LED. Total 635.02. Nothing saved to the cart or
   ordered; the cart still holds the five earlier uploads. Product time, activity design: agent
   about 3 h, human about 20 min (estimate from the session).
+  JLCPCB cart replaced on kc's instruction: the five earlier uploads removed, the five rev A
+  projects saved in their place (Y23 to Y27), 635.02 USD before shipping; nothing ordered. All
+  five are at the default finish, HASL with lead (F-112 open). Agent about 30 min, human about 2 min.
