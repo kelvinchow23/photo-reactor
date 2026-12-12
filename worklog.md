@@ -279,3 +279,5 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Deep-UV LED: sources checked (F-120), then the module redesigned around the Violumas VS5252C48L6-295
   on kc's word (F-121): new footprint, R4 and TH1 moved, checks clean, rev A outputs re-exported. Not audited;
   cart item not replaced. Agent about 60 min, human about 5 min (estimate). Activity: design.
+  JLCPCB cart: deep-UV board replaced with the Violumas version on kc's word (Y30, 74.41 USD; Y25 removed);
+  five rev A items 652.45 USD before shipping. Nothing ordered. Agent about 15 min, human about 1 min.
