@@ -276,3 +276,6 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Hub sensors (F-119): kc keeps the hub as it is; no pre-order, no board change. Agent about 5 min.
   JLCPCB cart: controller item replaced with the JP1 header version on kc's word (Y29, 174.38 USD);
   five rev A items 652.69 USD before shipping. Nothing ordered. Agent about 15 min, human about 1 min.
+  Deep-UV LED: sources checked (F-120), then the module redesigned around the Violumas VS5252C48L6-295
+  on kc's word (F-121): new footprint, R4 and TH1 moved, checks clean, rev A outputs re-exported. Not audited;
+  cart item not replaced. Agent about 60 min, human about 5 min (estimate). Activity: design.

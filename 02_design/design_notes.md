@@ -677,6 +677,26 @@ green/blue module (section 19) with one LED.
   Renders and the schematic: `02_design/reviews/pcb_2026-12-10_deep_uv/`. No audit of its own:
   it goes into the one final audit with the other boards (batch rule).
 
+### Change 2026-12-12: LED is the Violumas VS5252C48L6-295 (F-121)
+
+The LED above (BeyondUV ZXS39E-285) is replaced. JLCPCB places no deep-UV LED on this board, and
+kc has bought a Violumas VC1X1C48L6-295 COB module to bench-test; the VS5252C48L6-295 is the same
+chip and lens as a solderable part, so the module is designed around it.
+
+- **LED:** Violumas VS5252C48L6-295, 295 nm (UV-B), 95 mW typical at 700 mA, Vf 5.1 to 6.2 V,
+  1 A max, Tj max 90 C, 0.9 C/W junction to solder joint, 5.2 x 5.2 x 3.3 mm, 60 degree lens.
+  Bought from Violumas by quote. Fitted by hand, by reflow (datasheet profile, page 5).
+- **Footprint:** `LED_Violumas_VS5252`, the datasheet's recommended solder pad: three strips
+  4.60 mm long (anode 1.10, pillar 1.50, cathode 1.10, gaps 0.45). Anode toward R4; the silkscreen
+  circle marks the cathode corner. The pillar pad stays on its own copper island (LED1_TH).
+- **Moved to clear the larger body:** R4 by 1.0 mm (the 12 V track under it moved with it), TH1 by
+  0.5 mm.
+- **Drive current:** unchanged, 256 mA (R1 0.39 ohm). The driver parts are rated for 700 mA; the
+  current is set after the bench test by changing R1 only.
+- **Marking:** front silkscreen "UV-B 295nm".
+- **Not in the JLCPCB files:** D1 has no LCSC number, so the parts list and placement file leave
+  it out.
+
 ## 21. LED modules single-sided on metal core, 2026-12-10
 
 kc, 2026-12-10, asked for a single-sided board that keeps a clean column for the housing, laid
