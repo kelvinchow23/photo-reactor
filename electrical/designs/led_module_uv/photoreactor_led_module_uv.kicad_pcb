@@ -2012,7 +2012,7 @@
 		(layer "F.Cu")
 		(uuid "451650b2-339b-4ff0-8e08-5ce61a74ccd5")
 		(at 21 31 180)
-		(descr "Violumas VS5252C48L6 mid-power UV LED, 5.2 x 5.2 x 3.3 mm with 60 degree lens. Land pattern from the datasheet (VS5252C48L6-295 Rev 040725) page 4, recommended solder pad: three strips 4.60 long, anode 1.10, gap 0.45, pillar 1.50, gap 0.45, cathode 1.10. Drawn with the anode (1) left and the cathode (2) right, as on the reel; cathode mark at the top right. Pad 3 is the pillar (thermal) pad.")
+		(descr "Violumas VS5252C48L6 mid-power UV LED, 5.2 x 5.2 x 3.3 mm with 60 degree lens. Land pattern from the datasheet (VS5252C48L6-295 Rev 040725) page 4, recommended solder pad: three strips 4.60 long, anode 1.10, gap 0.45, pillar 1.50, gap 0.45, cathode 1.10. Drawn with the anode (1) left and the cathode (2) right, as on the reel; cathode mark at the top right. Pad 3 is the pillar (thermal) pad. No paste openings: the LED is fitted by hand, so the pads are left flat (F-123). Silkscreen A and K mark the anode and cathode sides (F-122).")
 		(tags "LED UV UVB UVC 295nm 275nm VS5252 Violumas")
 		(property "Reference" "D1"
 			(at 0 -3.7 180)
@@ -2036,7 +2036,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://violumas.com/wp-content/uploads/2025/04/VS5252C48L6-295-Rev040725.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2149,24 +2149,46 @@
 			(layer "F.Fab")
 			(uuid "7679cf03-ae77-4795-97f6-10d03b9f176c")
 		)
+		(fp_text user "K"
+			(at 2.05 -3.75 0)
+			(layer "F.SilkS")
+			(uuid "b2a9087f-96d6-4026-82dc-898c5e574faa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(fp_text user "A"
+			(at -2.05 -3.75 0)
+			(layer "F.SilkS")
+			(uuid "f578e7f2-aa9a-4239-a194-7a6539319331")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(pad "1" smd rect
 			(at -1.75 0 180)
 			(size 1.1 4.6)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/LED_A")
 			(uuid "0fc38ee1-0abc-4125-ab0c-ef0645a116d5")
 		)
 		(pad "2" smd rect
 			(at 1.75 0 180)
 			(size 1.1 4.6)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/LED_N")
 			(uuid "db884ea7-80b6-471b-9667-00cb474affb3")
 		)
 		(pad "3" smd rect
 			(at 0 0 180)
 			(size 1.5 4.6)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/LED1_TH")
 			(uuid "2752d344-c972-4dd3-80b4-331f652c8ce6")
 		)
