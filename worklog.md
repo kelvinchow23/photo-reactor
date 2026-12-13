@@ -289,3 +289,6 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   JLCPCB cart after kc signed in: deep-UV board replaced (Y31, same options, 12 of 12 parts matched, 74.41 USD;
   Y30 removed); cart total 652.45 USD, nothing ordered. Three independent reviewers started on all five
   boards at kc's request. Agent about 15 min, human about 2 min.
+  G0 and G1: kc's approval of 2026-12-12 (given in the housing session) recorded; plan.yaml, requirements.yaml
+  (15, renumbered, mapping in its header) and risks.csv written from the reviewed copy; DR-001 minutes added.
+  Agent about 25 min (planning, requirements).

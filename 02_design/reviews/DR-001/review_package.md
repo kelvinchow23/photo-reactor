@@ -100,3 +100,20 @@ Each has a recommendation; accept it or change it.
 - Heat sink: none chosen; the housing leaves a 30 x 30 mm zone, up to about 8 mm high.
 - Board findings still open in `02_design/reviews/findings.csv` (F-008 to F-013, F-034,
   F-040 to F-048), and kc's last look at the three boards.
+
+## Minutes and decision (added 2026-12-13)
+
+- **Reviewed:** the review copy 'Photoreactor rev A: G0 and G1 review' (Claude Docs, rev 45), revised
+  with kc on 2026-12-11: goal and problem rewritten around what the photoreactor does;
+  requirements cut to 15, renumbered, each with one passing test; light-tightness added
+  (REQ-005); risks re-cited, RISK-022 raised to 4 x 3. The sections above this one are the
+  earlier draft of 2026-12-10 and cite the old requirement numbers
+  (`01_requirements/requirements.yaml` holds the mapping).
+- **Decision:** G0 and G1 approved by kc on 2026-12-12, in the session 'Photoreactor housings in
+  Fusion (rev A)': "approve g0/g1 and iguess do this deviation if needed". Recorded on
+  2026-12-13 in `00_planning/plan.yaml` (gates). G2 is not approved.
+- **Carried with the approval, as recommended in the review copy:** the cooling fan is 40 mm;
+  RISK-008 reads UV-B; the stir fan PWM bench check (RISK-021) is an open item for G2; no cost
+  target in rev A, the actual cost per reactor is reported at G4.
+- **Open at approval:** the rev A design does not yet meet REQ-005 (open top), REQ-012 (senses
+  the fan, not the stir bar) and REQ-014 (visible light only).
