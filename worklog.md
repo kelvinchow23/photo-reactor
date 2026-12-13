@@ -292,3 +292,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   G0 and G1: kc's approval of 2026-12-12 (given in the housing session) recorded; plan.yaml, requirements.yaml
   (15, renumbered, mapping in its header) and risks.csv written from the reviewed copy; DR-001 minutes added.
   Agent about 25 min (planning, requirements).
+  Final independent check of all five boards (three fresh agents): no electrical defect found on any board.
+  One drawing error: the hub's fan terminals are drawn back to front in the footprint and STEP (F-126); pads and
+  placement are right, the real body overhangs the board edge by 1.43 mm. Checked in JLCPCB's placement preview
+  with a trial quote that was not saved; cart unchanged (six items, 652.45 USD, nothing ordered). Findings
+  F-126 to F-130 recorded, none decided. Agent about 40 min (design review).
