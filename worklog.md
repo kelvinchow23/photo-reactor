@@ -300,3 +300,6 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - 2026-12-13: controller silkscreen marks added on kc's word (9d6a02e); JLCPCB cart: controller item replaced
   (Y32, 174.08 USD; Y29 removed; same options, 31 of 31 parts matched). Cart total 652.15 USD, nothing ordered.
   Hub fan connector choice raised by kc (F-131). Agent about 35 min (design).
+- 2026-12-13: kc keeps the push-in fan terminals (F-131). Hub: terminal outline redrawn, back silkscreen marks
+  added (92e24e6); JLCPCB cart: hub item replaced (Y33, 242.98 USD; Y28 removed). Cart total 651.76 USD,
+  nothing ordered. Agent about 45 min (design).
