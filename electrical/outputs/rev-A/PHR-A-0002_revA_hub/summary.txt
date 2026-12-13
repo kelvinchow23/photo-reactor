@@ -4,7 +4,7 @@ PHR-A-0002 rev A: hub (bare PCB PHR-0002 rev A)
 gerbers: exit 0
 drill: exit 0
 gerber zip: 14 files: photoreactor_hub-B_Cu.gbl, photoreactor_hub-B_Mask.gbs, photoreactor_hub-B_Paste.gbp, photoreactor_hub-B_Silkscreen.gbo, photoreactor_hub-Edge_Cuts.gm1, photoreactor_hub-F_Cu.gtl, photoreactor_hub-F_Mask.gts, photoreactor_hub-F_Paste.gtp, photoreactor_hub-F_Silkscreen.gto, photoreactor_hub-In1_Cu.g1, photoreactor_hub-In2_Cu.g2, photoreactor_hub-NPTH.drl, photoreactor_hub-PTH.drl, photoreactor_hub-job.gbrjob
-DRC: 0 errors, 2 warnings, 0 unconnected, 0 parity
+DRC: 0 errors, 1 warnings, 0 unconnected, 0 parity
 ERC: 0 errors, 0 warnings
 placed by JLCPCB: 36 parts in 20 BOM lines (3 front, 33 back)
 DNP (not placed): C11, C12, R13, U6
