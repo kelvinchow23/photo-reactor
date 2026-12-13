@@ -286,3 +286,6 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - 2026-12-13: deep-UV audit fixes applied (kc: 'Apply the fixes'): A/K silkscreen, no paste on the LED pads,
   driver note; DRC 0/0/0, placement check passes; re-exported. JLCPCB cart item Y30 not replaced: the
   browser was signed out of JLCPCB. Agent about 25 min, human about 1 min.
+  JLCPCB cart after kc signed in: deep-UV board replaced (Y31, same options, 12 of 12 parts matched, 74.41 USD;
+  Y30 removed); cart total 652.45 USD, nothing ordered. Three independent reviewers started on all five
+  boards at kc's request. Agent about 15 min, human about 2 min.
