@@ -691,11 +691,16 @@ chip and lens as a solderable part, so the module is designed around it.
   circle marks the cathode corner. The pillar pad stays on its own copper island (LED1_TH).
 - **Moved to clear the larger body:** R4 by 1.0 mm (the 12 V track under it moved with it), TH1 by
   0.5 mm.
-- **Drive current:** unchanged, 256 mA (R1 0.39 ohm). The driver parts are rated for 700 mA; the
-  current is set after the bench test by changing R1 only.
+- **Drive current:** unchanged, 256 mA (R1 0.39 ohm). Any increase is set after the bench test and
+  is not only a change of R1: the inductor's rating and the heat path are checked first (F-124).
 - **Marking:** front silkscreen "UV-B 295nm".
 - **Not in the JLCPCB files:** D1 has no LCSC number, so the parts list and placement file leave
   it out.
+- **After the audit, 2026-12-13 (F-122, F-123, F-125):** silkscreen "A" and "K" beside D1; no
+  paste openings on D1's pads, so they arrive flat for hand fitting; the driver note reads AL8861.
+  The LED has no polarity mark on top (only a notch in the pillar pad underneath) and a 5 V
+  reverse limit: the build document checks its direction at 5 V or less across TP5 and TP6
+  before 12 V is applied.
 
 ## 21. LED modules single-sided on metal core, 2026-12-10
 

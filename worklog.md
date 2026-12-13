@@ -283,3 +283,6 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   five rev A items 652.45 USD before shipping. Nothing ordered. Agent about 15 min, human about 1 min.
   Independent audit of the deep-UV LED change (commit 65e2502): no defect in the footprint, nets, tracks or
   exports; findings F-122 to F-125 open. Agent about 10 min, human about 1 min.
+- 2026-12-13: deep-UV audit fixes applied (kc: 'Apply the fixes'): A/K silkscreen, no paste on the LED pads,
+  driver note; DRC 0/0/0, placement check passes; re-exported. JLCPCB cart item Y30 not replaced: the
+  browser was signed out of JLCPCB. Agent about 25 min, human about 1 min.
