@@ -297,3 +297,6 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   placement are right, the real body overhangs the board edge by 1.43 mm. Checked in JLCPCB's placement preview
   with a trial quote that was not saved; cart unchanged (six items, 652.45 USD, nothing ordered). Findings
   F-126 to F-130 recorded, none decided. Agent about 40 min (design review).
+- 2026-12-13: controller silkscreen marks added on kc's word (9d6a02e); JLCPCB cart: controller item replaced
+  (Y32, 174.08 USD; Y29 removed; same options, 31 of 31 parts matched). Cart total 652.15 USD, nothing ordered.
+  Hub fan connector choice raised by kc (F-131). Agent about 35 min (design).
