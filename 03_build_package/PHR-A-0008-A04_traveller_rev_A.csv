@@ -1,0 +1,10 @@
+item,check,pass_fail,initials,date,comments,nc
+Step 1,Inserts: tray: All inserts flush and square; M2.5 in the four posts in the middle.,,,,,
+Step 2,Controller board into the tray: Barrel jack lines up with its window; Qwiic socket with the +X window.,,,,,
+Step 3,Pi standoffs: Standoffs upright and snug; nylon not cracked.,,,,,
+Step 4,"Raspberry Pi: Every header pin in the socket, none offset by a row.",,,,,
+Step 5,Lid: Lid flat; port lights visible through their holes.,,,,,
+Final 1,Every screw tight; nothing loose inside,,,,,
+Final 2,"Barrel jack, Qwiic socket and the four ports reachable",,,,,
+Final 3,microSD card in the Pi,,,,,
+BC-004,Controller unit power-up with the Pi,,,,,
