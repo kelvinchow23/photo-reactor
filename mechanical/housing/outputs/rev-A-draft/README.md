@@ -122,8 +122,7 @@ Print: tray floor down; lid top face down. ASA, red, no supports.
 ## Unconfirmed
 
 - Vial outside diameter (17 assumed) and height.
-- Magnet size and spacing: carrier copies the as-found `magnet-holder v2` (5.3 holes, 8 apart);
-  the as-found assembly shows 6 mm magnets 10 apart.
+- Magnet pockets: 6.6 dia x 3.3 deep at 7.8 centres, for 1/4 x 1/8 in discs (HWX-0010, McMaster 5862K103; kc 2026-12-14). Carrier v4. Fit not yet tried on a print.
 - Heights of parts with no KiCad 3D model: LEDs, Pico-Lock connectors and plugs, MLX90614 can,
   push-in terminals. The channel and cable band depths are sized on estimates.
 - Fan lead lengths: the cooling fan is on the shroud and its lead goes to the hub; the stir fan

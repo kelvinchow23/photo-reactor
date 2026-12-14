@@ -8,16 +8,17 @@ FILE_DESCRIPTION(
 /* description */ (
 'Photoreactor magnet carrier (rev A draft): sits on the stir fan hub a
 nd carries two magnets 2 mm under the vial seat. Hub recess, magnet ho
-le size and spacing copied from the as-found magnet-holder v2; magnet 
-size unconfirmed. Print flat, recess up. Made by: agent, modelled, 202
-6-12-08. Human check: none. Colour red (all printed parts red, kc 2026
--12-12). Renamed 2026-12-12 from "Photoreactor magnet carrier" v2 (sam
-e geometry) when the part number was allocated.'),
+le size and spacing copied from the as-found magnet-holder v2; pockets
+ resized 2026-12-14 for 1/4 x 1/8 in disc magnets (McMaster 5862K103).
+ Print flat, recess up. Made by: agent, modelled, 2026-12-08. Human ch
+eck: none. Colour red (all printed parts red, kc 2026-12-12). Renamed 
+2026-12-12 from "Photoreactor magnet carrier" v2 (same geometry) when 
+the part number was allocated.'),
 /* implementation_level */ '2;1');
 
 FILE_NAME(
 /* name */ 'PHR-0008_magnet_carrier_rev_A.step',
-/* time_stamp */ '2026-12-12T05:34:54-05:00',
+/* time_stamp */ '2026-12-14T02:22:08-05:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -66,14 +67,14 @@ DATA;
 #45=LINE('',#200,#49);
 #46=LINE('',#207,#50);
 #47=LINE('',#214,#51);
-#48=VECTOR('',#154,2.65);
-#49=VECTOR('',#163,2.65);
+#48=VECTOR('',#154,3.3);
+#49=VECTOR('',#163,3.3);
 #50=VECTOR('',#172,6.75);
 #51=VECTOR('',#181,8.);
-#52=CIRCLE('',#132,2.65);
-#53=CIRCLE('',#133,2.65);
-#54=CIRCLE('',#136,2.65);
-#55=CIRCLE('',#137,2.65);
+#52=CIRCLE('',#132,3.3);
+#53=CIRCLE('',#133,3.3);
+#54=CIRCLE('',#136,3.3);
+#55=CIRCLE('',#137,3.3);
 #56=CIRCLE('',#140,6.75);
 #57=CIRCLE('',#141,6.75);
 #58=CIRCLE('',#144,8.);
@@ -122,8 +123,8 @@ DATA;
 #101=ORIENTED_EDGE('',*,*,#71,.T.);
 #102=ORIENTED_EDGE('',*,*,#79,.F.);
 #103=ORIENTED_EDGE('',*,*,#74,.T.);
-#104=CYLINDRICAL_SURFACE('',#131,2.65);
-#105=CYLINDRICAL_SURFACE('',#135,2.65);
+#104=CYLINDRICAL_SURFACE('',#131,3.3);
+#105=CYLINDRICAL_SURFACE('',#135,3.3);
 #106=CYLINDRICAL_SURFACE('',#139,6.75);
 #107=CYLINDRICAL_SURFACE('',#143,8.);
 #108=ADVANCED_FACE('',(#23),#104,.F.);
@@ -213,20 +214,20 @@ POSITIVE_RATIO_MEASURE(8000.),#121);
 #186=DIRECTION('center_axis',(0.,0.,1.));
 #187=DIRECTION('ref_axis',(1.,0.,0.));
 #188=CARTESIAN_POINT('',(0.,0.,0.));
-#189=CARTESIAN_POINT('Origin',(-4.,0.,7.55));
-#190=CARTESIAN_POINT('',(-6.65,3.24531401774049E-16,8.6));
-#191=CARTESIAN_POINT('Origin',(-4.,0.,8.6));
-#192=CARTESIAN_POINT('',(-6.65,3.24531401774049E-16,6.5));
-#193=CARTESIAN_POINT('',(-6.65,3.24531401774049E-16,7.55));
-#194=CARTESIAN_POINT('Origin',(-4.,0.,6.5));
-#195=CARTESIAN_POINT('Origin',(-4.,0.,6.5));
-#196=CARTESIAN_POINT('Origin',(4.,0.,7.55));
-#197=CARTESIAN_POINT('',(1.35,3.24531401774049E-16,8.6));
-#198=CARTESIAN_POINT('Origin',(4.,0.,8.6));
-#199=CARTESIAN_POINT('',(1.35,3.24531401774049E-16,6.5));
-#200=CARTESIAN_POINT('',(1.35,3.24531401774049E-16,7.55));
-#201=CARTESIAN_POINT('Origin',(4.,0.,6.5));
-#202=CARTESIAN_POINT('Origin',(4.,0.,6.5));
+#189=CARTESIAN_POINT('Origin',(-3.9,0.,6.95));
+#190=CARTESIAN_POINT('',(-7.2,4.04133443718627E-16,8.6));
+#191=CARTESIAN_POINT('Origin',(-3.9,0.,8.6));
+#192=CARTESIAN_POINT('',(-7.2,4.04133443718627E-16,5.3));
+#193=CARTESIAN_POINT('',(-7.2,4.04133443718627E-16,6.95));
+#194=CARTESIAN_POINT('Origin',(-3.9,0.,5.3));
+#195=CARTESIAN_POINT('Origin',(-3.9,0.,5.3));
+#196=CARTESIAN_POINT('Origin',(3.9,0.,6.95));
+#197=CARTESIAN_POINT('',(0.6,4.04133443718627E-16,8.6));
+#198=CARTESIAN_POINT('Origin',(3.9,0.,8.6));
+#199=CARTESIAN_POINT('',(0.6,4.04133443718627E-16,5.3));
+#200=CARTESIAN_POINT('',(0.6,4.04133443718627E-16,6.95));
+#201=CARTESIAN_POINT('Origin',(3.9,0.,5.3));
+#202=CARTESIAN_POINT('Origin',(3.9,0.,5.3));
 #203=CARTESIAN_POINT('Origin',(0.,0.,0.));
 #204=CARTESIAN_POINT('',(6.75,-8.26636589424463E-16,0.));
 #205=CARTESIAN_POINT('Origin',(0.,0.,0.));
@@ -298,11 +299,12 @@ SOLID_ANGLE_UNIT()
 #236=PRODUCT('PHR-0008','PHR-0008 Magnet carrier',
 'Photoreactor magnet carrier (rev A draft): sits on the stir fan hub a
 nd carries two magnets 2 mm under the vial seat. Hub recess, magnet ho
-le size and spacing copied from the as-found magnet-holder v2; magnet 
-size unconfirmed. Print flat, recess up. Made by: agent, modelled, 202
-6-12-08. Human check: none. Colour red (all printed parts red, kc 2026
--12-12). Renamed 2026-12-12 from "Photoreactor magnet carrier" v2 (sam
-e geometry) when the part number was allocated.',(#235));
+le size and spacing copied from the as-found magnet-holder v2; pockets
+ resized 2026-12-14 for 1/4 x 1/8 in disc magnets (McMaster 5862K103).
+ Print flat, recess up. Made by: agent, modelled, 2026-12-08. Human ch
+eck: none. Colour red (all printed parts red, kc 2026-12-12). Renamed 
+2026-12-12 from "Photoreactor magnet carrier" v2 (same geometry) when 
+the part number was allocated.',(#235));
 #237=PRESENTATION_STYLE_ASSIGNMENT((#239));
 #238=PRESENTATION_STYLE_ASSIGNMENT((#240));
 #239=SURFACE_STYLE_USAGE(.BOTH.,#241);

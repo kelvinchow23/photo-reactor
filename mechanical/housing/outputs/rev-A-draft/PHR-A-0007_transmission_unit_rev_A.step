@@ -13,7 +13,7 @@ nt, modelled, 2026-12-08. Human check: none.'),
 
 FILE_NAME(
 /* name */ 'PHR-A-0007_transmission_unit_rev_A.step',
-/* time_stamp */ '2026-12-14T01:52:40-05:00',
+/* time_stamp */ '2026-12-14T02:23:42-05:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -3102,8 +3102,8 @@ SHAPE_REPRESENTATION_RELATIONSHIP()
 #1882=CYLINDRICAL_SURFACE('',#63106,2.6162);
 #1883=CYLINDRICAL_SURFACE('',#63138,8.75);
 #1884=CYLINDRICAL_SURFACE('',#63185,17.2);
-#1885=CYLINDRICAL_SURFACE('',#63189,2.65);
-#1886=CYLINDRICAL_SURFACE('',#63193,2.65);
+#1885=CYLINDRICAL_SURFACE('',#63189,3.3);
+#1886=CYLINDRICAL_SURFACE('',#63193,3.3);
 #1887=CYLINDRICAL_SURFACE('',#63197,6.75);
 #1888=CYLINDRICAL_SURFACE('',#63201,8.);
 #1889=CYLINDRICAL_SURFACE('',#63214,0.12);
@@ -3862,10 +3862,10 @@ SHAPE_REPRESENTATION_RELATIONSHIP()
 #2642=CIRCLE('',#63180,17.2);
 #2643=CIRCLE('',#63181,17.2);
 #2644=CIRCLE('',#63186,17.2);
-#2645=CIRCLE('',#63190,2.65);
-#2646=CIRCLE('',#63191,2.65);
-#2647=CIRCLE('',#63194,2.65);
-#2648=CIRCLE('',#63195,2.65);
+#2645=CIRCLE('',#63190,3.3);
+#2646=CIRCLE('',#63191,3.3);
+#2647=CIRCLE('',#63194,3.3);
+#2648=CIRCLE('',#63195,3.3);
 #2649=CIRCLE('',#63198,6.75);
 #2650=CIRCLE('',#63199,6.75);
 #2651=CIRCLE('',#63202,8.);
@@ -19759,8 +19759,8 @@ SHAPE_REPRESENTATION_RELATIONSHIP()
 #18313=VECTOR('',#68521,10.);
 #18314=VECTOR('',#68530,10.);
 #18315=VECTOR('',#68533,10.);
-#18316=VECTOR('',#68546,2.65);
-#18317=VECTOR('',#68555,2.65);
+#18316=VECTOR('',#68546,3.3);
+#18317=VECTOR('',#68555,3.3);
 #18318=VECTOR('',#68564,6.75);
 #18319=VECTOR('',#68573,8.);
 #18320=VECTOR('',#68590,1.);
@@ -86989,20 +86989,20 @@ POSITIVE_RATIO_MEASURE(8000.),#62501);
 #85089=CARTESIAN_POINT('Origin',(2.22044604925031E-15,-0.400000000000025,
 0.));
 #85090=CARTESIAN_POINT('',(0.,0.,0.));
-#85091=CARTESIAN_POINT('Origin',(-4.,0.,7.55));
-#85092=CARTESIAN_POINT('',(-6.65,3.24531401774049E-16,8.6));
-#85093=CARTESIAN_POINT('Origin',(-4.,0.,8.6));
-#85094=CARTESIAN_POINT('',(-6.65,3.24531401774049E-16,6.5));
-#85095=CARTESIAN_POINT('',(-6.65,3.24531401774049E-16,7.55));
-#85096=CARTESIAN_POINT('Origin',(-4.,0.,6.5));
-#85097=CARTESIAN_POINT('Origin',(-4.,0.,6.5));
-#85098=CARTESIAN_POINT('Origin',(4.,0.,7.55));
-#85099=CARTESIAN_POINT('',(1.35,3.24531401774049E-16,8.6));
-#85100=CARTESIAN_POINT('Origin',(4.,0.,8.6));
-#85101=CARTESIAN_POINT('',(1.35,3.24531401774049E-16,6.5));
-#85102=CARTESIAN_POINT('',(1.35,3.24531401774049E-16,7.55));
-#85103=CARTESIAN_POINT('Origin',(4.,0.,6.5));
-#85104=CARTESIAN_POINT('Origin',(4.,0.,6.5));
+#85091=CARTESIAN_POINT('Origin',(-3.9,0.,6.95));
+#85092=CARTESIAN_POINT('',(-7.2,4.04133443718627E-16,8.6));
+#85093=CARTESIAN_POINT('Origin',(-3.9,0.,8.6));
+#85094=CARTESIAN_POINT('',(-7.2,4.04133443718627E-16,5.3));
+#85095=CARTESIAN_POINT('',(-7.2,4.04133443718627E-16,6.95));
+#85096=CARTESIAN_POINT('Origin',(-3.9,0.,5.3));
+#85097=CARTESIAN_POINT('Origin',(-3.9,0.,5.3));
+#85098=CARTESIAN_POINT('Origin',(3.9,0.,6.95));
+#85099=CARTESIAN_POINT('',(0.6,4.04133443718627E-16,8.6));
+#85100=CARTESIAN_POINT('Origin',(3.9,0.,8.6));
+#85101=CARTESIAN_POINT('',(0.6,4.04133443718627E-16,5.3));
+#85102=CARTESIAN_POINT('',(0.6,4.04133443718627E-16,6.95));
+#85103=CARTESIAN_POINT('Origin',(3.9,0.,5.3));
+#85104=CARTESIAN_POINT('Origin',(3.9,0.,5.3));
 #85105=CARTESIAN_POINT('Origin',(0.,0.,0.));
 #85106=CARTESIAN_POINT('',(6.75,-8.26636589424463E-16,0.));
 #85107=CARTESIAN_POINT('Origin',(0.,0.,0.));
@@ -105249,11 +105249,12 @@ t_od by flat_inset 0.8.',(#102273));
 #102280=PRODUCT('PHR-0008','PHR-0008 Magnet carrier',
 'Photoreactor magnet carrier (rev A draft): sits on the stir fan hub a
 nd carries two magnets 2 mm under the vial seat. Hub recess, magnet ho
-le size and spacing copied from the as-found magnet-holder v2; magnet 
-size unconfirmed. Print flat, recess up. Made by: agent, modelled, 202
-6-12-08. Human check: none. Colour red (all printed parts red, kc 2026
--12-12). Renamed 2026-12-12 from "Photoreactor magnet carrier" v2 (sam
-e geometry) when the part number was allocated.',(#102273));
+le size and spacing copied from the as-found magnet-holder v2; pockets
+ resized 2026-12-14 for 1/4 x 1/8 in disc magnets (McMaster 5862K103).
+ Print flat, recess up. Made by: agent, modelled, 2026-12-08. Human ch
+eck: none. Colour red (all printed parts red, kc 2026-12-12). Renamed 
+2026-12-12 from "Photoreactor magnet carrier" v2 (same geometry) when 
+the part number was allocated.',(#102273));
 #102281=PRODUCT('PHR-A-0003','PHR-A-0003 LED module PCBA green',
 'Custom PCB, draft, 42 x 55 mm (the hub footprint), single-sided alumi
 nium metal core: every part on the LED side, a notch x 14..28, y 0..7 

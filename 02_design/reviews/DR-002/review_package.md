@@ -23,8 +23,8 @@ building and testing are made in the design and re-exported under revision A, be
 | PHR-A-0003 LED module, green | A | KiCad `electrical/designs/led_module` |
 | PHR-A-0004 LED module, blue | A | KiCad `electrical/designs/led_module` |
 | PHR-A-0005 LED module, deep-UV 295 nm | A | KiCad `electrical/designs/led_module_uv` |
-| PHR-A-0006 photoreactor | A | Fusion PHR-A-0006 Photoreactor v8 (Base v5, Body v4, Vial insert v4, Magnet carrier v3, Shroud v4) |
-| PHR-A-0007 photometer (transmission unit) | A | Fusion PHR-A-0007 Transmission unit v7 (same printed parts) |
+| PHR-A-0006 photoreactor | A | Fusion PHR-A-0006 Photoreactor v9 (Base v5, Body v4, Vial insert v4, Magnet carrier v4, Shroud v4) |
+| PHR-A-0007 photometer (transmission unit) | A | Fusion PHR-A-0007 Transmission unit v8 (same printed parts) |
 | PHR-A-0008 controller unit | A | Fusion PHR-A-0008 Controller v3 (Tray v4, Lid v3) |
 
 ## Where to look
@@ -67,8 +67,8 @@ building and testing are made in the design and re-exported under revision A, be
   the Pi (PHR-A-0008 step 4).
 - **Who made it:** the housing session (agent), directed by kc; tests added by this session.
 - **Not done:** the buildability checks in the CAD (tool reach, insertion paths, closing
-  order) were not run; cable routes in the pictures are approximate; the magnets are not on
-  any BOM (the magnet step says so); the hub model lacks C11, C12, R13 and the controller
+  order) were not run; cable routes in the pictures are approximate; the magnets were added
+  to the BOMs on 2026-12-14 (HWX-0010, 2 per unit); the hub model lacks C11, C12, R13 and the controller
   model predates the JP1 header. The housing is expected to change after the board test. Base v5 offsets the M6 tabs so units dock side by side at 100 mm centres (kc, 2026-12-14). Tray v4 adds an opening for a micro-B panel jack (Adafruit 3258, lab stock); the jack has no PN yet and is not modelled.
 
 ## Change group 3: TP-001 and the operating guide
@@ -87,7 +87,7 @@ building and testing are made in the design and re-exported under revision A, be
   Controller hand-fitted parts not chosen (F-128). Violumas LED by quote.
 - **Anything new or unproven?** The push-in fan terminals (F-127, pole continuity), the
   stir fan at 1.5 kHz PWM (RISK-021), the Violumas LED's heat path (F-103, not powered in rev A).
-- **Buildable from the package alone?** Boards: yes once F-128 is closed. Housing: not until the magnets are on the BOM; buildability checks not run.
+- **Buildable from the package alone?** Boards: yes once F-128 is closed. Housing: buildability checks not run.
 - **Guide carries every warning a control relies on?** Yes (section 3).
 - **Every independent finding dispositioned?** Proposed for all 57 open: 20 done, 18 accept,
   14 accept with an action, 4 no longer apply, 1 open (F-128).
@@ -102,5 +102,5 @@ building and testing are made in the design and re-exported under revision A, be
    need it.
 4. **RISK-021:** the stir fan PWM bench check has no record; TP-001 step 14 covers it.
 5. **TP-001 numbers** proposed by the agent (above).
-6. **Magnets:** not on the PHR-A-0006/0007 BOMs. kc ordered McMaster 5862K103 (1/4 x 1/8 in discs, 50) through the pooled purchase on 2026-12-12; confirm that is the part.
+6. **Magnets:** HWX-0010 (McMaster 5862K103, 1/4 x 1/8 in) added to the PHR-A-0006/0007 BOMs, 2 per unit; carrier pockets resized to suit (kc, 2026-12-14). Closed.
 7. **Housing buildability checks** not run; the housing will be reworked after the board test.

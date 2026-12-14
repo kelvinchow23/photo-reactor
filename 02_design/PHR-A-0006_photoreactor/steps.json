@@ -5,7 +5,7 @@
   "status": "Draft",
   "date": "2026-12-14",
   "approval": "not approved",
-  "design_source": "Fusion PHR-A-0006 Photoreactor v8",
+  "design_source": "Fusion PHR-A-0006 Photoreactor v9",
   "appendices": {
     "A01": "BOM (PHR-A-0006-A01_bom_rev_A.csv)",
     "A02": "Make files (PHR-A-0006-A02_make_files_rev_A.zip)",
@@ -147,6 +147,12 @@
       "label": "Pico-Lock 12-way cable, 300 mm",
       "qty": 1,
       "pn": "ECW-0010"
+    },
+    {
+      "callout": "H6",
+      "label": "Magnet 1/4 x 1/8 in",
+      "qty": 2,
+      "pn": "HWX-0010"
     }
   ],
   "before_you_start": {
@@ -217,9 +223,9 @@
     },
     {
       "title": "Magnets into the carrier",
-      "parts": "A4 ×1",
+      "parts": "A4 ×1 + H6 ×2",
       "do": [
-        "Glue the two stir magnets into the holes of A4, opposite poles up."
+        "Glue H6 ×2 into the pockets of A4, opposite poles up."
       ],
       "_parts": {
         "PHR-0008": 1
@@ -228,7 +234,7 @@
       "tools": "Cyanoacrylate glue",
       "check": "Magnets flush, one north up and one south up (test with a third magnet).",
       "notes": [
-        "GAP: the magnets are not on the BOM yet (size and part number not chosen; as found 6 mm discs). Holes 5.3 mm, 8 mm apart: unconfirmed against the magnets."
+        "Pockets 6.6 mm wide and 3.3 mm deep for 1/4 × 1/8 in discs; the fit is not yet tried on a print."
       ],
       "picture": "pictures/step04.png"
     },
