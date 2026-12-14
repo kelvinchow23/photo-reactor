@@ -418,13 +418,13 @@
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../../libraries/3dmodels/JILN_JL212R-SMT-35004BP1_1x04_P3.50mm_Horizontal.step"
 		(offset
-			(xyz 0 0 0)
+			(xyz 10.5 9.25 0)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 0)
+			(xyz 0 0 180)
 		)
 	)
 )
