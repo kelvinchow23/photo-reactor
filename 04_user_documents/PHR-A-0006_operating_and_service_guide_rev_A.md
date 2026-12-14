@@ -39,6 +39,8 @@ runs up to four units. For scientists running photochemistry in a self-driving l
 - Fix the unit to the deck with two M6 screws; fix the controller beside it.
 - Connect the unit to a controller port with the 12-way cable, and the 12 V adapter to the
   controller. Connect the controller to the network.
+- Power: 12 V, 3 A at most into the controller (the board's input limit, F-073). Use the
+  adapter on the BOM.
 - Everything is off at power-up until the software commands it (REQ-004).
 - Not decided: software setup, network name and how a user reaches the unit.
 
