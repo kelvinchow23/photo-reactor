@@ -1,7 +1,9 @@
 # JLCPCB order settings, photoreactor rev A boards
 
-For rebuilding the JLCPCB cart in another account (2026-12-14). The cart that was checked is
-in kc's account, items Y45, Y47, Y48 and Y49; purchase req 4323. Each board's files are in its make-files
+For rebuilding the JLCPCB cart in another account (2026-12-14). The cart was first checked
+in kc's own account (items Y45, Y47, Y48, Y49), then rebuilt from these settings in the
+organization's account on 2026-12-14: controller Y12, hub Y13, green module Y14, blue
+module Y15, same prices; purchase req 4323. Each board's files are in its make-files
 zip in this folder: unzip `<PN>-A02_make_files_rev_A.zip`, then upload the inner
 `*_gerbers_rev_A.zip` as the Gerber file, and the `*_bom_jlcpcb_*.csv` and `*_cpl_jlcpcb_*.csv`
 at the assembly step.
