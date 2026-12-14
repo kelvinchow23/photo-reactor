@@ -303,3 +303,6 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - 2026-12-13: kc keeps the push-in fan terminals (F-131). Hub: terminal outline redrawn, back silkscreen marks
   added (92e24e6); JLCPCB cart: hub item replaced (Y33, 242.98 USD; Y28 removed). Cart total 651.76 USD,
   nothing ordered. Agent about 45 min (design).
+- 2026-12-13: kc: "actually change all leds to 5". JLCPCB cart, edited through Edit Order: green Y35 (69.92 USD),
+  blue Y34 (70.29), deep-UV Y36 (67.40), each 5 boards / 5 assembled; replaced Y27, Y26, Y31. Cart total 624.67 USD,
+  nothing ordered. Agent about 15 min (design).
