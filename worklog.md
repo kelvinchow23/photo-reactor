@@ -306,3 +306,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - 2026-12-13: kc: "actually change all leds to 5". JLCPCB cart, edited through Edit Order: green Y35 (69.92 USD),
   blue Y34 (70.29), deep-UV Y36 (67.40), each 5 boards / 5 assembled; replaced Y27, Y26, Y31. Cart total 624.67 USD,
   nothing ordered. Agent about 15 min (design).
+- 2026-12-13: kc: green and blue back to 10, deep-UV stays at 5 ("uv keep to 5 i think those are dangerous").
+  Hub: C11, C12, R13 fitted (F-119). JLCPCB cart: hub Y39 (244.82 USD, 21 of 21 parts), green Y37 (79.53),
+  blue Y38 (80.28), deep-UV Y36 (67.40), controller Y32 (174.08); total 646.11 USD, nothing ordered.
+  Agent about 25 min (design).
