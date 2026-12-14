@@ -1,0 +1,116 @@
+{
+  "id": "TP-001",
+  "brief": "Photoreactor and photometer function test (one step per requirement)",
+  "rev": "A",
+  "status": "Draft",
+  "verifies": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005",
+    "REQ-006",
+    "REQ-007",
+    "REQ-008",
+    "REQ-010",
+    "REQ-011",
+    "REQ-012",
+    "REQ-013",
+    "REQ-014",
+    "REQ-015"
+  ],
+  "equipment": "12 V adapter as on the BOM; network and a computer running the control software (version recorded); the lab gripper; 8 mL and 20 mL vials with water and a stir bar; optical power meter (the same meter for REQ-011); an original LEDbyXample unit (REQ-011); a darkened room; hot-air gun or hot water; timer.",
+  "setup": "One photoreactor (PHR-A-0006) with green modules, or one photometer (PHR-A-0007), on its controller (PHR-A-0008), fixed to the deck. Every command and reading in this test goes over the network (REQ-003). Record the unit serial numbers, the software version and the room temperature. Steps marked 'photoreactor' or 'photometer' apply to that configuration only.",
+  "steps": [
+    {
+      "do": "Fit the 8 mL insert and an 8 mL vial; then the 20 mL insert and a 20 mL vial.",
+      "limit": "Each vial fits and seats",
+      "checks": "REQ-001"
+    },
+    {
+      "do": "With the gripper, load and unload the vial 10 times.",
+      "limit": "Every cycle succeeds; the unit has not moved on the deck",
+      "checks": "REQ-002"
+    },
+    {
+      "do": "Note that every step is commanded and read over the network.",
+      "limit": "No step needed a local connection",
+      "checks": "REQ-003"
+    },
+    {
+      "do": "Power up. Then switch everything on and send a software stop. Then switch everything on and stop the control program (or unplug the network).",
+      "limit": "LEDs and fans off at power-up, after the stop and after loss of control",
+      "checks": "REQ-004"
+    },
+    {
+      "do": "Darkened room, vial capped, LEDs at 100 %. Look at the unit from every side and from above.",
+      "limit": "No light visible from any direction",
+      "checks": "REQ-005"
+    },
+    {
+      "do": "Open the enclosure as for loading while the LEDs are commanded on.",
+      "limit": "The light sources are off while it is open",
+      "checks": "REQ-005"
+    },
+    {
+      "do": "Running at 50 %: pull the 12 V supply, wait 10 s, restore it.",
+      "limit": "Unit starts with everything off and then works fully",
+      "checks": "REQ-006"
+    },
+    {
+      "do": "Running: unplug and replug the hub cable, then one LED module cable.",
+      "limit": "Unit works fully afterwards; other ports kept running",
+      "checks": "REQ-006"
+    },
+    {
+      "do": "Short one port's 12 V to ground at the hub test pads TP3 and TP6 for 1 s, then remove the short and switch the port on again.",
+      "limit": "The port switches off during the short; it and the other ports work afterwards",
+      "checks": "REQ-006"
+    },
+    {
+      "do": "Block the cooling fan and heat one LED module (fan off, LEDs at 100 %, or hot air) while reading its temperature.",
+      "limit": "The module switches off at or below the LED's datasheet temperature rating; record the reading at switch-off",
+      "checks": "REQ-007"
+    },
+    {
+      "do": "photoreactor: power meter at the vial position. Set 0, 25, 50, 75 and 100 %.",
+      "limit": "0 % reads dark; each setting reads more than the one before",
+      "checks": "REQ-010"
+    },
+    {
+      "do": "photoreactor: same meter and position on the original LEDbyXample unit at 100 %, then on rev A at 100 %.",
+      "limit": "Rev A reads the same or higher",
+      "checks": "REQ-011"
+    },
+    {
+      "do": "Swap both green modules for blue, changing nothing else. Repeat the 100 % reading of step 11.",
+      "limit": "Unit works; reading recorded",
+      "checks": "REQ-008"
+    },
+    {
+      "do": "photoreactor: stir bar in water. Set the lowest and the highest stir speed; then stop the stir fan by hand.",
+      "limit": "Bar turns at both speeds; the stop is reported",
+      "checks": "REQ-012"
+    },
+    {
+      "do": "photoreactor: both modules at 100 %, stir and cooling on, until the module and sample readings stop rising. Record the time.",
+      "limit": "No light source switches off; sample temperature rise recorded",
+      "checks": "REQ-013"
+    },
+    {
+      "do": "photoreactor: replace the water with warm water; switch the LEDs on and off.",
+      "limit": "Sample reading rises; light on and off reported correctly",
+      "checks": "REQ-014"
+    },
+    {
+      "do": "photometer: read the light through a vial of water, then a vial of coloured solution, then with the LED off.",
+      "limit": "Coloured reads lower than water; off reads lowest",
+      "checks": "REQ-015"
+    }
+  ],
+  "notes": [
+    "REQ-009 (first-time builder) is verified by the build record of the first build, not by this test.",
+    "Known gaps at G2: REQ-012 rev A senses the fan, not the bar, so a decoupled bar is not reported. REQ-014 the light sensor is visible only.",
+    "The 10 load cycles in step 2 and the 10 s and 1 s in steps 7 and 9 are the agent's proposal, to be confirmed at G2."
+  ]
+}

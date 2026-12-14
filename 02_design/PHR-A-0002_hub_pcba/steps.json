@@ -1,0 +1,194 @@
+{
+  "assembly": "PHR-A-0002",
+  "title": "Hub board, assembled",
+  "rev": "A",
+  "status": "Draft",
+  "date": "2026-12-14",
+  "approval": "not approved",
+  "design_source": "KiCad electrical/designs/hub, git d3f648f",
+  "appendices": {
+    "A01": "BOM (PHR-A-0002-A01_bom_rev_A.csv)",
+    "A02": "Make files (PHR-A-0002-A02_make_files_rev_A.zip)",
+    "A03": "Inspection and test (PHR-A-0002-A03_test_rev_A.pdf)",
+    "A04": "Build traveller, one per unit (PHR-A-0002-A04_traveller_rev_A.pdf and .csv)"
+  },
+  "cover": {
+    "board": "electrical/designs/hub/photoreactor_hub.kicad_pcb",
+    "side": "top",
+    "highlight": {
+      "U5": "B1"
+    }
+  },
+  "overview": "JLCPCB makes and assembles the hub board (A1), with parts on both sides. The vial thermometer U5 (B1) is fitted by hand. The UV sensor U6 stays empty in rev A; its helper parts C11, C12 and R13 are fitted by JLCPCB.",
+  "parts": [
+    {
+      "callout": "A1",
+      "label": "Hub board, assembled by JLCPCB",
+      "qty": 1,
+      "pn": "PHR-0002"
+    },
+    {
+      "callout": "B1",
+      "label": "Thermometer MLX90614ESF-BCC (U5), TO-39 can",
+      "qty": 1,
+      "pn": "LCSC C7501763"
+    }
+  ],
+  "before_you_start": {
+    "tools": [
+      "Soldering iron and solder",
+      "Side cutters",
+      "Multimeter",
+      "Bench power supply, 12 V, current limit 0.1 A"
+    ],
+    "safety": [
+      "Handle the boards at an ESD-safe bench, by their edges.",
+      "Do not touch the sensor window of B1."
+    ]
+  },
+  "steps": [
+    {
+      "title": "Fit the thermometer",
+      "parts": "A1 x1 + B1 x1",
+      "picture": {
+        "board": "electrical/designs/hub/photoreactor_hub.kicad_pcb",
+        "side": "top",
+        "highlight": {
+          "U5": "B1"
+        }
+      },
+      "do": [
+        "Insert B1 into U5 from the top, window up, the tab on the can toward the tab drawn on the silkscreen circle.",
+        "Seat the can flat on the board. Solder the four pins on the bottom and cut them short."
+      ],
+      "check": "Tab matches the silkscreen; can flat; cut pins stay clear of the stir fan terminal J4 body (about 2 mm away).",
+      "notes": [
+        "The G and + fan labels on the bottom sit about 1.3 mm from U5's joints: keep the solder on the pads."
+      ]
+    }
+  ],
+  "final_checks": [
+    "No solder bridges at U5",
+    "U6 footprint empty (rev A)",
+    "J4 and J5 lever buttons at the board edge",
+    "Serial number readable"
+  ],
+  "incoming_checks": [
+    {
+      "check": "Quantity and serial numbers",
+      "method": "Count, read",
+      "criterion": "Quantity as ordered; each board carries a serial number",
+      "sample": "all"
+    },
+    {
+      "check": "Silkscreen revision",
+      "method": "Visual",
+      "criterion": "Shows rev A",
+      "sample": "all"
+    },
+    {
+      "check": "Placed parts",
+      "method": "Visual, against the placement drawing in the instruction and the JLCPCB placement file in A02",
+      "criterion": "No part missing, tilted or bridged; parts not placed by JLCPCB are empty",
+      "sample": "all"
+    },
+    {
+      "check": "Fan terminals J4 and J5",
+      "method": "Visual",
+      "criterion": "The white lever buttons and the wire openings face the board edge",
+      "sample": "all"
+    },
+    {
+      "check": "J4 poles",
+      "method": "Multimeter, continuity",
+      "criterion": "Front and rear foot of each J4 pole connected (F-127)",
+      "sample": "first 3"
+    }
+  ],
+  "tests": [
+    {
+      "id": "BC-002",
+      "brief": "Hub power-up on a bench supply",
+      "verifies": [
+        "REQ-006 (part)"
+      ],
+      "equipment": "Bench supply with current limit, multimeter",
+      "setup": "Hub alone. Supply 12.0 V, current limit 0.1 A, between TP3 (+12V) and TP6 (GND).",
+      "steps": [
+        {
+          "do": "Switch on. Read the supply current.",
+          "limit": "Below 0.1 A; not in current limit"
+        },
+        {
+          "do": "Voltage TP4 (+3V3) to TP6.",
+          "limit": "3.2 to 3.4 V"
+        },
+        {
+          "do": "Voltage TP5 (+1V8) to TP6.",
+          "limit": "1.75 to 1.85 V"
+        },
+        {
+          "do": "Switch off.",
+          "limit": ""
+        }
+      ],
+      "notes": [
+        "The sensors (I2C) are read in the photoreactor test (TP-001) through the controller."
+      ]
+    }
+  ],
+  "make_files": {
+    "readme": [
+      "JLCPCB order: 4-layer FR-4 1.6 mm, ENIG, parts on both sides (standard assembly).",
+      "Order options: serial number (number only, at the marked position); confirm parts placement before assembly: J4 and J5 must face the board edge.",
+      "Hand-fitted, not placed by JLCPCB: U5. Not fitted in rev A: U6."
+    ],
+    "files": [
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0002_revA_hub/*.zip",
+        "what": "Gerbers and drill files for JLCPCB"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0002_revA_hub/*_bom_jlcpcb_*.csv",
+        "what": "JLCPCB assembly BOM"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0002_revA_hub/*_cpl_jlcpcb_*.csv",
+        "what": "JLCPCB placement file"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0002_revA_hub/*_schematic_*.pdf",
+        "what": "schematic"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0002_revA_hub/summary.txt",
+        "what": "export summary: DRC, ERC, parts not placed"
+      },
+      {
+        "src": "electrical/designs/hub/*.kicad_pro",
+        "dir": "kicad/",
+        "what": "KiCad project"
+      },
+      {
+        "src": "electrical/designs/hub/*.kicad_sch",
+        "dir": "kicad/",
+        "what": "KiCad schematic"
+      },
+      {
+        "src": "electrical/designs/hub/*.kicad_pcb",
+        "dir": "kicad/",
+        "what": "KiCad board"
+      },
+      {
+        "src": "electrical/designs/hub/*.kicad_dru",
+        "dir": "kicad/",
+        "what": "KiCad design rules"
+      },
+      {
+        "src": "electrical/libraries/footprints/photoreactor.pretty/*",
+        "dir": "kicad/photoreactor.pretty/",
+        "what": "custom footprint"
+      }
+    ]
+  }
+}

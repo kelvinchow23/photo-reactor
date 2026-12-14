@@ -1,0 +1,6 @@
+ref,internal_pn,rev,description,category,class,match,match_check,qty,unit,manufacturer,manufacturer_pn,supplier,supplier_pn,link,unit_price,pack_qty,currency,price_date,cad_source,notes
+A1,PHR-0001,A,"Controller PCB, bare: 4-layer FR-4 1.6 mm",Custom (part),A,-,-,1,EA,,,JLCPCB,,https://jlcpcb.com,,,,,KiCad: electrical/designs/controller/photoreactor_quad.kicad_pro,Fabricated and assembled by JLCPCB in one order. The placed parts are listed in this assembly's JLCPCB BOM (electrical/outputs/rev-A/PHR-A-0001_revA_controller/).
+B1,,,"Barrel jack, through-hole, Wurth 6941xx301002 family; centre pin 2.0 or 2.5 mm to match the adapter plug",OTS,B,-,-,1,EA,,,,,,,,,,,Not chosen: kc adds the part (F-128). Hand-fitted at J1.
+B2,,,"Socket, 2 x 20, 2.54 mm, through-hole, for the Raspberry Pi Zero 2 WH",OTS,B,-,-,1,EA,,,,,,,,,,,Not chosen: kc adds the part (F-128). Stack height with the 12 mm standoffs to be checked. Hand-fitted at A21.
+B3,,,"Pin header, 1 x 2, 2.54 mm, through-hole",OTS,B,-,-,1,EA,,,,,,,,,,,Not chosen: kc adds the part (F-128). Hand-fitted at JP1.
+B4,,,"Jumper cap, 2.54 mm",OTS,B,-,-,1,EA,,,,,,,,,,,Not chosen: kc adds the part (F-128). Fitted in PHR-A-0008 after the 5 V check.
