@@ -94,6 +94,7 @@ Tray and lid around the controller board (120 x 84, 4x M3 on 111 x 75; finding F
 | Room above the board | 20.4 |
 | Lid openings | six vent slots over the Pi, a hole over each port light, a slot over the power lights |
 | Mounting | 2x M6 at 150 on tabs, countersunk |
+| USB panel jack | Adafruit 3258 in the -X wall, centre 22 above the tray underside: opening 11.6 x 10.5 for its 11.1 x 10 body (size from the plate-resort model, unconfirmed), two 3.4 holes 17.3 apart for its M3 ears (Adafruit drawing). The jack is not modelled in the assembly (tray v4, 2026-12-14). |
 | Test pads, solder jumpers, microSD, Pi USB and HDMI | reached with the lid off |
 
 Print: tray floor down; lid top face down. ASA, red, no supports.

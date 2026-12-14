@@ -5,7 +5,7 @@
   "status": "Draft",
   "date": "2026-12-14",
   "approval": "not approved",
-  "design_source": "Fusion PHR-A-0008 Controller v2",
+  "design_source": "Fusion PHR-A-0008 Controller v3",
   "appendices": {
     "A01": "BOM (PHR-A-0008-A01_bom_rev_A.csv)",
     "A02": "Make files (PHR-A-0008-A02_make_files_rev_A.zip)",
@@ -30,7 +30,8 @@
     "HWS-0006": "H4",
     "HWB-0003": "H5",
     "HWB-0007": "H6",
-    "HWB-0028": "H7"
+    "HWB-0028": "H7",
+    "(PN to allocate)": "B3"
   },
   "parts": [
     {
@@ -62,6 +63,12 @@
       "label": "microSD card, 16 GB or larger",
       "qty": 1,
       "pn": "ECX-0001"
+    },
+    {
+      "callout": "B3",
+      "label": "USB micro-B panel jack, 30 cm",
+      "qty": 1,
+      "pn": "(PN to allocate)"
     },
     {
       "callout": "H1",
@@ -185,6 +192,21 @@
         "The image and how to write it: the software README (raspberry-pi skill)."
       ],
       "picture": "pictures/step04.png"
+    },
+    {
+      "title": "USB panel jack",
+      "parts": "B3 ×1",
+      "tools": "Hex key 2.5 mm",
+      "picture": null,
+      "do": [
+        "Pass B3's cable in through the -X wall opening from outside; the flange sits on the outside face.",
+        "Fasten with B3's two M3 screws through the holes beside the opening (add M3 nuts inside if the ears are not threaded).",
+        "Plug B3's micro-B plug into the Pi's USB port (marked USB, not PWR IN)."
+      ],
+      "check": "Flange flat on the wall; plug fully home in the Pi.",
+      "notes": [
+        "Pull the JP1 cap before connecting a computer to this jack (F-129)."
+      ]
     },
     {
       "title": "Lid",
