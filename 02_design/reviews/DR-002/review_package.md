@@ -94,7 +94,7 @@ building and testing are made in the design and re-exported under revision A, be
 - **Adopted design: inventory lines end as BOM lines?** Not re-checked for this package.
 
 ## Open items for the approver
-1. **F-128:** controller BOM lines for the barrel jack, Pi socket, JP1 header and cap (kc).
+1. **F-128:** closed 2026-12-14: ECJ-0022 jack, ECJ-0015 socket, ECJ-0023 header, ECJ-0024 jumper on the PHR-A-0001 BOM.
 2. **Requirements not met by the rev A design:** REQ-005 at the open top (capped vial is the
    control), REQ-012 (stopped bar not sensed, only the fan), REQ-014 light sensor visible
    only. Approve with these as known gaps, or change the requirements.
@@ -104,3 +104,24 @@ building and testing are made in the design and re-exported under revision A, be
 5. **TP-001 numbers** proposed by the agent (above).
 6. **Magnets:** HWX-0010 (McMaster 5862K103, 1/4 x 1/8 in) added to the PHR-A-0006/0007 BOMs, 2 per unit; carrier pockets resized to suit (kc, 2026-12-14). Closed.
 7. **Housing buildability checks** not run; the housing will be reworked after the board test.
+
+## Minutes and decision (added 2026-12-14)
+
+- **Reviewed:** the review copy 'Photoreactor rev A: G2 review' (Claude Docs, rev 16) and this
+  package, with kc on 2026-12-14.
+- **Decision:** G2 approved by kc on 2026-12-14, in this session, answering the approval question
+  above: "yes i approve of g2". Recorded in `00_planning/plan.yaml` (gates).
+- **Carried with the approval, as recommended in the review copy:** REQ-005 (open top), REQ-012
+  (fan, not stir bar) and REQ-014 (visible light only) are known gaps for rev A; the TP-001
+  numbers stand (10 gripper cycles, 10 s without power, 1 s short); the housing buildability
+  checks are not run and move to the housing rework; the finding dispositions in
+  `finding_dispositions.csv` are accepted.
+- **Changed before approval:** F-128 closed (controller hand-fit parts chosen); magnets HWX-0010
+  on the reactor BOMs with the carrier resized; controller tray v4 with a USB panel jack opening;
+  base tabs offset for docking.
+- **Order:** kc places the JLCPCB order himself, for PHR-A-0001 to PHR-A-0004. The deep-UV
+  module PHR-A-0005 stays in the approved design but is not ordered now (kc, 2026-12-14: "i
+  really dont see a point it just seems like a waste of money").
+- **Open at approval:** control software not written (needed for TP-001 before G3); RISK-021 stir
+  fan PWM bench check; the housing is expected to change after the board test (re-exported
+  under rev A before G3).

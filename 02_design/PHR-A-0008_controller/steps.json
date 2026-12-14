@@ -2,9 +2,9 @@
   "assembly": "PHR-A-0008",
   "title": "Photoreactor controller, assembled",
   "rev": "A",
-  "status": "Draft",
+  "status": "Approved for build",
   "date": "2026-12-14",
-  "approval": "not approved",
+  "approval": "G2 approved by kc, 2026-12-14 (02_design/reviews/DR-002)",
   "design_source": "Fusion PHR-A-0008 Controller v3",
   "appendices": {
     "A01": "BOM (PHR-A-0008-A01_bom_rev_A.csv)",

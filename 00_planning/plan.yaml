@@ -60,7 +60,7 @@ decisions:
 gates:                     # gates passed together share one actual date and approval
   - {gate: G0, target: 2026-12-11, actual: 2026-12-12, approval: "kc, 2026-12-12, in the session 'Photoreactor housings in Fusion (rev A)': 'approve g0/g1 and iguess do this deviation if needed'. Reviewed copy: Claude Docs 'Photoreactor rev A: G0 and G1 review', rev 45. Recorded here on 2026-12-13."}
   - {gate: G1, target: 2026-12-11, actual: 2026-12-12, approval: "kc, 2026-12-12, in the session 'Photoreactor housings in Fusion (rev A)': 'approve g0/g1 and iguess do this deviation if needed'. Reviewed copy: Claude Docs 'Photoreactor rev A: G0 and G1 review', rev 45. Recorded here on 2026-12-13."}
-  - {gate: G2, target: 2026-12-11, actual: null, approval: null}
+  - {gate: G2, target: 2026-12-11, actual: 2026-12-14, approval: "kc, 2026-12-14, in Claude Code session local_25eba990 (the photoreactor adoption session), answering the DR-002 approval question: 'yes i approve of g2'. Reviewed copy: Claude Docs 'Photoreactor rev A: G2 review', rev 16."}
   - {gate: G3, target: null, actual: null, approval: null}
   - {gate: G4, target: null, actual: null, approval: null}
 skipped_gates: []
