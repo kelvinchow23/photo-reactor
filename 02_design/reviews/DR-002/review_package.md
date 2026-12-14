@@ -23,9 +23,9 @@ building and testing are made in the design and re-exported under revision A, be
 | PHR-A-0003 LED module, green | A | KiCad `electrical/designs/led_module` |
 | PHR-A-0004 LED module, blue | A | KiCad `electrical/designs/led_module` |
 | PHR-A-0005 LED module, deep-UV 295 nm | A | KiCad `electrical/designs/led_module_uv` |
-| PHR-A-0006 photoreactor | A | Fusion: from the housing session (pending) |
-| PHR-A-0007 photometer (transmission unit) | A | Fusion: from the housing session (pending) |
-| PHR-A-0008 controller unit | A | Fusion: from the housing session (pending) |
+| PHR-A-0006 photoreactor | A | Fusion PHR-A-0006 Photoreactor v7 (Base v4, Body v4, Vial insert v4, Magnet carrier v3, Shroud v4) |
+| PHR-A-0007 photometer (transmission unit) | A | Fusion PHR-A-0007 Transmission unit v6 (same printed parts) |
+| PHR-A-0008 controller unit | A | Fusion PHR-A-0008 Controller v2 (Tray v3, Lid v3) |
 
 ## Where to look
 
@@ -58,9 +58,18 @@ building and testing are made in the design and re-exported under revision A, be
 - **Verification:** bench checks in each A03; the full test is TP-001.
 
 ## Change group 2: housing build documents
-Pending from the housing session: the assembly instructions with Fusion renders, the
-buildability checks, and the A02 make files (STL, STEP, `.f3d` backup) for PHR-A-0006,
-PHR-A-0007 and PHR-A-0008. The housing is expected to change after the boards are tested.
+- **What:** instructions with Fusion pictures for the photoreactor (14 steps), the photometer
+  (14 steps) and the controller unit (6 steps), with A01 to A04. A02 holds an STL and an
+  `.f3d` backup of every printed part and the assembly STEP. Step checks cover the J4 and J5
+  wiring order seen from the back, magnet polarity, cable routes and latched plugs. The A03
+  adds incoming checks (printed parts, 12 V fans, cable pin order) and the tests: TP-001 for
+  the photoreactor and photometer, BC-004 for the controller unit. The JP1 cap is fitted with
+  the Pi (PHR-A-0008 step 4).
+- **Who made it:** the housing session (agent), directed by kc; tests added by this session.
+- **Not done:** the buildability checks in the CAD (tool reach, insertion paths, closing
+  order) were not run; cable routes in the pictures are approximate; the magnets are not on
+  any BOM (the magnet step says so); the hub model lacks C11, C12, R13 and the controller
+  model predates the JP1 header. The housing is expected to change after the board test.
 
 ## Change group 3: TP-001 and the operating guide
 - **TP-001:** one step per requirement, limits taken from each requirement's `passes_when`.
@@ -78,7 +87,7 @@ PHR-A-0007 and PHR-A-0008. The housing is expected to change after the boards ar
   Controller hand-fitted parts not chosen (F-128). Violumas LED by quote.
 - **Anything new or unproven?** The push-in fan terminals (F-127, pole continuity), the
   stir fan at 1.5 kHz PWM (RISK-021), the Violumas LED's heat path (F-103, not powered in rev A).
-- **Buildable from the package alone?** Boards: yes once F-128 is closed. Housing: pending.
+- **Buildable from the package alone?** Boards: yes once F-128 is closed. Housing: not until the magnets are on the BOM; buildability checks not run.
 - **Guide carries every warning a control relies on?** Yes (section 3).
 - **Every independent finding dispositioned?** Proposed for all 57 open: 20 done, 18 accept,
   14 accept with an action, 4 no longer apply, 1 open (F-128).
@@ -93,3 +102,5 @@ PHR-A-0007 and PHR-A-0008. The housing is expected to change after the boards ar
    need it.
 4. **RISK-021:** the stir fan PWM bench check has no record; TP-001 step 14 covers it.
 5. **TP-001 numbers** proposed by the agent (above).
+6. **Magnets:** not on the PHR-A-0006/0007 BOMs. kc ordered McMaster 5862K103 (1/4 x 1/8 in discs, 50) through the pooled purchase on 2026-12-12; confirm that is the part.
+7. **Housing buildability checks** not run; the housing will be reworked after the board test.
