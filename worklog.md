@@ -310,3 +310,4 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Hub: C11, C12, R13 fitted (F-119). JLCPCB cart: hub Y39 (244.82 USD, 21 of 21 parts), green Y37 (79.53),
   blue Y38 (80.28), deep-UV Y36 (67.40), controller Y32 (174.08); total 646.11 USD, nothing ordered.
   Agent about 25 min (design).
+- 2026-12-13: JLCPCB reply on MSL 4 LEDs: baking turned on for the blue module (Y40, F-132). Agent about 15 min (design).
