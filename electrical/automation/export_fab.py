@@ -52,9 +52,11 @@ JLCPCB_ROTATION = {
     "C510014": 180,    # RUC002N05, SOT-23
     "C14289": 180,     # HT7533-1, SOT-89
     # Pads are symmetric, so the pad fit cannot tell which way these face: direction taken from
-    # JLCPCB's placement preview (2026-12-11, bottom side: pins on the pads, wire entry at the board edge).
-    "C5118793": 180,   # JILN JL212R-SMT-35004BP1 push-in terminal
-    "C5118791": 180,   # JILN JL212R-SMT-35002BP1 push-in terminal
+    # JLCPCB's 3D placement preview. 2026-12-13: with 180 the preview showed the scalloped back
+    # and solder feet at the board edge, so the wire entry faced inward (the 2026-12-11 reading
+    # was wrong). 0 puts the wire entry and lever buttons at the board edge, as kc wants (F-126).
+    "C5118793": 0,     # JILN JL212R-SMT-35004BP1 push-in terminal
+    "C5118791": 0,     # JILN JL212R-SMT-35002BP1 push-in terminal
     "C47967134": 180,  # deep-UV LED (fitted by hand; kept right in case it is ever placed)
     "C48586653": 180,  # blue LED XL-HD6070UBC: JLCPCB pad 1 is the cathode, KiCad pad 1 the anode (F-111)
 }

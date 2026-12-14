@@ -311,3 +311,4 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   blue Y38 (80.28), deep-UV Y36 (67.40), controller Y32 (174.08); total 646.11 USD, nothing ordered.
   Agent about 25 min (design).
 - 2026-12-13: JLCPCB reply on MSL 4 LEDs: baking turned on for the blue module (Y40, F-132). Agent about 15 min (design).
+- 2026-12-13: hub fan terminals J4, J5 turned to face the board edge in the JLCPCB placement file (F-126); hub cart item now Y41. Agent about 20 min (design).
