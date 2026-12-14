@@ -1,5 +1,7 @@
 # Photoreactor
 
+**[Project tracker](https://kelvinchow23.github.io/photo-reactor/)**: where the project stands, what is next and what needs a decision, with links to every record. It follows the work in progress on each branch.
+
 <!-- This page is for someone who has never seen the project. The sections down to "Status" are
      the key ones: keep them, in this order and with these headings, and keep them current (the
      agent updates them at every gate; a person corrects them). Other sections may follow.
