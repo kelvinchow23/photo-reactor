@@ -23,8 +23,8 @@ building and testing are made in the design and re-exported under revision A, be
 | PHR-A-0003 LED module, green | A | KiCad `electrical/designs/led_module` |
 | PHR-A-0004 LED module, blue | A | KiCad `electrical/designs/led_module` |
 | PHR-A-0005 LED module, deep-UV 295 nm | A | KiCad `electrical/designs/led_module_uv` |
-| PHR-A-0006 photoreactor | A | Fusion PHR-A-0006 Photoreactor v7 (Base v4, Body v4, Vial insert v4, Magnet carrier v3, Shroud v4) |
-| PHR-A-0007 photometer (transmission unit) | A | Fusion PHR-A-0007 Transmission unit v6 (same printed parts) |
+| PHR-A-0006 photoreactor | A | Fusion PHR-A-0006 Photoreactor v8 (Base v5, Body v4, Vial insert v4, Magnet carrier v3, Shroud v4) |
+| PHR-A-0007 photometer (transmission unit) | A | Fusion PHR-A-0007 Transmission unit v7 (same printed parts) |
 | PHR-A-0008 controller unit | A | Fusion PHR-A-0008 Controller v2 (Tray v3, Lid v3) |
 
 ## Where to look
@@ -69,7 +69,7 @@ building and testing are made in the design and re-exported under revision A, be
 - **Not done:** the buildability checks in the CAD (tool reach, insertion paths, closing
   order) were not run; cable routes in the pictures are approximate; the magnets are not on
   any BOM (the magnet step says so); the hub model lacks C11, C12, R13 and the controller
-  model predates the JP1 header. The housing is expected to change after the board test.
+  model predates the JP1 header. The housing is expected to change after the board test. Base v5 offsets the M6 tabs so units dock side by side at 100 mm centres (kc, 2026-12-14). Not done: a panel-mount micro-B USB on the controller tray (part not chosen).
 
 ## Change group 3: TP-001 and the operating guide
 - **TP-001:** one step per requirement, limits taken from each requirement's `passes_when`.
