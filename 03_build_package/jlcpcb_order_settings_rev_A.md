@@ -1,7 +1,7 @@
 # JLCPCB order settings, photoreactor rev A boards
 
 For rebuilding the JLCPCB cart in another account (2026-12-14). The cart that was checked is
-in kc's account, items Y44 to Y48; purchase req 4323. Each board's files are in its make-files
+in kc's account, items Y45, Y47, Y48 and Y49; purchase req 4323. Each board's files are in its make-files
 zip in this folder: unzip `<PN>-A02_make_files_rev_A.zip`, then upload the inner
 `*_gerbers_rev_A.zip` as the Gerber file, and the `*_bom_jlcpcb_*.csv` and `*_cpl_jlcpcb_*.csv`
 at the assembly step.
@@ -21,7 +21,7 @@ at the assembly step.
 | PHR-A-0001 Controller | PHR-A-0001-A02 | 4 layers, FR-4, 1.6 mm, green, HASL with lead | 5 PCBs | 3 assembled, top side |
 | PHR-A-0002 Hub | PHR-A-0002-A02 | 4 layers, FR-4, 1.6 mm, green, ENIG | 10 | 10 assembled, both sides |
 | PHR-A-0003 LED module, green | PHR-A-0003-A02 | aluminium, 1 layer, 1.6 mm, white, HASL with lead | 10 | 10 assembled, top side |
-| PHR-A-0004 LED module, blue | PHR-A-0004-A02 | aluminium, 1 layer, 1.6 mm, white, HASL with lead | 10 | 10 assembled, top side; Bake Components: yes, remark "Please bake C48586653 (LED D1, D2, MSL 4) before assembly." |
+| PHR-A-0004 LED module, blue | PHR-A-0004-A02 | aluminium, 1 layer, 1.6 mm, white, HASL with lead | 5 | 5 assembled, top side; Bake Components: yes, remark "Please bake C48586653 (LED D1, D2, MSL 4) before assembly." |
 
 PHR-A-0003 and PHR-A-0004 use the same bare board (PHR-0003); only the parts list differs.
 PHR-A-0005 (deep-UV module) is not ordered now (DR-002 minutes).
@@ -30,6 +30,6 @@ PHR-A-0005 (deep-UV module) is not ordered now (DR-002 minutes).
 
 - Parts: every line matched (controller 31, hub 21, LED modules 12 each).
 - Price within a few dollars of the checked cart: controller C$249.83, hub C$351.34, green
-  C$114.14, blue C$115.21 (baking added at review).
+  C$114.14, blue C$100.87 (5 boards, baking included).
 - At JLCPCB's placement confirmation: on the hub, J4 and J5 (fan terminals) face the board
   edge, white lever buttons outward (F-126, F-133). Every LED's cathode matches the board mark.
