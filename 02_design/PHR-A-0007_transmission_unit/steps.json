@@ -36,7 +36,9 @@
     "HWB-0013": "H4",
     "HWB-0028": "H5",
     "ECW-0009": "W1",
-    "ECW-0010": "W2"
+    "ECW-0010": "W2",
+    "HWX-0010": "H6",
+    "(PN to allocate)": "B3"
   },
   "parts": [
     {
@@ -92,6 +94,12 @@
       "label": "Cooling fan, 40 mm, 2 wire",
       "qty": 1,
       "pn": "ECF-0002"
+    },
+    {
+      "callout": "B3",
+      "label": "Googly eye, 15 mm",
+      "qty": 2,
+      "pn": "(PN to allocate)"
     },
     {
       "callout": "C1",
@@ -221,7 +229,8 @@
         "Glue H6 ×2 into the pockets of A4, opposite poles up."
       ],
       "_parts": {
-        "PHR-0008": 1
+        "PHR-0008": 1,
+        "HWX-0010": 2
       },
       "_also": [],
       "tools": "Cyanoacrylate glue",
@@ -376,6 +385,17 @@
       "picture": "pictures/step12.png"
     },
     {
+      "title": "Googly eyes",
+      "parts": "B3 ×2",
+      "_parts": {
+        "(PN to allocate)": 2
+      },
+      "do": [
+        "Glue one B3 into each glasses ring."
+      ],
+      "picture": "pictures/step13.png"
+    },
+    {
       "title": "Vial insert",
       "parts": "A7 ×1",
       "do": [
@@ -386,7 +406,7 @@
       },
       "_also": [],
       "check": "Insert seats fully; vial cap rests on its top.",
-      "picture": "pictures/step13.png"
+      "picture": "pictures/step14.png"
     },
     {
       "title": "Mount at installation",
@@ -403,13 +423,13 @@
         "Screw length not checked against the table.",
         "Units dock side by side at 100 mm centres on a 25 mm grid: the tabs are offset, so a neighbour's tab sits beside this one. Keep the controller 150 mm from the nearest unit."
       ],
-      "picture": "pictures/step14.png"
+      "picture": "pictures/step15.png"
     }
   ],
   "make_files": {
     "readme": [
       "Printed parts: ASA, red, no supports; orientations in the housing README (mechanical/housing/outputs/rev-A-draft/README.md).",
-      "CAD versions: PHR-0005 Base v5, PHR-0006 Body v4, PHR-0007 Vial insert 8 mL v4, PHR-0008 Magnet carrier v3, PHR-0009 Shroud v4; assembly PHR-A-0007 transmission unit v7 (Fusion).",
+      "CAD versions: PHR-0005 Base v5, PHR-0006 Body v4, PHR-0007 Vial insert 8 mL v4, PHR-0008 Magnet carrier v4, PHR-0009 Shroud v4; assembly PHR-A-0007 Transmission unit v8 (Fusion).",
       "The .f3d files are the editable Fusion designs (backup of the CAD). The assembly STEP holds every part, the bought parts named by part number.",
       "The circuit boards are built from their own build documents (PHR-A-0002, PHR-A-0003 to PHR-A-0005)."
     ],

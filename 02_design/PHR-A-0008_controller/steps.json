@@ -197,7 +197,7 @@
       "title": "USB panel jack",
       "parts": "B3 ×1",
       "tools": "Hex key 2.5 mm",
-      "picture": null,
+      "picture": "pictures/step05.png",
       "do": [
         "Pass B3's cable in through the -X wall opening from outside; the flange sits on the outside face.",
         "Fasten with B3's two M3 screws through the holes beside the opening (add M3 nuts inside if the ears are not threaded).",
@@ -206,7 +206,10 @@
       "check": "Flange flat on the wall; plug fully home in the Pi.",
       "notes": [
         "Pull the JP1 cap before connecting a computer to this jack (F-129)."
-      ]
+      ],
+      "_parts": {
+        "(PN to allocate)": 1
+      }
     },
     {
       "title": "Lid",
@@ -220,7 +223,7 @@
       },
       "tools": "Hex key 2 mm",
       "check": "Lid flat; port lights visible through their holes.",
-      "picture": "pictures/step05.png"
+      "picture": "pictures/step06.png"
     },
     {
       "title": "Mount at installation",
@@ -235,13 +238,13 @@
       "notes": [
         "Screw length not checked against the table. Plug each reactor or photometer cable into a port (1 to 4)."
       ],
-      "picture": "pictures/step06.png"
+      "picture": "pictures/step07.png"
     }
   ],
   "make_files": {
     "readme": [
       "Printed parts: ASA, red, no supports; tray floor down, lid top face down.",
-      "CAD versions: PHR-0010 Controller tray v3, PHR-0011 Controller lid v3; assembly PHR-A-0008 Controller v2 (Fusion).",
+      "CAD versions: PHR-0010 Controller tray v4, PHR-0011 Controller lid v3; assembly PHR-A-0008 Controller v3 (Fusion).",
       "The .f3d files are the editable Fusion designs (backup of the CAD).",
       "The controller board is built from its own build document (PHR-A-0001)."
     ],
