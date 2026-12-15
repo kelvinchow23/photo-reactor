@@ -1,0 +1,7 @@
+item,check,pass_fail,initials,date,comments,nc
+Step 1,Set out the units: Every unit's -Y notch faces the controller; no cable run longer than its cable.,,,,,
+Step 2,Controller cables: Every plug latched at both ends; unit serial number recorded against each port.,,,,,
+Step 3,"Power up: Controller 5 V LED on; a port LED on for each cabled unit, off for each empty port.",,,,,
+Final 1,"Every cable latched at both ends, none pinched under a shroud",,,,,
+Final 2,Each unit answers on the port recorded on the traveller,,,,,
+Final 3,12 V adapter as on the BOM,,,,,

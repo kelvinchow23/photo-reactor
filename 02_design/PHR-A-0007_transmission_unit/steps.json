@@ -36,7 +36,6 @@
     "HWB-0013": "H4",
     "HWB-0028": "H5",
     "ECW-0009": "W1",
-    "ECW-0010": "W2",
     "HWX-0010": "H6",
     "(PN to allocate)": "B3"
   },
@@ -142,12 +141,6 @@
       "label": "Pico-Lock 4-way cable, 150 mm",
       "qty": 1,
       "pn": "ECW-0009"
-    },
-    {
-      "callout": "W2",
-      "label": "Pico-Lock 12-way cable, 300 mm",
-      "qty": 1,
-      "pn": "ECW-0010"
     },
     {
       "callout": "H6",
@@ -329,22 +322,6 @@
       "picture": "pictures/step09.png"
     },
     {
-      "title": "Controller cable",
-      "parts": "W2 ×1",
-      "do": [
-        "Plug W2 into hub J1 from the +X side. Leave the free end out to the -Y side."
-      ],
-      "_parts": {
-        "ECW-0010": 1
-      },
-      "_also": [],
-      "check": "Plug latched.",
-      "notes": [
-        "The other end goes into a controller port; the controller assembly says which."
-      ],
-      "picture": "pictures/step10.png"
-    },
-    {
       "title": "Cooling fan onto the shroud",
       "parts": "A3 (from step 3) + B2 ×1 + H4 ×4 + C1 ×2",
       "do": [
@@ -371,7 +348,7 @@
       "parts": "A3 (from step 3) + H2 ×2",
       "do": [
         "Push the cooling fan leads into hub J5: red to 1 (+12 V), black to 2.",
-        "Lower A3 over the body, controller cable in the -Y notch.",
+        "Lower A3 over the body. Leave the -Y notch free: the controller cable is fitted with the system (PHR-A-0012 or PHR-A-0013).",
         "Fasten with H2 ×2 in the top."
       ],
       "_parts": {

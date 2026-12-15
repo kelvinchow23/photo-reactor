@@ -1,0 +1,119 @@
+{
+  "assembly": "PHR-A-0013",
+  "title": "Photometer system",
+  "rev": "A",
+  "status": "Draft",
+  "date": "2026-12-15",
+  "approval": null,
+  "design_source": "No system CAD. Units from their own designs: Fusion PHR-A-0008 Controller v3, PHR-A-0007 Transmission unit v8",
+  "appendices": {
+    "A01": "BOM (PHR-A-0013-A01_bom_rev_A.csv)",
+    "A03": "Inspection and test (PHR-A-0013-A03_test_rev_A.pdf)",
+    "A04": "Build traveller, one per system (PHR-A-0013-A04_traveller_rev_A.pdf and .csv)"
+  },
+  "overview": "One controller runs 1 to 4 photometers, one 12-way cable per unit. Build the controller and each unit from their own build documents first; this instruction sets them out on the bench, cables them and powers them up.",
+  "callout_map": {
+    "PHR-A-0008": "A1",
+    "PHR-A-0007": "A2",
+    "ECP-0003": "B1",
+    "ECW-0010": "W1",
+    "ECW-0011": "W2"
+  },
+  "parts": [
+    {
+      "callout": "A1",
+      "label": "Controller, assembled",
+      "qty": 1,
+      "pn": "PHR-A-0008"
+    },
+    {
+      "callout": "A2",
+      "label": "Photometer (transmission unit), assembled",
+      "qty": "1 to 4",
+      "pn": "PHR-A-0007"
+    },
+    {
+      "callout": "B1",
+      "label": "12 V 3 A wall adapter",
+      "qty": 1,
+      "pn": "ECP-0003"
+    },
+    {
+      "callout": "W1",
+      "label": "Pico-Lock 12-way cable, 300 mm",
+      "qty": "1 per inner port",
+      "pn": "ECW-0010"
+    },
+    {
+      "callout": "W2",
+      "label": "Pico-Lock 12-way cable, 450 mm",
+      "qty": "1 per outer port",
+      "pn": "ECW-0011"
+    }
+  ],
+  "before_you_start": {
+    "tools": [
+      "Hex keys 2 and 4 mm",
+      "Multimeter"
+    ],
+    "safety": [
+      "Plug in the 12 V adapter last, after every cable is latched.",
+      "Unplug the 12 V adapter before plugging or unplugging a cable."
+    ]
+  },
+  "steps": [
+    {
+      "title": "Set out the units",
+      "parts": "A1 ×1 + A2 ×n",
+      "do": [
+        "Place the controller with its four ports facing the units.",
+        "Place the units in a row at 100 mm pitch, the -Y face (cable notch) toward the controller, two on each side of it.",
+        "Fasten each unit and the controller to the table as their instructions say (last step, \"Mount at installation\")."
+      ],
+      "check": "Every unit's -Y notch faces the controller; no cable run longer than its cable.",
+      "notes": [
+        "Layout and cable lengths are a draft: runs estimated, not measured."
+      ]
+    },
+    {
+      "title": "Controller cables",
+      "parts": "W1 ×1 per inner unit + W2 ×1 per outer unit",
+      "tools": "Hex key 2 mm",
+      "do": [
+        "For each unit: take the shroud off (two screws in its top).",
+        "Plug the cable into hub J1 from the +X side, run it out through the -Y notch, and refit the shroud without pinching it.",
+        "Plug the other end into the controller port nearest that unit (ports 1 to 4, J101 to J401): W1 (300 mm) for the two units next to the controller, W2 (450 mm) for the two outer units.",
+        "Write each unit's serial number against its port on the traveller."
+      ],
+      "check": "Every plug latched at both ends; unit serial number recorded against each port."
+    },
+    {
+      "title": "Power up",
+      "parts": "B1 ×1",
+      "do": [
+        "Plug B1 into the controller barrel jack, then into the wall."
+      ],
+      "check": "Controller 5 V LED on; a port LED on for each cabled unit, off for each empty port."
+    }
+  ],
+  "final_checks": [
+    "Every cable latched at both ends, none pinched under a shroud",
+    "Each unit answers on the port recorded on the traveller",
+    "12 V adapter as on the BOM"
+  ],
+  "incoming_checks": [
+    {
+      "check": "12 V adapter",
+      "method": "Read the label, multimeter",
+      "criterion": "12 V, at least 3 A, centre positive; plug fits the barrel jack",
+      "sample": "all"
+    },
+    {
+      "check": "Pico-Lock 12-way cables, pin order",
+      "method": "Multimeter, continuity end to end",
+      "criterion": "Pin 1 at one end goes to pin 12 at the other (reversed); no shorts",
+      "sample": "every cable before first power"
+    }
+  ],
+  "tests": []
+}

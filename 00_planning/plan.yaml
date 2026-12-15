@@ -1,6 +1,6 @@
 # Development plan (SOP-004 section 4). Change through a PR; old values stay in git history.
 involvement: balanced       # G0+G1 in one approval, then G2, then G3+G4 (SOP-004 section 3a); changed from agent-driven by kc on 2026-12-11, because the design is still under review
-product: null              # top assembly part number (PHR-A-nnnn), allocated in the design stage
+product: "PHR-A-0012, PHR-A-0013"   # top assemblies: photoreactor system and photometer system (kc, 2026-12-15), each 1 to 4 units
 origin: existing           # adopted design (SOP-004 section 7a); as found: 02_design/as_found/ and git tag as-found
 qms_rev: "1.0.0"           # the minimalQMS release this project runs under (1.0.0 is QMS-rev-A); moved from 731bab2 on 2026-12-09, before G0
 goal: >-

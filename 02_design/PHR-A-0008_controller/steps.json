@@ -236,7 +236,7 @@
       },
       "tools": "Hex key 4 mm",
       "notes": [
-        "Screw length not checked against the table. Plug each reactor or photometer cable into a port (1 to 4)."
+        "Screw length not checked against the table. The unit cables are fitted with the system (PHR-A-0012 or PHR-A-0013)."
       ],
       "picture": "pictures/step07.png"
     }
@@ -279,12 +279,6 @@
       "method": "Visual",
       "criterion": "Zero 2 W with the GPIO header fitted; no damage",
       "sample": "all"
-    },
-    {
-      "check": "12 V adapter",
-      "method": "Read the label, multimeter",
-      "criterion": "12 V, at least 3 A, centre positive; plug fits the barrel jack",
-      "sample": "all"
     }
   ],
   "tests": [
@@ -294,7 +288,7 @@
       "verifies": [
         "REQ-004 (part)"
       ],
-      "equipment": "12 V adapter as on the BOM, multimeter, monitor or network for the Pi",
+      "equipment": "12 V adapter ECP-0003 (from the system BOM, PHR-A-0012 or PHR-A-0013), multimeter, monitor or network for the Pi",
       "setup": "Controller unit assembled, lid off, nothing on the ports, microSD with the operating system.",
       "steps": [
         {
