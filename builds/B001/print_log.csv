@@ -1,0 +1,6 @@
+pn,description,qty,file,printer,filament,state,started,finished,notes
+PHR-0005,PHR-0005 base rev A,1,B001_print_P1S.3mf,-,-,sliced,-,-,sliced for P1S
+PHR-0006,PHR-0006 body rev A,1,B001_print_P1S.3mf,-,-,sliced,-,-,sliced for P1S
+PHR-0007,PHR-0007 vial insert 8 mL rev A,1,B001_print_P1S.3mf,-,-,sliced,-,-,sliced for P1S
+PHR-0009,PHR-0009 shroud rev A (flipped),1,B001_print_P1S.3mf,-,-,sliced,-,-,sliced for P1S
+PHR-0008,PHR-0008 magnet carrier rev A (flipped),1,B001_print_P1S.3mf,-,-,sliced,-,-,sliced for P1S
