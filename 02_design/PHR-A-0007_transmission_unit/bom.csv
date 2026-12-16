@@ -1,5 +1,5 @@
 ref,internal_pn,rev,description,category,class,match,match_check,qty,unit,manufacturer,manufacturer_pn,supplier,supplier_pn,link,unit_price,pack_qty,currency,price_date,cad_source,notes
-A1,PHR-0005,A,"Photoreactor base, 3D printed, red",Custom (part),A,-,-,1,EA,,,,,,,,,,Fusion: PHR-0005 Base v4,
+A1,PHR-0005,A,"Photoreactor base, 3D printed, red",Custom (part),A,-,-,1,EA,,,,,,,,,,Fusion: PHR-0005 Base v5,
 A2,PHR-0006,A,"Photoreactor body, 3D printed, red",Custom (part),A,-,-,1,EA,,,,,,,,,,Fusion: PHR-0006 Body v4,
 A3,PHR-0009,A,"Shroud with cooling fan mount, 3D printed, red",Custom (part),A,-,-,1,EA,,,,,,,,,,Fusion: PHR-0009 Shroud v4,
 A4,PHR-0008,A,"Magnet carrier for the stir fan, 3D printed, red",Custom (part),A,-,-,1,EA,,,,,,,,,,Fusion: PHR-0008 Magnet carrier v4,
