@@ -106,7 +106,7 @@ each schematic sheet cites the pages.
 |---|---|---|---|
 | LED module, 1.53 W at about 90% | 1.7 W | 8 | 13.6 W |
 | Stir fan, Wakefield DC0401012V2B-BT0, 12 V (about 0.18 A) | 2.2 W | 4 | 8.6 W |
-| Cooling fan, Same Sky CFM-4010-13-10, 12 V, 40 mm (0.10 A) | 1.2 W | 4 | 4.8 W |
+| Cooling fan, Sunon MF40101VX-1000U-A99, 12 V, 40 mm (0.101 A max) | 1.2 W | 4 | 4.8 W |
 | Hub (sensors, regulators) | 0.2 W | 4 | 0.8 W |
 | Pi Zero 2 W at its peak, through the 5 V supply | 3 W | 1 | 3 W |
 | **Total** | | | **about 31 W (2.6 A)** |
@@ -927,7 +927,8 @@ length with 0.14 or 0.25 mm² ferrules.
 
 **Fans (now chosen)**
 
-- Cooling: Same Sky CFM-4010-13-10, 40 mm, 12 V, 2-wire, 0.10 A (was 20 mm, 0.05 A). Q1
+- Cooling: Sunon MF40101VX-1000U-A99, 40 mm, 12 V, 2-wire, 87 mA rated, 101 mA max (2026-12-17;
+  replaced the Same Sky CFM-4010-13-10, 0.10 A, which was never bought; was 20 mm, 0.05 A). Q1
   (AO3400A, 5.7 A) and D1 (B5819W, 1 A) are far above this. Stir: Wakefield DC0401012V2B-BT0,
   12 V, 4-wire PWM, about 0.18 A.
 - Power: about 31 W of the 36 W adapter at full command; a port about 0.6 A of its 2.0 A limit
