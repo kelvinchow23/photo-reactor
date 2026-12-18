@@ -417,7 +417,7 @@
   ],
   "make_files": {
     "readme": [
-      "Printed parts: ASA, red, no supports; orientations in the housing README (mechanical/housing/outputs/rev-A-draft/README.md).",
+      "Printed parts: ASA, no supports; shroud black (its inside faces are part of the light trap), every other part red; orientations in the housing README (mechanical/housing/outputs/rev-A-draft/README.md).",
       "CAD versions: PHR-0005 Base v5, PHR-0006 Body v4, PHR-0007 Vial insert 8 mL v4, PHR-0008 Magnet carrier v4, PHR-0009 Shroud v6; assembly PHR-A-0006 Photoreactor v12 (Fusion).",
       "The .f3d files are the editable Fusion designs (backup of the CAD). The assembly STEP holds every part, the bought parts named by part number.",
       "The circuit boards are built from their own build documents (PHR-A-0002, PHR-A-0003 to PHR-A-0005)."
@@ -448,7 +448,7 @@
     {
       "check": "Printed parts",
       "method": "Visual, calipers on the insert holes",
-      "criterion": "ASA, red; no warping, layer splits or stringing in holes; insert holes to the diameter in the A02 README",
+      "criterion": "ASA, shroud black and the other parts red; no warping, layer splits or stringing in holes; insert holes to the diameter in the A02 README",
       "sample": "all"
     },
     {

@@ -1020,4 +1020,4 @@ Changes after G2, made at kc's request on 2026-12-18. No build is open.
   so the Qwiic plug is pushed 10 mm in through the window to reach the socket. Not tried with a real cable.
 - **CAD versions:** PHR-0010 v6, PHR-0011 v4, PHR-A-0006 v12, PHR-A-0007 v10, PHR-A-0008 v5,
   PHR-0009 v6 (light traps for RISK-022, recorded with the re-export). No interference beyond the insert press fits.
-- **Not done yet:** STL, STEP and A02 re-export, build-document regeneration and step pictures.
+- **Exports (2026-12-18):** shroud v6, tray v6 and lid v4 STL, STEP and f3d; the three assembly STEPs; step pictures recaptured; build documents for PHR-A-0006, 0007, 0008, 0012 and 0013 regenerated. The housing README has the light-trap details (section "2026-12-18"). The pictures still show the shroud red; it is printed black.

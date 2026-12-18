@@ -19,19 +19,22 @@ Hub `AC`, project `Tech`, folder `General/minimal-qms/Photoreactor`. Versions at
 
 | Design | Version | Files here |
 |---|---|---|
-| PHR-0005 Base | v4 | `PHR-0005_base_rev_A` STL, STEP |
-| PHR-0006 Body | v4 | `PHR-0006_body_rev_A` STL, STEP |
-| PHR-0007 Vial insert 8 mL | v4 | `PHR-0007_vial_insert_8_mL_rev_A` STL, STEP |
-| PHR-0008 Magnet carrier | v3 | `PHR-0008_magnet_carrier_rev_A` STL, STEP |
-| PHR-0009 Shroud | v4 | `PHR-0009_shroud_rev_A` STL, STEP |
-| PHR-0010 Controller tray | v3 | `PHR-0010_controller_tray_rev_A` STL, STEP |
-| PHR-0011 Controller lid | v3 | `PHR-0011_controller_lid_rev_A` STL, STEP |
+| PHR-0005 Base | v5 | `PHR-0005_base_rev_A` STL, STEP, f3d |
+| PHR-0006 Body | v4 | `PHR-0006_body_rev_A` STL, STEP, f3d |
+| PHR-0007 Vial insert 8 mL | v4 | `PHR-0007_vial_insert_8_mL_rev_A` STL, STEP, f3d |
+| PHR-0008 Magnet carrier | v4 | `PHR-0008_magnet_carrier_rev_A` STL, STEP, f3d |
+| PHR-0009 Shroud | v6 | `PHR-0009_shroud_rev_A` STL, STEP, f3d |
+| PHR-0010 Controller tray | v6 | `PHR-0010_controller_tray_rev_A` STL, STEP, f3d |
+| PHR-0011 Controller lid | v4 | `PHR-0011_controller_lid_rev_A` STL, STEP, f3d |
 | PHR-A-0001 Controller PCBA (board model) | v2 | in the assembly STEP |
 | PHR-A-0002 Hub PCBA (board model) | v4 | in the assembly STEPs |
 | PHR-A-0003 LED module PCBA green (board model; stands in for blue and deep-UV) | v3 | in the assembly STEPs |
-| PHR-A-0006 Photoreactor | v7 | `PHR-A-0006_photoreactor_rev_A.step` |
-| PHR-A-0007 Transmission unit (the photometer) | v6 | `PHR-A-0007_transmission_unit_rev_A.step` |
-| PHR-A-0008 Controller | v2 | `PHR-A-0008_controller_rev_A.step` |
+| PHR-A-0006 Photoreactor | v12 | `PHR-A-0006_photoreactor_rev_A.step` |
+| PHR-A-0007 Transmission unit (the photometer) | v10 | `PHR-A-0007_transmission_unit_rev_A.step` |
+| PHR-A-0008 Controller | v5 | `PHR-A-0008_controller_rev_A.step` |
+
+The table gives the versions of the latest exports (2026-12-18 for the shroud, tray, lid and the
+three assembly STEPs). Earlier dated sections below describe earlier versions.
 
 Each PHR design is a copy ("save as") of the earlier un-numbered design with the same geometry;
 its v1 is the copy and the later versions only set the Part Number property. The earlier designs
@@ -60,14 +63,14 @@ controller at fb577f4 and reduced to parts of 3 mm and larger for Fusion).
 | Board front plane to vial axis | 22 on +X and -X, 27 on +Y and -Y |
 | Board mounting | 4x M3 heat-set insert (hole 5.23 x 7 deep) on 30 x 40, in four plain corner columns that reach the board planes (body outline 44 x 54, 58 high), no cuts in the columns |
 | Room in front of a board | 5.5 in the centre channel (22 wide); nothing with height outside it |
-| Room behind a board | 9.9 on +X and -X (heat sink 6 + pad), 10.5 on +Y and -Y, to the shroud wall |
+| Room behind a board | 7.4 on +X and -X where the vent channels thicken the wall (9.9 elsewhere; heat sink 6 + pad), 10.5 on +Y and -Y, to the shroud wall |
 | Viewing port | none (removed 2026-12-11) |
 | Magnets to vial seat | 2 (as found) |
 | Vial top | z = 85 (17 x 60 vial assumed), 9 above the shroud |
 
 ## Print
 
-ASA, every printed part red (decided 2026-12-12; the body, vial insert and magnet carrier were black until then because they face the light path). No supports.
+ASA, no supports. Shroud black, because its inside faces are part of the light trap (2026-12-18); every other printed part red (decided 2026-12-12; the body, vial insert and magnet carrier were black until then because they face the light path).
 
 | Part | Orientation |
 |---|---|
@@ -84,16 +87,16 @@ Tray and lid around the controller board (120 x 84, 4x M3 on 111 x 75; finding F
 
 | Item | Value |
 |---|---|
-| Envelope | 168 (over the M6 tabs) x 91 x 33; tray 127 x 91 x 30, lid 3 thick |
-| Board | on four corner seats, underside 8 above the tray underside, 1 clearance all round; 4x M3 insert in the seats |
-| Lid | 4x M3 flat head into inserts in four pillars outside the short walls (136 x 56) |
+| Envelope | 191 (over the M6 tabs) x 91 x 33; tray and lid 145 x 91, tray 30 high, lid 3 thick |
+| Board | on four corner seats, underside 8 above the tray underside, 1 clearance all round; M3 inserts in two opposite seats (2026-12-18) |
+| Lid | 4x M3 flat head into inserts in four pillars in the tray corners (131 x 76) |
 | Reactor ports | the +Y wall is open above the board for 104 along the four Pico-Lock headers; a skirt on the lid closes it down to 6.4 above the board |
 | Barrel jack | window 14 x 13.4 in the -Y wall, bridged top |
-| Raspberry Pi | on 12 mm standoffs (HWS-0006) through the board's NPTH holes into M2.5 inserts in four posts built into the tray floor (58 x 23) |
-| Qwiic socket | window 9 x 7.4 in the +X wall, bridged top |
+| Raspberry Pi | on 12 mm standoffs (HWS-0006) through the board's NPTH holes into M2.5 inserts in two opposite posts of the four built into the tray floor (58 x 23) |
+| Qwiic socket | window 9 x 7.4 in the +X wall, bridged top; the wall is about 9 from the board edge, so the plug reaches about 10 in (not tried) |
 | Room above the board | 20.4 |
 | Lid openings | six vent slots over the Pi, a hole over each port light, a slot over the power lights |
-| Mounting | 2x M6 at 150 on tabs, countersunk |
+| Mounting | 2x M6 at 175 on tabs with R8 ends and R4 roots, countersunk |
 | USB panel jack | Adafruit 3258 in the -X wall, centre 22 above the tray underside: opening 11.6 x 10.5 for its 11.1 x 10 body (size from the plate-resort model, unconfirmed), two 3.4 holes 17.3 apart for its M3 ears (Adafruit drawing). The jack is not modelled in the assembly (tray v4, 2026-12-14). |
 | Test pads, solder jumpers, microSD, Pi USB and HDMI | reached with the lid off |
 
@@ -523,3 +526,46 @@ cables (20.0) and the body's insert holes (19.5 and more).
   inserts moved, on their joints. Interference: only the heat-set inserts in their holes and
   bodies inside the suppliers' screw models. Timelines healthy, sketches fully constrained.
 - Exports redone: body, vial insert and shroud STEP and STL; both assembly STEPs.
+
+## 2026-12-18: light traps, two-corner mounting, rectangular controller
+
+A change after the G2 approval, made on kc's words "Yes, light traps first" (2026-12-18), then
+"Inner hood, Z-path" for the cable notch, then the two-corner mounting and the rectangular
+controller (kc, 2026-12-18). The light-path tables in the 2026-12-11 and 2026-12-12 sections above
+describe the shroud before this change.
+
+**Shroud v5 and v6 (PHR-0009): no straight line of sight from the LED cavity to outside.**
+
+| Opening | Now |
+|---|---|
+| Side exhaust vents, +X and -X | 7 chevron channels per side, 1.2 wide, 45 degrees, 28 high; the wall is 4.5 thick over the vent area only |
+| Exhaust vents, -Y (cable wall) | the same channels, 3 each side of the hub |
+| Fan grille, +Y | a 2 mm baffle plate hung from the ceiling 5 mm inside the fan wall, 2.5 clear of the body, 0.3 above the base |
+| Fan lead notch | behind the same baffle |
+| Controller cable notch, -Y | 16 x 8, moved toward +X; an inner hood (45 degree roof, end wall, V-topped plate 4.5 in from the wall) makes the cable take a Z path; opening over the plate about 12 x 6 |
+| Smile | a 2 mm deep groove, no longer cut through |
+| Top | the capped vial, as accepted on 2026-12-11 |
+
+- Printable top face down without supports: every new face is vertical or at 45 degrees; the only
+  bridges are the 1.2 mm channel tops.
+- Cooling, estimated from the Sunon fan's 62 Pa maximum pressure and a simple orifice model: about
+  1.6 L/s, down from about 2.4, an air temperature rise of about 1.7 degrees C for the LEDs' 3.4 W.
+  Not measured.
+- The hood roof covers the lowest 2 mm of the -Y vents on the inside.
+- The shroud is printed black so its inside faces do not scatter light toward the openings.
+- Not tried: the 12-way cable through the hood. If it does not bend through, raise the roof.
+
+**Two-corner mounting.** Each LED module, the hub, the cooling fan, the controller board and the
+Raspberry Pi is fastened at two opposite corners; the printed parts keep all four holes. Hardware per
+unit: photoreactor 12 M3 inserts, 6 M3 x 6, 2 M3 x 15; transmission unit 10 M3 inserts, 4 M3 x 6,
+2 M3 x 15; controller 6 M3 inserts, 2 M3 x 6, 2 each of the M2.5 insert, standoff and screw. The
+controller lid keeps 4 screws.
+
+**Controller tray v6 and lid v4.** Plain 145 x 91 rectangles; the lid pillars moved inside the tray
+corners. The M6 tabs moved to 175 so the countersunk heads clear the wall, with R8 ends and R4
+roots. See the controller table above.
+
+- Assemblies: PHR-A-0006 v12, PHR-A-0007 v10, PHR-A-0008 v5. Interference: only the heat-set inserts
+  in their holes and bodies inside the suppliers' models.
+- Exports redone: shroud, tray and lid STL, STEP and f3d; all three assembly STEPs. Step pictures
+  recaptured for PHR-A-0006, PHR-A-0007 and PHR-A-0008. The pictures still show the shroud red.

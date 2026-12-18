@@ -1,5 +1,5 @@
 item,check,pass_fail,initials,date,comments,nc
-Step 1,Inserts: tray: All inserts flush and square; M2.5 in the four posts in the middle.,,,,,
+Step 1,Inserts: tray: All inserts flush and square; M2.5 in two of the four posts in the middle; the other seats and posts stay empty.,,,,,
 Step 2,Controller board into the tray: Barrel jack lines up with its window; Qwiic socket with the +X window.,,,,,
 Step 3,Pi standoffs: Standoffs upright and snug; nylon not cracked.,,,,,
 Step 4,"Raspberry Pi: Every header pin in the socket, none offset by a row.",,,,,

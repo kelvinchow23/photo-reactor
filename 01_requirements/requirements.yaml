@@ -16,7 +16,8 @@
 #   REQ-010, REQ-011, REQ-013, REQ-014.
 #
 # Where the rev A design does not yet meet these (stated at the G1 approval):
-#   REQ-005: the top is open for the gripper, so light escapes there.
+#   REQ-005: the top is open for the gripper; the capped vial closes it (kc 2026-12-11), and
+#            since 2026-12-18 the side openings have light traps. Not checked on a unit.
 #   REQ-012: rev A senses the fan, not the stir bar, so a decoupled bar is not reported.
 #   REQ-014: the fitted light sensor covers visible light only, not UV.
 - id: REQ-001

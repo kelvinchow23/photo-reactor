@@ -1,7 +1,7 @@
 item,check,pass_fail,initials,date,comments,nc
 Step 1,"Inserts: base: Inserts flush with the face, square, threads clear of plastic.",,,,,
-Step 2,Inserts: body: Inserts flush and square. The ±X face holes stay empty.,,,,,
-Step 3,Inserts: shroud: Inserts flush with the pad.,,,,,
+Step 2,"Inserts: body: Inserts flush and square. The other two board holes on each face, and the ±X face holes, stay empty.",,,,,
+Step 3,Inserts: shroud: Inserts flush with the pad; the other two holes stay empty.,,,,,
 Step 4,"Magnets into the carrier: Magnets flush, one north up and one south up (test with a third magnet).",,,,,
 Step 5,Stir fan into the base: Fan spins freely by hand; carrier does not rub.,,,,,
 Step 6,Body onto the base: Carrier turns freely through the body hole.,,,,,
