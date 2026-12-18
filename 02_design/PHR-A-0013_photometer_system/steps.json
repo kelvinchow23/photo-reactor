@@ -5,7 +5,7 @@
   "status": "Draft",
   "date": "2026-12-15",
   "approval": null,
-  "design_source": "No system CAD. Units from their own designs: Fusion PHR-A-0008 Controller v3, PHR-A-0007 Transmission unit v8",
+  "design_source": "No system CAD. Units from their own designs: Fusion PHR-A-0008 Controller v3, PHR-A-0007 Transmission unit v9",
   "appendices": {
     "A01": "BOM (PHR-A-0013-A01_bom_rev_A.csv)",
     "A03": "Inspection and test (PHR-A-0013-A03_test_rev_A.pdf)",
