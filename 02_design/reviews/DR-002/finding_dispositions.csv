@@ -1,0 +1,58 @@
+id,proposed_disposition,reason
+F-009,accept-with-action,Measured in TP-001 step 14 (lowest and highest stir speed). R2 changes only if the stir fan does not follow.
+F-010,done,"Build document: JP1 cap off until 5 V is checked (PHR-A-0001 step 3, BC-001); operating guide warns to pull the cap before USB."
+F-011,accept,About 1.5 C is enough for an over-temperature switch-off; no board change for rev A.
+F-012,accept,Rev A has one hub per branch; revisit if a Qwiic device is added.
+F-013,accept-with-action,Software requirement: watchdog and outputs off on exit. Checked by TP-001 step 4 (loss of control).
+F-014,accept-with-action,Meter check of each bought cable's pin order before first power: add to the PHR-A-0006 build document's incoming checks.
+F-015,accept,"kc 2026-12-13: assembled before with these LEDs, it was fine (F-130)."
+F-017,no longer applies,Metal-core LED board replaced the FR-4 one (F-108).
+F-018,no longer applies,R1 Kelvin-connected (F-108).
+F-025,done,Hub ordered as standard two-sided assembly; JLCPCB added edge rails (cart item Y41).
+F-026,accept,Plane is 0.2 mm below; one track to ground is fine for a slow light sensor. Tidy at the next layout.
+F-027,accept,Hub draws about 15 mA; the Qwiic socket is unused in rev A (limit in F-046).
+F-028,done,Rule file exists (photoreactor_hub.kicad_dru); silkscreen tidied 2026-12-12/13.
+F-030,accept,Stubs are as wide as the pads they enter; no action.
+F-034,accept-with-action,Same meter check of the bought 4-way cables as F-014.
+F-040,accept,U6 not fitted in rev A; place it when a UV unit is designed.
+F-042,accept-with-action,Housing session checks the plug bodies against the shroud wall in the PHR-A-0006 buildability check.
+F-043,accept-with-action,In PHR-A-0002 step 1: keep solder on U5's pads; inspection at the step check.
+F-044,accept,Can sits on the board as designed; no short seen in the audits. Check at the first build.
+F-046,accept-with-action,State a 20 mA limit for the Qwiic socket in the design notes; unused in rev A.
+F-047,done,PHR-A-0002 step 1: tab on the can toward the silkscreen tab mark.
+F-048,done,Rule file and PN/rev on the silkscreen done; land patterns not compared stay accepted.
+F-050,accept,Same as F-015.
+F-055,accept,Switching loop is tight; the long track is to the bulk capacitor only. Tidy at the next layout.
+F-062,accept-with-action,Housing session confirms the controller tray and lid are drawn for 120 x 84 mm before PHR-A-0008 is approved.
+F-068,accept,Small layout items; no functional effect expected. Tidy at the next layout.
+F-073,done,kc decided: record 3 A as the board's input limit. Goes in the operating guide (adapter as on the BOM).
+F-075,done,PN and rev on the silkscreen (PHR-0001 rev A); remaining overlaps accepted.
+F-081,done,Fan pole labels and connector labels done 2026-12-13; TP2 reference overlap accepted.
+F-084,accept,Cable lengths chosen for the longer runs (PHR-A-0006 BOM).
+F-085,no longer applies,J4 now faces the edge (F-126); U5 pins 2.0 mm from J4 (F-134).
+F-087,accept,0.4 mm clearance to the screw heads is tight but clear; checked again in F-133.
+F-088,accept-with-action,Check terminal stock on the order day.
+F-091,done,Pads 0.5 mm from the edge; JLCPCB edge rails on the order.
+F-093,accept,Cosmetic silkscreen overlaps.
+F-095,accept,"Slow, filtered signal."
+F-096,done,PN and rev added; remaining overlaps accepted.
+F-097,accept-with-action,PN fields: the hand-fitted parts get PNs when kc chooses them (F-128).
+F-098,accept,0.12 mm mask web is above JLCPCB's 0.10 mm.
+F-099,accept,Cosmetic routing; tidy if re-routed.
+F-101,accept,No 100 nF added; the driver worked on the as-found module layout. Watch at the first power-up; fix at the next layout if noisy.
+F-102,no longer applies,Deep-UV module redesigned for the Violumas LED; D1 has no paste (F-123).
+F-103,accept-with-action,Re-estimate for the Violumas LED (Tj max 90 C) before the module is powered; it is not powered in rev A (RISK-008).
+F-104,done,PN and rev on the LED module silkscreen.
+F-106,done,One BOM per variant is exported; the blue BOM carries the blue LED (C48586653).
+F-107,done,Ordered as single-layer aluminium; ERC reasons stay to be written at the next layout.
+F-108,done,Record only.
+F-109,done,U5 is on the hub BOM (LCSC C7501763) and in the build document as hand-fitted.
+F-110,done,"Deep-UV LED moved to the Violumas part, hand-reflowed (F-121)."
+F-118,done,JP1 header and cap on the board; parts to be chosen (F-128).
+F-121,done,"Redesign audited and fixed (F-122, F-123, F-125)."
+F-122,done,PHR-A-0005 step 4: direction checked at 5 V before 12 V.
+F-127,accept-with-action,Continuity check of J4's poles in the hub's incoming inspection (first 3).
+F-128,open,"kc adds the barrel jack, Pi socket, JP1 header and cap to the controller BOM. Placeholder lines B1 to B4 are in PHR-A-0001-A01."
+F-133,accept-with-action,Check J4/J5 face the edge in JLCPCB's placement confirmation; also in the hub's incoming inspection.
+F-134,done,PHR-A-0002 step 1 check and note.
+F-135,accept-with-action,Wiring order goes in the PHR-A-0006 and PHR-A-0007 wiring steps (housing session).

@@ -1,0 +1,317 @@
+{
+  "assembly": "PHR-A-0008",
+  "title": "Photoreactor controller, assembled",
+  "rev": "A",
+  "status": "Approved for build",
+  "date": "2026-12-14",
+  "approval": "G2 approved by kc, 2026-12-14 (02_design/reviews/DR-002)",
+  "design_source": "Fusion PHR-A-0008 Controller v5",
+  "appendices": {
+    "A01": "BOM (PHR-A-0008-A01_bom_rev_A.csv)",
+    "A02": "Make files (PHR-A-0008-A02_make_files_rev_A.zip)",
+    "A03": "Inspection and test (PHR-A-0008-A03_test_rev_A.pdf)",
+    "A04": "Build traveller, one per unit (PHR-A-0008-A04_traveller_rev_A.pdf and .csv)"
+  },
+  "final_checks": [
+    "Every screw tight; nothing loose inside",
+    "Barrel jack, Qwiic socket and the four ports reachable",
+    "microSD card in the Pi"
+  ],
+  "overview": "The controller: the controller board and a Raspberry Pi in a printed tray and lid. Pictures are from the CAD. A bubble names the part (callout); a dot marks each one fitted. Dashed lines show where a pulled-out part goes.",
+  "callout_map": {
+    "PHR-0010": "A1",
+    "PHR-A-0001": "A2",
+    "PHR-0011": "A3",
+    "ECM-0004": "B1",
+    "ECX-0001": "B2",
+    "HWN-0008": "H1",
+    "HWN-0007": "H2",
+    "HWB-0011": "H3",
+    "HWS-0006": "H4",
+    "HWB-0003": "H5",
+    "HWB-0007": "H6",
+    "HWB-0028": "H7",
+    "(PN to allocate)": "B3"
+  },
+  "parts": [
+    {
+      "callout": "A1",
+      "label": "Controller tray",
+      "qty": 1,
+      "pn": "PHR-0010"
+    },
+    {
+      "callout": "A2",
+      "label": "Controller board, built",
+      "qty": 1,
+      "pn": "PHR-A-0001"
+    },
+    {
+      "callout": "A3",
+      "label": "Controller lid",
+      "qty": 1,
+      "pn": "PHR-0011"
+    },
+    {
+      "callout": "B1",
+      "label": "Raspberry Pi Zero 2 WH",
+      "qty": 1,
+      "pn": "ECM-0004"
+    },
+    {
+      "callout": "B2",
+      "label": "microSD card, 16 GB or larger",
+      "qty": 1,
+      "pn": "ECX-0001"
+    },
+    {
+      "callout": "B3",
+      "label": "USB micro-B panel jack, 30 cm",
+      "qty": 1,
+      "pn": "(PN to allocate)"
+    },
+    {
+      "callout": "H1",
+      "label": "M3 insert",
+      "qty": 8,
+      "pn": "HWN-0008"
+    },
+    {
+      "callout": "H2",
+      "label": "M2.5 insert",
+      "qty": 4,
+      "pn": "HWN-0007"
+    },
+    {
+      "callout": "H3",
+      "label": "M3×6 button",
+      "qty": 4,
+      "pn": "HWB-0011"
+    },
+    {
+      "callout": "H4",
+      "label": "M2.5 standoff 12, nylon",
+      "qty": 4,
+      "pn": "HWS-0006"
+    },
+    {
+      "callout": "H5",
+      "label": "M2.5×6 pan",
+      "qty": 4,
+      "pn": "HWB-0003"
+    },
+    {
+      "callout": "H6",
+      "label": "M3×10 flat",
+      "qty": 4,
+      "pn": "HWB-0007"
+    },
+    {
+      "callout": "H7",
+      "label": "M6×10 flat",
+      "qty": 2,
+      "pn": "HWB-0028"
+    }
+  ],
+  "before_you_start": {
+    "tools": [
+      "Heat-set insert iron with M3 and M2.5 tips",
+      "Hex keys 2 and 4 mm",
+      "Phillips #1",
+      "Computer with a microSD reader"
+    ],
+    "safety": [
+      "The insert iron is hot: use its stand.",
+      "Handle the boards at an ESD-safe bench."
+    ]
+  },
+  "steps": [
+    {
+      "title": "Inserts: tray",
+      "parts": "A1 ×1 + H1 ×6 + H2 ×2",
+      "do": [
+        "Press H1 ×2 into two opposite board seats (-X -Y and +X +Y corners) and H1 ×4 into the lid pillars.",
+        "Press H2 ×2 into two opposite Pi posts (-X -Y and +X +Y of the four)."
+      ],
+      "_parts": {
+        "PHR-0010": 1,
+        "HWN-0008": 6,
+        "HWN-0007": 2
+      },
+      "tools": "Heat-set insert iron, M3 and M2.5 tips",
+      "setting": "Iron 245 °C.",
+      "check": "All inserts flush and square; M2.5 in two of the four posts in the middle; the other seats and posts stay empty.",
+      "picture": "pictures/step01.png"
+    },
+    {
+      "title": "Controller board into the tray",
+      "parts": "A2 ×1 + H3 ×2",
+      "do": [
+        "Lay A2 on the four seats, Pico-Lock ports toward the open +Y side, barrel jack at the -Y window.",
+        "Fasten with H3 ×2 at the two seats with inserts."
+      ],
+      "_parts": {
+        "PHR-A-0001": 1,
+        "HWB-0011": 2
+      },
+      "tools": "Hex key 2 mm",
+      "check": "Barrel jack lines up with its window; Qwiic socket with the +X window.",
+      "picture": "pictures/step02.png"
+    },
+    {
+      "title": "Pi standoffs",
+      "parts": "H4 ×2",
+      "do": [
+        "Screw H4 ×2 through the board holes into the two M2.5 inserts, finger tight."
+      ],
+      "_parts": {
+        "HWS-0006": 2
+      },
+      "check": "Standoffs upright and snug; nylon not cracked.",
+      "notes": [
+        "Nylon: do not use a tool."
+      ],
+      "picture": "pictures/step03.png"
+    },
+    {
+      "title": "Raspberry Pi",
+      "parts": "B2 ×1 + B1 ×1 + H5 ×2",
+      "do": [
+        "Fit the jumper cap (from the controller board's bag) on JP1. The board passed its 5 V check (PHR-A-0001 BC-001).",
+        "Write the software image to B2 and push it into the Pi.",
+        "Press B1 onto the 2 × 20 socket, then fasten with H5 ×2 into the standoffs."
+      ],
+      "_parts": {
+        "ECX-0001": 1,
+        "ECM-0004": 1,
+        "HWB-0003": 2
+      },
+      "tools": "Phillips #1; computer with a microSD reader",
+      "check": "Every header pin in the socket, none offset by a row.",
+      "notes": [
+        "The image and how to write it: the software README (raspberry-pi skill)."
+      ],
+      "picture": "pictures/step04.png"
+    },
+    {
+      "title": "USB panel jack",
+      "parts": "B3 ×1",
+      "tools": "Hex key 2.5 mm",
+      "picture": "pictures/step05.png",
+      "do": [
+        "Pass B3's cable in through the -X wall opening from outside; the flange sits on the outside face.",
+        "Fasten with B3's two M3 screws through the holes beside the opening (add M3 nuts inside if the ears are not threaded).",
+        "Plug B3's micro-B plug into the Pi's USB port (marked USB, not PWR IN)."
+      ],
+      "check": "Flange flat on the wall; plug fully home in the Pi.",
+      "notes": [
+        "Pull the JP1 cap before connecting a computer to this jack (F-129)."
+      ],
+      "_parts": {
+        "(PN to allocate)": 1
+      }
+    },
+    {
+      "title": "Lid",
+      "parts": "A3 ×1 + H6 ×4",
+      "do": [
+        "Fit A3, skirt over the port side. Fasten with H6 ×4."
+      ],
+      "_parts": {
+        "PHR-0011": 1,
+        "HWB-0007": 4
+      },
+      "tools": "Hex key 2 mm",
+      "check": "Lid flat; port lights visible through their holes.",
+      "picture": "pictures/step06.png"
+    },
+    {
+      "title": "Mount at installation",
+      "parts": "H7 ×2",
+      "do": [
+        "Fasten the tray tabs to the table with H7 ×2."
+      ],
+      "_parts": {
+        "HWB-0028": 2
+      },
+      "tools": "Hex key 4 mm",
+      "notes": [
+        "Screw length not checked against the table. The unit cables are fitted with the system (PHR-A-0012 or PHR-A-0013)."
+      ],
+      "picture": "pictures/step07.png"
+    }
+  ],
+  "make_files": {
+    "readme": [
+      "Printed parts: ASA, red, no supports; tray floor down, lid top face down.",
+      "CAD versions: PHR-0010 Controller tray v6, PHR-0011 Controller lid v4; assembly PHR-A-0008 Controller v5 (Fusion).",
+      "The .f3d files are the editable Fusion designs (backup of the CAD).",
+      "The controller board is built from its own build document (PHR-A-0001)."
+    ],
+    "files": [
+      {
+        "src": "mechanical/housing/outputs/rev-A-draft/PHR-001[01]_*_rev_A.stl",
+        "dir": "stl/",
+        "what": "printed part"
+      },
+      {
+        "src": "mechanical/housing/outputs/rev-A-draft/PHR-001[01]_*_rev_A.f3d",
+        "dir": "cad/",
+        "what": "Fusion design (backup)"
+      },
+      {
+        "src": "mechanical/housing/outputs/rev-A-draft/PHR-A-0008_controller_rev_A.step",
+        "dir": "cad/",
+        "what": "assembly STEP"
+      }
+    ]
+  },
+  "cover": "pictures/cover.png",
+  "incoming_checks": [
+    {
+      "check": "Printed parts",
+      "method": "Visual, calipers on the insert holes",
+      "criterion": "ASA, red; no warping, layer splits or stringing in holes; insert holes to the diameter in the A02 README",
+      "sample": "all"
+    },
+    {
+      "check": "Raspberry Pi Zero 2 W",
+      "method": "Visual",
+      "criterion": "Zero 2 W with the GPIO header fitted; no damage",
+      "sample": "all"
+    }
+  ],
+  "tests": [
+    {
+      "id": "BC-004",
+      "brief": "Controller unit power-up with the Pi",
+      "verifies": [
+        "REQ-004 (part)"
+      ],
+      "equipment": "12 V adapter ECP-0003 (from the system BOM, PHR-A-0012 or PHR-A-0013), multimeter, monitor or network for the Pi",
+      "setup": "Controller unit assembled, lid off, nothing on the ports, microSD with the operating system.",
+      "steps": [
+        {
+          "do": "Plug in the 12 V adapter.",
+          "limit": "5 V LED on; the Pi starts (its LED blinks)"
+        },
+        {
+          "do": "Voltage TP3 (+3V3) to TP4 (GND).",
+          "limit": "3.2 to 3.4 V"
+        },
+        {
+          "do": "Look at the four port lights; measure one port's TP n01 (PORT 12V) to GND.",
+          "limit": "All port lights off; below 0.5 V",
+          "checks": "REQ-004"
+        },
+        {
+          "do": "Unplug the adapter.",
+          "limit": ""
+        }
+      ],
+      "notes": [
+        "Port switching, the I2C devices and the sensors are tested through the control software in TP-001."
+      ]
+    }
+  ]
+}

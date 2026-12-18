@@ -1,0 +1,2 @@
+ref,internal_pn,rev,description,category,class,match,match_check,qty,unit,manufacturer,manufacturer_pn,supplier,supplier_pn,link,unit_price,pack_qty,currency,price_date,cad_source,notes
+A1,PHR-0003,A,"LED module PCB, bare: single-layer aluminium (green and blue variants)",Custom (part),A,-,-,1,EA,,,JLCPCB,,https://jlcpcb.com,,,,,KiCad: electrical/designs/led_module/photoreactor_led_module.kicad_pro,Fabricated and assembled by JLCPCB in one order. The placed parts are listed in this assembly's JLCPCB BOM (electrical/outputs/rev-A/PHR-A-0003_revA_led_module_green/).

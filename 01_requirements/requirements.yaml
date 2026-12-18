@@ -1,0 +1,142 @@
+# Requirements (SOP-004 section 5). Approved at G1 on 2026-12-12 (00_planning/plan.yaml, gates).
+# Each requirement says what the product does and is passed or failed by one test (passes_when).
+# How rev A does it is design (02_design/design_notes.md), and is not here. The only numbers
+# are ones with a known source. applies_to: both configurations, photoreactor, or photometer.
+#
+# Renumbered in order on 2026-12-11, before any approval. Earlier drafts and records dated
+# before 2026-12-13 (design notes, findings, audits, DR-001) cite the OLD numbers:
+#   old REQ-001 -> REQ-010         old REQ-012 -> REQ-013        old REQ-020 -> REQ-008
+#   old REQ-002 -> REQ-012         old REQ-016 -> REQ-009        old REQ-021 -> REQ-015
+#   old REQ-005 -> REQ-001         old REQ-017 -> REQ-014        old REQ-022 -> REQ-003
+#   old REQ-006 -> REQ-004         old REQ-018 -> REQ-014        old REQ-023 -> REQ-002
+#   old REQ-007 -> REQ-006         old REQ-009 -> REQ-007        old REQ-024 -> REQ-001
+#   Now design, not requirements: old REQ-004 (one 12 V supply, port and input ratings),
+#   old REQ-008 (LED current and driver ratings), old REQ-019 (four identical ports).
+#   Withdrawn: old REQ-015 (viewing window; rev A has none). Never approved: old REQ-003,
+#   REQ-010, REQ-011, REQ-013, REQ-014.
+#
+# Where the rev A design does not yet meet these (stated at the G1 approval):
+#   REQ-005: the top is open for the gripper; the capped vial closes it (kc 2026-12-11), and
+#            since 2026-12-18 the side openings have light traps. Not checked on a unit.
+#   REQ-012: rev A senses the fan, not the stir bar, so a decoupled bar is not reported.
+#   REQ-014: the fitted light sensor covers visible light only, not UV.
+- id: REQ-001
+  item: hardware
+  applies_to: both
+  statement: "Takes 8 mL and 20 mL vials."
+  source: "old REQ-005, REQ-024; kc 2026-12-11"
+  verification: inspection
+  verified_by: TP-001
+  passes_when: "Each vial fits and seats."
+- id: REQ-002
+  item: hardware
+  applies_to: both
+  statement: "A gripper loads and unloads the vial with no manual step."
+  source: "old REQ-023; kc 2026-12-11"
+  verification: test
+  verified_by: TP-001
+  passes_when: "Repeated load and unload cycles succeed, and the unit has not moved on the deck."
+- id: REQ-003
+  item: hardware
+  applies_to: both
+  statement: "Is controlled and read over the network."
+  source: "old REQ-022; kc 2026-12-08"
+  verification: test
+  verified_by: TP-001
+  passes_when: "Every test in this list is run over the network."
+- id: REQ-004
+  item: hardware
+  applies_to: both
+  statement: "Nothing lights or spins unless commanded."
+  source: "old REQ-006; kc 2026-12-07"
+  verification: test
+  verified_by: TP-001
+  passes_when: "Everything is off at power-up, after a software stop and after loss of control."
+- id: REQ-005
+  item: hardware
+  applies_to: both
+  statement: "Is light-tight in operation: no light from its light sources escapes the enclosure."
+  source: "kc 2026-12-11 (safety)"
+  verification: test
+  verified_by: TP-001
+  passes_when: "In a darkened room at full power, no light is visible from any direction. The light sources are off whenever the enclosure is open for loading."
+- id: REQ-006
+  item: hardware
+  applies_to: both
+  statement: "Survives loss of power, connection under power and a short circuit."
+  source: "old REQ-007; kc 2026-12-07"
+  verification: test
+  verified_by: TP-001
+  passes_when: "The unit works fully after each."
+- id: REQ-007
+  item: hardware
+  applies_to: both
+  statement: "Protects its light sources from overheating."
+  source: "old REQ-009"
+  verification: test
+  verified_by: TP-001
+  passes_when: "A light source switches off at its datasheet temperature rating."
+- id: REQ-008
+  item: hardware
+  applies_to: both
+  statement: "Changes wavelength by swapping the light source only."
+  source: "old REQ-020; kc 2026-12-08"
+  verification: test
+  verified_by: TP-001
+  passes_when: "Green is swapped for blue with nothing else changed, and the unit works."
+- id: REQ-009
+  item: hardware
+  applies_to: both
+  statement: "Is built by a first-time builder from the build package alone."
+  source: "old REQ-016; kc 2026-12-11"
+  verification: test
+  verified_by: TP-001
+  passes_when: "A first build is completed without help; the time is recorded."
+- id: REQ-010
+  item: hardware
+  applies_to: photoreactor
+  statement: "Lights the sample at the fitted wavelength, with intensity set from 0 to 100 %."
+  source: "old REQ-001; as built"
+  verification: test
+  verified_by: TP-001
+  passes_when: "Light at the vial follows the setting. Wavelength is from the LED datasheet (green 520 to 530 nm, blue 455 to 470 nm)."
+- id: REQ-011
+  item: hardware
+  applies_to: photoreactor
+  statement: "Gives at least the light power of the original design."
+  source: "kc 2026-12-11 (origin: AC-SDL4/photo-reactor)"
+  verification: test
+  verified_by: TP-001
+  passes_when: "Both are measured with the same power meter, and rev A reads the same or higher."
+- id: REQ-012
+  item: hardware
+  applies_to: photoreactor
+  statement: "Stirs the sample at a set speed for the whole run, and reports a stopped stirrer."
+  source: "old REQ-002; kc 2026-12-08"
+  verification: test
+  verified_by: TP-001
+  passes_when: "A stir bar turns in water at the lowest and highest speed, and stopping it is reported."
+- id: REQ-013
+  item: hardware
+  applies_to: photoreactor
+  statement: "Runs at full power until temperatures settle, without overheating."
+  source: "old REQ-012, REQ-004"
+  verification: test
+  verified_by: TP-001
+  passes_when: "No light source switches off. The sample's temperature rise is recorded."
+- id: REQ-014
+  item: hardware
+  applies_to: photoreactor
+  statement: "Reports the sample temperature and whether the light is on."
+  source: "old REQ-017, REQ-018"
+  verification: test
+  verified_by: TP-001
+  passes_when: "Warming the sample raises the reading, and light on and off are reported correctly."
+- id: REQ-015
+  item: hardware
+  applies_to: photometer
+  statement: "Reports the light passing through the sample."
+  source: "old REQ-021; kc 2026-12-08"
+  verification: test
+  verified_by: TP-001
+  passes_when: "A dyed sample reads lower than water."

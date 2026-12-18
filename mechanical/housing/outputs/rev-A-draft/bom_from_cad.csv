@@ -1,0 +1,52 @@
+assembly,assembly_version,pn,qty,how
+PHR-A-0006 Photoreactor,7,ECF-0002,1,property
+PHR-A-0006 Photoreactor,7,ECF-0003,1,property
+PHR-A-0006 Photoreactor,7,ECJ-0012,6,property
+PHR-A-0006 Photoreactor,7,ECJ-0020,4,property
+PHR-A-0006 Photoreactor,7,ECJ-0021,1,property
+PHR-A-0006 Photoreactor,7,ECW-0008,1,property
+PHR-A-0006 Photoreactor,7,ECW-0009,1,property
+PHR-A-0006 Photoreactor,7,ECW-0010,1,property
+PHR-A-0006 Photoreactor,7,HWB-0007,4,property
+PHR-A-0006 Photoreactor,7,HWB-0011,12,property
+PHR-A-0006 Photoreactor,7,HWB-0013,4,property
+PHR-A-0006 Photoreactor,7,HWB-0028,2,property
+PHR-A-0006 Photoreactor,7,HWN-0008,20,property
+PHR-A-0006 Photoreactor,7,PHR-0005,1,property
+PHR-A-0006 Photoreactor,7,PHR-0006,1,property
+PHR-A-0006 Photoreactor,7,PHR-0007,1,property
+PHR-A-0006 Photoreactor,7,PHR-0008,1,property
+PHR-A-0006 Photoreactor,7,PHR-0009,1,property
+PHR-A-0006 Photoreactor,7,PHR-A-0002,1,property
+PHR-A-0006 Photoreactor,7,PHR-A-0003,2,property
+PHR-A-0007 Transmission unit,6,ECF-0002,1,property
+PHR-A-0007 Transmission unit,6,ECF-0003,1,property
+PHR-A-0007 Transmission unit,6,ECJ-0012,6,property
+PHR-A-0007 Transmission unit,6,ECJ-0020,2,property
+PHR-A-0007 Transmission unit,6,ECJ-0021,1,property
+PHR-A-0007 Transmission unit,6,ECW-0009,1,property
+PHR-A-0007 Transmission unit,6,ECW-0010,1,property
+PHR-A-0007 Transmission unit,6,HWB-0007,4,property
+PHR-A-0007 Transmission unit,6,HWB-0011,8,property
+PHR-A-0007 Transmission unit,6,HWB-0013,4,property
+PHR-A-0007 Transmission unit,6,HWB-0028,2,property
+PHR-A-0007 Transmission unit,6,HWN-0008,16,property
+PHR-A-0007 Transmission unit,6,PHR-0005,1,property
+PHR-A-0007 Transmission unit,6,PHR-0006,1,property
+PHR-A-0007 Transmission unit,6,PHR-0007,1,property
+PHR-A-0007 Transmission unit,6,PHR-0008,1,property
+PHR-A-0007 Transmission unit,6,PHR-0009,1,property
+PHR-A-0007 Transmission unit,6,PHR-A-0002,1,property
+PHR-A-0007 Transmission unit,6,PHR-A-0003,1,property
+PHR-A-0008 Controller,2,ECM-0004,1,property
+PHR-A-0008 Controller,2,ECX-0001,1,property
+PHR-A-0008 Controller,2,HWB-0003,4,property
+PHR-A-0008 Controller,2,HWB-0007,4,property
+PHR-A-0008 Controller,2,HWB-0011,4,property
+PHR-A-0008 Controller,2,HWB-0028,2,property
+PHR-A-0008 Controller,2,HWN-0007,4,property
+PHR-A-0008 Controller,2,HWN-0008,8,property
+PHR-A-0008 Controller,2,HWS-0006,4,property
+PHR-A-0008 Controller,2,PHR-0010,1,property
+PHR-A-0008 Controller,2,PHR-0011,1,property
+PHR-A-0008 Controller,2,PHR-A-0001,1,property

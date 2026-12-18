@@ -1,0 +1,8 @@
+item,check,pass_fail,initials,date,comments,nc
+Step 1,"Paste the LED pads: Paste on all three pads, none between them.",,,,,
+Step 2,Place the LED: Notch toward K; LED square on the pads.,,,,,
+Step 3,"Reflow: LED flat, all three joints wetted, no bridge.",,,,,
+Step 4,Check the LED direction at 5 V: Current flows (the supply reaches its limit or reads above 0.1 mA). No current: the LED is reversed or open; stop and raise an NC.,,,,,
+Final 1,LED direction checked at 5 V (step 4),,,,,
+Final 2,"Module labelled 'UV-B, do not power without EHS approval'",,,,,
+Final 3,Serial number readable,,,,,

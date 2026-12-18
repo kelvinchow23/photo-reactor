@@ -1,0 +1,45 @@
+(version 1)
+# JLCPCB, aluminium core, 1 layer, 1 oz copper, HASL only.
+# Source: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-10. Track and space use
+# the page's 1-layer figures; the page gives no separate aluminium figure for them.
+# Published limits entered as they are. Design to the comfortable values in the public
+# kicad-design skill, not to these. Copy this file next to the board as <project>.kicad_dru.
+# Not in the rule file, check by hand: one copper layer only (no copper or parts on the back),
+# routed slots and inside corners at least 1.6 mm wide (the cutter leaves a 0.8 mm radius).
+
+(rule "JLC track width"
+  (constraint track_width (min 0.10mm)))
+
+(rule "JLC copper clearance"
+  (constraint clearance (min 0.10mm)))
+
+(rule "JLC pad to pad, different nets"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint clearance (min 0.15mm)))
+
+(rule "JLC copper to board edge (routed)"
+  (constraint edge_clearance (min 0.20mm)))
+
+(rule "JLC aluminium: no vias"
+  (condition "A.Type == 'Via'")
+  (constraint disallow via))
+
+(rule "JLC aluminium drill"
+  (condition "A.Type == 'Pad' && A.Pad_Type != 'SMD'")
+  (constraint hole_size (min 0.65mm)))
+
+(rule "JLC NPTH hole to copper"
+  (condition "A.Type == 'Pad' && !A.isPlated()")
+  (constraint hole_clearance (min 0.20mm)))
+
+(rule "JLC silk line and text stroke"
+  (layer "?.Silkscreen")
+  (constraint text_thickness (min 0.15mm)))
+
+(rule "JLC silk text height"
+  (layer "?.Silkscreen")
+  (constraint text_height (min 1.0mm)))
+
+(rule "JLC silk to pad"
+  (layer "?.Silkscreen")
+  (constraint silk_clearance (min 0.15mm)))
