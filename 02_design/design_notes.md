@@ -1019,5 +1019,5 @@ Changes after G2, made at kc's request on 2026-12-18. No build is open.
 - **Consequence:** the +X wall is now 9 mm beyond the board edge. The Qwiic window moved with it,
   so the Qwiic plug is pushed 10 mm in through the window to reach the socket. Not tried with a real cable.
 - **CAD versions:** PHR-0010 v6, PHR-0011 v4, PHR-A-0006 v12, PHR-A-0007 v10, PHR-A-0008 v5,
-  PHR-0009 v6 (light traps, section 26 of the housing work). No interference beyond the insert press fits.
+  PHR-0009 v6 (light traps for RISK-022, recorded with the re-export). No interference beyond the insert press fits.
 - **Not done yet:** STL, STEP and A02 re-export, build-document regeneration and step pictures.
