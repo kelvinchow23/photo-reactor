@@ -5,7 +5,7 @@
   "status": "Approved for build",
   "date": "2026-12-14",
   "approval": "G2 approved by kc, 2026-12-14 (02_design/reviews/DR-002)",
-  "design_source": "Fusion PHR-A-0008 Controller v3",
+  "design_source": "Fusion PHR-A-0008 Controller v5",
   "appendices": {
     "A01": "BOM (PHR-A-0008-A01_bom_rev_A.csv)",
     "A02": "Make files (PHR-A-0008-A02_make_files_rev_A.zip)",
@@ -128,31 +128,31 @@
   "steps": [
     {
       "title": "Inserts: tray",
-      "parts": "A1 ×1 + H1 ×8 + H2 ×4",
+      "parts": "A1 ×1 + H1 ×6 + H2 ×2",
       "do": [
-        "Press H1 ×4 into the board seats and H1 ×4 into the lid pillars.",
-        "Press H2 ×4 into the Pi posts."
+        "Press H1 ×2 into two opposite board seats (-X -Y and +X +Y corners) and H1 ×4 into the lid pillars.",
+        "Press H2 ×2 into two opposite Pi posts (-X -Y and +X +Y of the four)."
       ],
       "_parts": {
         "PHR-0010": 1,
-        "HWN-0008": 8,
-        "HWN-0007": 4
+        "HWN-0008": 6,
+        "HWN-0007": 2
       },
       "tools": "Heat-set insert iron, M3 and M2.5 tips",
       "setting": "Iron 245 °C.",
-      "check": "All inserts flush and square; M2.5 in the four posts in the middle.",
+      "check": "All inserts flush and square; M2.5 in two of the four posts in the middle; the other seats and posts stay empty.",
       "picture": "pictures/step01.png"
     },
     {
       "title": "Controller board into the tray",
-      "parts": "A2 ×1 + H3 ×4",
+      "parts": "A2 ×1 + H3 ×2",
       "do": [
         "Lay A2 on the four seats, Pico-Lock ports toward the open +Y side, barrel jack at the -Y window.",
-        "Fasten with H3 ×4."
+        "Fasten with H3 ×2 at the two seats with inserts."
       ],
       "_parts": {
         "PHR-A-0001": 1,
-        "HWB-0011": 4
+        "HWB-0011": 2
       },
       "tools": "Hex key 2 mm",
       "check": "Barrel jack lines up with its window; Qwiic socket with the +X window.",
@@ -160,12 +160,12 @@
     },
     {
       "title": "Pi standoffs",
-      "parts": "H4 ×4",
+      "parts": "H4 ×2",
       "do": [
-        "Screw H4 ×4 through the board holes into the M2.5 inserts, finger tight."
+        "Screw H4 ×2 through the board holes into the two M2.5 inserts, finger tight."
       ],
       "_parts": {
-        "HWS-0006": 4
+        "HWS-0006": 2
       },
       "check": "Standoffs upright and snug; nylon not cracked.",
       "notes": [
@@ -175,16 +175,16 @@
     },
     {
       "title": "Raspberry Pi",
-      "parts": "B2 ×1 + B1 ×1 + H5 ×4",
+      "parts": "B2 ×1 + B1 ×1 + H5 ×2",
       "do": [
         "Fit the jumper cap (from the controller board's bag) on JP1. The board passed its 5 V check (PHR-A-0001 BC-001).",
         "Write the software image to B2 and push it into the Pi.",
-        "Press B1 onto the 2 × 20 socket, then fasten with H5 ×4 into the standoffs."
+        "Press B1 onto the 2 × 20 socket, then fasten with H5 ×2 into the standoffs."
       ],
       "_parts": {
         "ECX-0001": 1,
         "ECM-0004": 1,
-        "HWB-0003": 4
+        "HWB-0003": 2
       },
       "tools": "Phillips #1; computer with a microSD reader",
       "check": "Every header pin in the socket, none offset by a row.",
@@ -244,7 +244,7 @@
   "make_files": {
     "readme": [
       "Printed parts: ASA, red, no supports; tray floor down, lid top face down.",
-      "CAD versions: PHR-0010 Controller tray v4, PHR-0011 Controller lid v3; assembly PHR-A-0008 Controller v3 (Fusion).",
+      "CAD versions: PHR-0010 Controller tray v6, PHR-0011 Controller lid v4; assembly PHR-A-0008 Controller v5 (Fusion).",
       "The .f3d files are the editable Fusion designs (backup of the CAD).",
       "The controller board is built from its own build document (PHR-A-0001)."
     ],

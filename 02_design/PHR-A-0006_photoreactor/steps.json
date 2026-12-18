@@ -5,7 +5,7 @@
   "status": "Approved for build",
   "date": "2026-12-14",
   "approval": "G2 approved by kc, 2026-12-14 (02_design/reviews/DR-002)",
-  "design_source": "Fusion PHR-A-0006 Photoreactor v10",
+  "design_source": "Fusion PHR-A-0006 Photoreactor v12",
   "appendices": {
     "A01": "BOM (PHR-A-0006-A01_bom_rev_A.csv)",
     "A02": "Make files (PHR-A-0006-A02_make_files_rev_A.zip)",
@@ -191,17 +191,17 @@
     },
     {
       "title": "Inserts: body",
-      "parts": "A2 ×1 + H1 ×14",
+      "parts": "A2 ×1 + H1 ×8",
       "do": [
-        "Press H1 into the four board holes on each of the +X, -X and -Y faces (12), then the two holes in the top face."
+        "Press H1 into two opposite corner board holes (lower -X or -Y side, upper +X or +Y side) on each of the +X, -X and -Y faces (6), then the two holes in the top face."
       ],
       "_parts": {
         "PHR-0006": 1,
-        "HWN-0008": 14
+        "HWN-0008": 8
       },
       "_also": [],
       "tools": "Heat-set insert iron, M3 tip",
-      "check": "Inserts flush and square. The +Y face holes stay empty.",
+      "check": "Inserts flush and square. The other two board holes on each face, and the +Y face holes, stay empty.",
       "notes": [
         "The body has board holes on all four faces; this assembly uses only the faces named."
       ],
@@ -209,17 +209,17 @@
     },
     {
       "title": "Inserts: shroud",
-      "parts": "A3 ×1 + H1 ×4",
+      "parts": "A3 ×1 + H1 ×2",
       "do": [
-        "Press H1 ×4 into the cooling fan pad, from outside."
+        "Press H1 ×2 into two opposite corner holes of the cooling fan pad (lower -X, upper +X), from outside."
       ],
       "_parts": {
         "PHR-0009": 1,
-        "HWN-0008": 4
+        "HWN-0008": 2
       },
       "_also": [],
       "tools": "Heat-set insert iron, M3 tip",
-      "check": "Inserts flush with the pad.",
+      "check": "Inserts flush with the pad; the other two holes stay empty.",
       "picture": "pictures/step03.png"
     },
     {
@@ -279,15 +279,15 @@
     },
     {
       "title": "LED modules onto the ±X faces",
-      "parts": "A5 ×1 + H3 ×4",
+      "parts": "A5 ×1 + H3 ×2",
       "do": [
         "Fit A5 on one X face, connector J1 at the top, toward the notch.",
-        "Fasten with H3 ×4.",
+        "Fasten with H3 ×2 in the two corners with inserts.",
         "Repeat on the other X face."
       ],
       "_parts": {
         "PHR-A-0003": 1,
-        "HWB-0011": 4
+        "HWB-0011": 2
       },
       "_also": [],
       "tools": "Hex key 2 mm",
@@ -300,20 +300,20 @@
     },
     {
       "title": "Hub onto the -Y face",
-      "parts": "A6 ×1 + H3 ×4",
+      "parts": "A6 ×1 + H3 ×2",
       "do": [
         "Push the stir fan leads up into J4 from below: 1 GND, 2 +12 V, 3 tach, 4 PWM (pins marked on the board).",
-        "Fit A6 on the -Y face, J4 and J5 at the bottom. Fasten with H3 ×4."
+        "Fit A6 on the -Y face, J4 and J5 at the bottom. Fasten with H3 ×2 in the two corners with inserts."
       ],
       "_parts": {
         "PHR-A-0002": 1,
-        "HWB-0011": 4
+        "HWB-0011": 2
       },
       "_also": [],
       "tools": "Hex key 2 mm",
       "check": "J4 seen from the back, left to right: P T + G (PWM, tach, +12 V, GND), matched to the fan datasheet colours. Tug each lead: it holds.",
       "notes": [
-        "Pushing the ferrules in before the last two screws is easier."
+        "Pushing the ferrules in before the second screw is easier."
       ],
       "picture": "pictures/step08.png"
     },
@@ -335,15 +335,15 @@
     },
     {
       "title": "Cooling fan onto the shroud",
-      "parts": "A3 (from step 3) + B2 ×1 + H4 ×4 + C1 ×2",
+      "parts": "A3 (from step 3) + B2 ×1 + H4 ×2 + C1 ×2",
       "do": [
         "Fit B2 on the pad outside the +Y wall, label toward the shroud (blows in), lead at the lower -X corner.",
-        "Fasten with H4 ×4.",
+        "Fasten with H4 ×2 in the two corners with inserts.",
         "Prepare the lead: cut to 170 mm from the fan body, strip 8 mm, crimp C1 ×2. Pass it in through the fan lead notch."
       ],
       "_parts": {
         "ECF-0002": 1,
-        "HWB-0013": 4,
+        "HWB-0013": 2,
         "ECJ-0012": 2
       },
       "_also": [],
@@ -418,7 +418,7 @@
   "make_files": {
     "readme": [
       "Printed parts: ASA, red, no supports; orientations in the housing README (mechanical/housing/outputs/rev-A-draft/README.md).",
-      "CAD versions: PHR-0005 Base v5, PHR-0006 Body v4, PHR-0007 Vial insert 8 mL v4, PHR-0008 Magnet carrier v4, PHR-0009 Shroud v4; assembly PHR-A-0006 Photoreactor v10 (Fusion).",
+      "CAD versions: PHR-0005 Base v5, PHR-0006 Body v4, PHR-0007 Vial insert 8 mL v4, PHR-0008 Magnet carrier v4, PHR-0009 Shroud v6; assembly PHR-A-0006 Photoreactor v12 (Fusion).",
       "The .f3d files are the editable Fusion designs (backup of the CAD). The assembly STEP holds every part, the bought parts named by part number.",
       "The circuit boards are built from their own build documents (PHR-A-0002, PHR-A-0003 to PHR-A-0005)."
     ],

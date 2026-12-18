@@ -5,7 +5,7 @@
   "status": "Draft",
   "date": "2026-12-15",
   "approval": null,
-  "design_source": "No system CAD. Units from their own designs: Fusion PHR-A-0008 Controller v3, PHR-A-0006 Photoreactor v10",
+  "design_source": "No system CAD. Units from their own designs: Fusion PHR-A-0008 Controller v5, PHR-A-0006 Photoreactor v12",
   "appendices": {
     "A01": "BOM (PHR-A-0012-A01_bom_rev_A.csv)",
     "A03": "Inspection and test (PHR-A-0012-A03_test_rev_A.pdf)",

@@ -998,3 +998,26 @@ reroute and breaks everything we've worked up until this point."
   `electrical/outputs/rev-A/PHR-A-0001_revA_controller`. Not audited by an independent agent.
 - **JLCPCB cart:** the controller item was replaced on kc's word, 2026-12-12 (Y23 removed, Y29 saved,
   174.38 USD). Nothing ordered.
+
+## 27. Two-corner mounting and a rectangular controller, 2026-12-18
+
+Changes after G2, made at kc's request on 2026-12-18. No build is open.
+
+- **Two-corner mounting.** Every part held at four points (LED modules, hub, cooling fan,
+  controller board, Raspberry Pi) is now fastened at two opposite corners. The printed parts keep
+  all four holes; the other two stay empty. The CAD, BOMs and build steps carry the reduced
+  hardware:
+  - PHR-A-0006: M3 inserts 20 to 12, M3 x 6 screws 12 to 6, M3 x 15 screws 4 to 2.
+  - PHR-A-0007: M3 inserts 16 to 10, M3 x 6 screws 8 to 4, M3 x 15 screws 4 to 2.
+  - PHR-A-0008: M3 inserts 8 to 6, M2.5 inserts 4 to 2, standoffs 4 to 2, M2.5 x 6 screws 4 to 2,
+    M3 x 6 screws 4 to 2. The lid keeps its four screws.
+- **Controller tray and lid rectangular.** The lid screw ears are gone. The tray (PHR-0010) is a
+  plain 145 x 91 x 30 mm box (user parameter `tray_len`), with the four lid screw pillars inside
+  its corners (lid screws on 131 x 76 mm). The lid (PHR-0011) matches. The M6 tabs moved out to
+  175 mm centres (25 mm grid) to clear the wall, and have R8 ends and R4 root fillets. The board,
+  the Pi and the barrel jack window did not move.
+- **Consequence:** the +X wall is now 9 mm beyond the board edge. The Qwiic window moved with it,
+  so the Qwiic plug is pushed 10 mm in through the window to reach the socket. Not tried with a real cable.
+- **CAD versions:** PHR-0010 v6, PHR-0011 v4, PHR-A-0006 v12, PHR-A-0007 v10, PHR-A-0008 v5,
+  PHR-0009 v6 (light traps, section 26 of the housing work). No interference beyond the insert press fits.
+- **Not done yet:** STL, STEP and A02 re-export, build-document regeneration and step pictures.
