@@ -60,13 +60,32 @@
       "method": "Visual",
       "criterion": "D1 and D2 as in the placement drawing",
       "sample": "all"
+    },
+    {
+      "check": "LED lenses",
+      "method": "Visual, magnifier",
+      "criterion": "No cracked, lifted or delaminated lens on D1 or D2 (the LEDs were not baked before reflow on order W2026121506267887)",
+      "sample": "all"
+    },
+    {
+      "check": "Light output",
+      "method": "Run each module on its heat sink, first at low current, then at full current; compare the boards side by side",
+      "criterion": "Both LEDs light at both currents on every board; no board visibly dimmer than the others, no flicker",
+      "sample": "all"
+    },
+    {
+      "check": "Polarized parts and connectors",
+      "method": "Visual, against the placement drawing in the instruction",
+      "criterion": "Every diode and LED, polarized capacitor, IC pin 1 and connector faces as drawn (placement confirmation not confirmed on JLCPCB order W2026121506267887)",
+      "sample": "all"
     }
   ],
   "tests": [],
   "make_files": {
     "readme": [
       "JLCPCB order: single-layer aluminium 1.6 mm, white solder mask, leaded HASL, assembly on the top side.",
-      "Order options: serial number (number only, at the marked position); confirm parts placement before assembly. Bake the LEDs C48586653 (D1, D2, moisture level 4) before assembly."
+      "Order options: serial number (number only, at the marked position); confirm parts placement before assembly. Bake the LEDs C48586653 (D1, D2, moisture level 4) before assembly.",
+      "Order W2026121506267887 (2026-12-15): baking was specified but not done (JLCPCB email: \"Bake Components No\"); keep baking on for later orders."
     ],
     "files": [
       {

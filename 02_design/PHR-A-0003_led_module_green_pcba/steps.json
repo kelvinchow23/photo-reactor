@@ -60,6 +60,12 @@
       "method": "Visual",
       "criterion": "D1 and D2 as in the placement drawing",
       "sample": "all"
+    },
+    {
+      "check": "Polarized parts and connectors",
+      "method": "Visual, against the placement drawing in the instruction",
+      "criterion": "Every diode and LED, polarized capacitor, IC pin 1 and connector faces as drawn (placement confirmation not confirmed on JLCPCB order W2026121506267887)",
+      "sample": "all"
     }
   ],
   "tests": [],
