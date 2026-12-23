@@ -1,0 +1,79 @@
+{
+  "id": "BC-003",
+  "brief": "LED module incoming test: voltage, current, light output (hub light sensor) and early dimming",
+  "rev": "A",
+  "status": "Draft",
+  "verifies": [
+    "F-015 (reflow outside the LED datasheet limit, accepted risk)",
+    "F-132 (blue LEDs not baked)"
+  ],
+  "equipment": "Bench: supply 12 V with current limit; a second supply or a 3.3 V source for DIM; multimeter; each module's heat sink (Same Sky HSB08-212106) with its thermal pad; a contact or IR thermometer; a timer. Light fixture: one photometer unit (PHR-A-0007) with its hub (PHR-A-0002) and a controller (PHR-A-0008), the same units for every reading, vial insert fitted, no vial; the hub's light sensor U4 (AS7341) gives the reading. A magnifier and a camera. Blue modules: blue-light blocking (orange) safety glasses for everyone at the bench.",
+  "setup": "Before the first module: the hub and controller of the fixture pass their own checks (BC-002, BC-004) and the light-reading software (see notes) runs. Bench: module on its heat sink with the thermal pad; supply 12.0 V, current limit 0.30 A per module, to the 12 V and GND test pads (or J1 pins 1 and 2); DIM test pad 3.3 V for full current (233 mA, set by R1, 0.43 ohm), 1.0 V for low current; NTC left open. Fixture: the module under test goes in the photometer's +Y position, opposite the hub, cabled to the hub like a built unit; the controller sets DIM by duty: 100 % for full current, about 30 % for low current (estimate: the same level as 1.0 V on the bench, through the module's 33k / 100k divider and 1 uF filter, so the driver sees a steady level, not pulses). Light reaches U4 through the vial insert's window (about 11 mm wide, z 25 to 62.5), about 54 mm from the board.",
+  "steps": [
+    {
+      "do": "Safety: blue modules, put on the orange glasses. Any colour: do not look into lit LEDs; look at them only through a sheet of white paper laid over them.",
+      "limit": ""
+    },
+    {
+      "do": "Once per colour, before the first board: choose the light sensor's gain and integration time with the brightest-looking board at full current, so that no channel saturates. If it saturates at the lowest gain and shortest time, fit a fixed white diffuser in the light path and keep it for every board of that colour. Record the settings; use them for every board of that colour.",
+      "limit": "No saturated channel at full current"
+    },
+    {
+      "do": "Once per colour: repeatability. Fit one module, read it at full current, take it out and refit it; five readings in all.",
+      "limit": "Spread of the clear-channel reading well inside 5 % (under 2 % (proposed, kc to confirm)). If not, stop and report to kc: the after-run limit cannot be judged with this fixture"
+    },
+    {
+      "do": "Green only, once: read one LED board from the earlier unit the same way, if it fits the photometer's +Y position (not checked: its outline and holes may differ).",
+      "limit": "Record as the reference. If it does not fit, record that"
+    },
+    {
+      "do": "Bench, DIM at 1.0 V. Switch on. Read the supply current.",
+      "limit": "Below 0.30 A, the supply not in current limit; both LEDs lit",
+      "checks": "no short"
+    },
+    {
+      "do": "Bench, low current: lay white paper over the LEDs and compare D1 and D2 by eye. Then the voltage across R1 (sense resistor).",
+      "limit": "Both lit, same colour, no visible brightness difference; R1 about 30 mV (estimate), recorded"
+    },
+    {
+      "do": "Bench, DIM at 3.3 V (full current). After 1 min: voltage across R1.",
+      "limit": "90 to 110 mV (233 mA; AL8861 sense threshold 100 mV nominal)"
+    },
+    {
+      "do": "Bench, full current: string voltage, LED+ to LED- test pads.",
+      "limit": "5.4 to 6.8 V for both colours, and within 0.2 V of the median of the same colour"
+    },
+    {
+      "do": "Bench, full current: supply current.",
+      "limit": "0.10 to 0.20 A"
+    },
+    {
+      "do": "Fixture: fit the module, read all channels at low current, then at full current.",
+      "limit": "Clear channel within 15 % of the median of all boards of the same colour, at both currents. Record every band; band ratios are information only"
+    },
+    {
+      "do": "Bench: run at full current on the heat sink for 4 h. Several modules may run at once, each on its own heat sink; set the supply current limit to 0.30 A per module. At the end: heat sink temperature next to the board.",
+      "limit": "Heat sink below 60 C"
+    },
+    {
+      "do": "Fixture: read the module again at full current, with the same settings.",
+      "limit": "Clear channel within 5 % of its first full-current reading, and no board of a colour drops visibly more than the others"
+    },
+    {
+      "do": "Look at both lenses again under the magnifier and photograph them.",
+      "limit": "No change from the incoming photo: no new clouding, wrinkling or lifting"
+    }
+  ],
+  "notes": [
+    "Why: JLCPCB's standard reflow (240 +/- 5 C) exceeds the LED datasheet limit (220 C, 6 s, once) for both colours; JLCPCB confirmed the cover above the LED may shrink and damage it (F-015, accepted risk on order W2026121506267887). The blue LEDs were also not baked (MSL 4, F-132).",
+    "Limits confirmed by kc on 2026-12-23. Marked estimate: about 30 % duty and about 30 mV across R1 at low current (assume roughly linear dimming in the AL8861).",
+    "Light method chosen by kc on 2026-12-23 (\"yes we should do that as a test.\"): the hub's AS7341 (U4) in a photometer unit, as written here.",
+    "Open, to be proven on the first delivery before any module is judged: (1) geometry: whether the MLX90614 can shades U4, and whether the earlier green board fits the +Y position; (2) repeatability: the under-2 % spread is proposed, kc to confirm, and the fixture must meet it; (3) sensor settings: gain, integration time and any diffuser, chosen per colour.",
+    "The light reading is relative and uncalibrated; the limits are ratios between boards of one colour and against the board's own first reading. Use the clear channel for brightness: the blue LED (455 to 470 nm) falls between two of the sensor's bands, so a normal spread in wavelength would look like a change of brightness in one band.",
+    "The median comparison alone does not show a loss common to every board from the reflow; the earlier green board is the only reference. There is none for blue.",
+    "Software needed, not yet written: a program on the controller that reads U4 through the hub (gain, integration time, all channels) and sets each port's DIM duty. None is in firmware/ (Pico code for the earlier board). An AS7341 MicroPython driver (MIT licence, Rob Hamerling) is in kc's repository 6-putting-it-together, lib/as7341.py; it targets a Pico and would need porting to the controller's Raspberry Pi and the hub's I2C path.",
+    "Not checked by a ray drawing: whether the MLX90614 can (it stands about 8 mm off the hub beside U4) shades part of the light reaching U4. It is the same for every reading.",
+    "Record per board, by serial number: R1 voltage at low and full current, string voltage, supply current, all channels at low and full current, all channels after the run, heat sink temperature, photo file names.",
+    "A module that fails is held, marked with its serial number, and reported; it does not go to a photoreactor build."
+  ]
+}

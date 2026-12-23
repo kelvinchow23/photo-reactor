@@ -1,0 +1,142 @@
+{
+  "assembly": "PHR-A-0004",
+  "title": "LED module, blue, assembled",
+  "rev": "A",
+  "status": "Approved for build",
+  "date": "2026-12-14",
+  "approval": "G2 approved by kc, 2026-12-14 (02_design/reviews/DR-002)",
+  "design_source": "KiCad electrical/designs/led_module, git fdab8fc",
+  "appendices": {
+    "A01": "BOM (PHR-A-0004-A01_bom_rev_A.csv)",
+    "A02": "Make files (PHR-A-0004-A02_make_files_rev_A.zip)",
+    "A03": "Inspection and test (PHR-A-0004-A03_test_rev_A.pdf)"
+  },
+  "cover": {
+    "board": "electrical/designs/led_module/photoreactor_led_module.kicad_pcb",
+    "side": "top",
+    "highlight": {
+      "D1": "",
+      "D2": ""
+    }
+  },
+  "overview": "JLCPCB makes and fully assembles the blue LED module. There is no in-house assembly: each delivery is inspected (A03) and the modules go to the photoreactor build (PHR-A-0006). Each module is lit and measured in the photoreactor test (TP-001).",
+  "parts": [
+    {
+      "callout": "A1",
+      "label": "LED module, blue, assembled by JLCPCB",
+      "qty": 1,
+      "pn": "PHR-0003"
+    }
+  ],
+  "before_you_start": {
+    "safety": [
+      "Handle the boards at an ESD-safe bench, by their edges.",
+      "Do not look into the LEDs when lit.",
+      "Blue LEDs: wear blue-light blocking (orange) safety glasses whenever a module is lit."
+    ]
+  },
+  "steps": [],
+  "no_steps": "None. The module is bought fully assembled.",
+  "incoming_checks": [
+    {
+      "check": "Quantity and serial numbers",
+      "method": "Count, read",
+      "criterion": "Quantity as ordered; each board carries a serial number",
+      "sample": "all"
+    },
+    {
+      "check": "Silkscreen revision",
+      "method": "Visual",
+      "criterion": "Shows rev A",
+      "sample": "all"
+    },
+    {
+      "check": "Placed parts",
+      "method": "Visual, against the placement drawing in the instruction and the JLCPCB placement file in A02",
+      "criterion": "No part missing, tilted or bridged; parts not placed by JLCPCB are empty",
+      "sample": "all"
+    },
+    {
+      "check": "LED orientation",
+      "method": "Visual",
+      "criterion": "D1 and D2 as in the placement drawing",
+      "sample": "all"
+    },
+    {
+      "check": "LED lenses",
+      "method": "Magnifier (10x or more), each LED from above and at an angle; photograph each board, file named by its serial number",
+      "criterion": "No shrunk, wrinkled, cloudy, cracked, lifted or off-centre lens on D1 or D2 (standard reflow is outside the LED's limit, F-015)",
+      "sample": "all"
+    },
+    {
+      "check": "LED seating and solder joints",
+      "method": "Magnifier",
+      "criterion": "Each LED flat on the board and square to its outline; both leads wetted and filleted; no solder balls under or beside the lens",
+      "sample": "all"
+    },
+    {
+      "check": "Polarized parts and connectors",
+      "method": "Visual, against the placement drawing in the instruction",
+      "criterion": "Every diode and LED, polarized capacitor, IC pin 1 and connector faces as drawn (placement confirmation not confirmed on JLCPCB order W2026121506267887)",
+      "sample": "all"
+    }
+  ],
+  "tests": [
+    "BC-003"
+  ],
+  "make_files": {
+    "readme": [
+      "JLCPCB order: single-layer aluminium 1.6 mm, white solder mask, leaded HASL, assembly on the top side.",
+      "Order options: serial number (number only, at the marked position); confirm parts placement before assembly. Bake the LEDs C48586653 (D1, D2, moisture level 4) before assembly.",
+      "Order W2026121506267887 (2026-12-15): assembled with JLCPCB standard reflow, which is outside the LED datasheet limit (220 C, 6 s, once); accepted risk (F-015). Baking was specified but not done; keep baking on for later orders (F-132). Every module is inspected and tested on arrival (A03, BC-003)."
+    ],
+    "files": [
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0004_revA_led_module_blue/*.zip",
+        "what": "Gerbers and drill files for JLCPCB"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0004_revA_led_module_blue/*_bom_jlcpcb_*.csv",
+        "what": "JLCPCB assembly BOM"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0004_revA_led_module_blue/*_cpl_jlcpcb_*.csv",
+        "what": "JLCPCB placement file"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0004_revA_led_module_blue/*_schematic_*.pdf",
+        "what": "schematic"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0004_revA_led_module_blue/summary.txt",
+        "what": "export summary: DRC, ERC, parts not placed"
+      },
+      {
+        "src": "electrical/designs/led_module/*.kicad_pro",
+        "dir": "kicad/",
+        "what": "KiCad project"
+      },
+      {
+        "src": "electrical/designs/led_module/*.kicad_sch",
+        "dir": "kicad/",
+        "what": "KiCad schematic"
+      },
+      {
+        "src": "electrical/designs/led_module/*.kicad_pcb",
+        "dir": "kicad/",
+        "what": "KiCad board"
+      },
+      {
+        "src": "electrical/designs/led_module/*.kicad_dru",
+        "dir": "kicad/",
+        "what": "KiCad design rules"
+      },
+      {
+        "src": "electrical/libraries/footprints/photoreactor.pretty/*",
+        "dir": "kicad/photoreactor.pretty/",
+        "what": "custom footprint"
+      }
+    ]
+  },
+  "final_checks": []
+}

@@ -1,0 +1,7 @@
+item,check,pass_fail,initials,date,comments,nc
+Step 1,Fit the thermometer: Tab matches the silkscreen; can flat; cut pins stay clear of the stir fan terminal J4 body (about 2 mm away).,,,,,
+Final 1,No solder bridges at U5,,,,,
+Final 2,U6 footprint empty (rev A),,,,,
+Final 3,J4 and J5 lever buttons at the board edge,,,,,
+Final 4,Serial number readable,,,,,
+BC-002,Hub power-up on a bench supply,,,,,

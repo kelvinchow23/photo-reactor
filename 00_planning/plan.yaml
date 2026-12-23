@@ -1,0 +1,69 @@
+# Development plan (SOP-004 section 4). Change through a PR; old values stay in git history.
+involvement: balanced       # G0+G1 in one approval, then G2, then G3+G4 (SOP-004 section 3a); changed from agent-driven by kc on 2026-12-11, because the design is still under review
+product: "PHR-A-0012, PHR-A-0013"   # top assemblies: photoreactor system and photometer system (kc, 2026-12-15), each 1 to 4 units
+origin: existing           # adopted design (SOP-004 section 7a); as found: 02_design/as_found/ and git tag as-found
+qms_rev: "1.0.0"           # the minimalQMS release this project runs under (1.0.0 is QMS-rev-A); moved from 731bab2 on 2026-12-09, before G0
+goal: >-
+  A photoreactor for self-driving labs. It lights a reaction in an 8 mL vial from two sides at
+  one wavelength, stirs it, keeps it from overheating, and reports the vial temperature and the
+  light passing through it, all set and read from software. An external gripper loads and
+  unloads the vial. LED modules swap to change the wavelength (green and blue in rev A), and
+  printed parts change to take another vial size. One controller can run more than one
+  reactor. A second housing from the same boards measures light through a vial (photometer).
+problem: >-                # what problem it solves, and for whom (G0)
+  Scientists running photochemistry in a self-driving lab need to light and stir many small
+  reactions at a chosen wavelength and intensity, run from software and loaded by a robot,
+  at a cost far below commercial photoreactors. The lab's own design (LEDbyXample, 2024,
+  https://github.com/AC-SDL4/photo-reactor) does this for one vial. Rev A carries it to four
+  reactors per controller, adds temperature and light readings, and is built from ordered
+  boards and bought cables.
+addresses: []              # after the first release: the ECRs in work, by ID
+scope:                     # as approved at G0 (2026-12-12). How rev A does each item is design: 02_design/design_notes.md
+  in:
+    - "Light: green (520-530 nm) and blue (455-470 nm) LED modules, two per reactor, each dimmed on its own"
+    - "Stirring with speed control and feedback"
+    - "Cooling that holds the LED modules under their temperature limit"
+    - "Readings: LED module temperature, vial temperature (non-contact), relative light in bands from 415 to 680 nm"
+    - "One controller (Raspberry Pi Zero 2 W, on the network) for one or more reactors"
+    - "Two configurations of one product, each with its own top part number: photoreactor and photometer. No viewing window"
+    - "Loading by an external gripper; 8 mL (2 dram) and 20 mL (about 5 dram) vials, by changing printed parts"
+    - "A deep-UV module, built and kept for later UV work (285 nm when approved; 295 nm since kc's decision of 2026-12-12, findings F-121)"
+    - "Bring-up test firmware"
+  out:
+    - "Powering the deep-UV module in a reactor. UV work is for plastic-degradation studies. It waits for containment, quartz vials and an EHS review (02_design/future_improvements.csv FI-001 to FI-004, FI-008; 02_design/design_notes.md sections 10 and 20)"
+    - "Unattended operation and experiment software"
+    - "Calibrated spectra or absorbance; light readings are relative"
+    - "Assembly instructions and the operating guide, until the first build"
+  not_decided:
+    - "The LED module temperature limit and how long the cooling test runs (REQ-007, REQ-013)"
+    - "A cost target per reactor: none is set in rev A; the actual cost per reactor is reported at G4"
+make_buy:
+  - {item: "controller PCB", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}
+  - {item: "hub PCB", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB); the vial temperature sensor is a through-hole part fitted by hand (not stocked there on 2026-12-08)"}
+  - {item: "LED module PCB", decision: make, note: "fabricated and assembled by an outside PCB house (JLCPCB)"}
+  - {item: "housing parts", decision: make, note: "printed in-house"}
+  - {item: "cables", decision: buy, note: "ready-made Molex Pico-Lock cable assemblies; fan leads go into push-in terminals on the hub"}
+  - {item: "fans, heat sinks, magnets, fasteners, Raspberry Pi Zero 2 W, SD card, supply", decision: buy, note: "OTS library parts"}
+roles: roles.yaml
+done: "One controller, one photoreactor and one photometer, built from the package alone, pass the bring-up test: every LED, fan and sensor answers plausibly, the controller runs with any of its ports connected or empty, and fans and LEDs stay off while the Pi is unpowered or booting."
+decisions:
+  - "Order everything this week; the deep-UV module is the first thing dropped if it does not fit (kc, 2026-12-10: \"no we are doing everything by this week if we need to drop the uv led then so be it\"). The hub keeps two sides but takes the LED module's outline and holes (kc, 2026-12-10: \"hub just needs the same footprint but it can be double sided\"); a single-sided LED module layout is being worked out in CAD first."
+  - "Deep-UV module in rev A, at least to order (kc, 2026-12-10: \"im ok with one deep uv led its higher power anyway. the pcb footprint needs to be the same ... no i would say we include uv deep led in this scope at least to order. it should work with the same controller\"). One 285 nm LED per module on the hub's outline; same controller, cable and hub."
+  - "Three LED modules in rev A: green, blue and a UV board (kc, 2026-12-10: \"can we also design the uv led one ... same footprint same heatsink pad ... and maybe lets pick one more blue light to do as well? we have a config for the uv-vis pick another wavelength that is in between that makes sense\"; then, on the choice of green, blue and the UV board ordered but not run: \"Green, blue, UV board\"; on the green LED: \"use the same green led\"). Blue chosen at 455-470 nm, the band used for photoredox chemistry and the closest blue in the LED family; the UV board is built but not powered in a reactor in rev A. Then the UV board was dropped (kc, 2026-12-10: \"i wanted the under 300nm one for uv if theres non available then just pick a blue one or something\"): the only UV part on this footprint is 365-375 nm, and the violet 390-405 nm part had 0 to 6 in stock."
+  - "Rev A includes the PCB power fixes and UV compatibility (kc, 2026-12-07: \"no we do all this in revA fix everything and inocroporate uv compatibility into it. unless its way too complicated which it might be tbh\"). This replaces kc's 2026-12-01 decision to build the controller as designed. It departs from SOP-004 section 7a, which notes improvements for after the first release; reason: the as-found controller failed twice in its power stage, and kc was already redesigning."
+  - "UV out of rev A (kc, 2026-12-08: \"maybe worth just trying to get the non uv version working first, then get the uv modules in and do a bench test from violumas then try again with our custom board\"; then: \"maybe uv should be out of scope of this design. also analyze if its possible to fit 2 leds on one board. consider the heat waste. lets stick with the same wavelength first.\"). Rev A keeps the green LED; UV follows as a change."
+  - "Hub and LED modules (kc, 2026-12-08: \"maybe the better architecture is a 3rd pcb. so 2 led modules that are identical. then a 3rd one that branches off for the 2 fans and the 2 external sensors? i like that more i think\"; on an LED swap: \"i would want the led module to change completely but the phtooreactor to stay the same ... the board to board cables should not so the controller pcb does not change\"). This replaces the two-LED board with ribbon cables drawn earlier the same day."
+  - "Cooling fan on/off, stir fan with control and feedback (kc, 2026-12-08: \"the cooling fan can just be on off. we can modulate based on the temperature of the photoreactor ... mixing fan needs some control and feedbak\")."
+  - "Raspberry Pi Zero 2 W in place of the Pico (kc, 2026-12-08: \"i would also like to swap out the pico to a pi zero 2w so i can spin up a linux server\")."
+  - "Transmission unit in rev A (kc, 2026-12-08: \"this could be a separate config. reusing the pcb parts for a different setup\"; then: \"it can still be part of rev A\")."
+  - "One to four reactors per controller, in any mix of the two housings (kc, 2026-12-08: \"each controller should be able to run indepentently. either 1 up to 4\")."
+gates:                     # gates passed together share one actual date and approval
+  - {gate: G0, target: 2026-12-11, actual: 2026-12-12, approval: "kc, 2026-12-12, in the session 'Photoreactor housings in Fusion (rev A)': 'approve g0/g1 and iguess do this deviation if needed'. Reviewed copy: Claude Docs 'Photoreactor rev A: G0 and G1 review', rev 45. Recorded here on 2026-12-13."}
+  - {gate: G1, target: 2026-12-11, actual: 2026-12-12, approval: "kc, 2026-12-12, in the session 'Photoreactor housings in Fusion (rev A)': 'approve g0/g1 and iguess do this deviation if needed'. Reviewed copy: Claude Docs 'Photoreactor rev A: G0 and G1 review', rev 45. Recorded here on 2026-12-13."}
+  - {gate: G2, target: 2026-12-11, actual: 2026-12-14, approval: "kc, 2026-12-14, in Claude Code session local_25eba990 (the photoreactor adoption session), answering the DR-002 approval question: 'yes i approve of g2'. Reviewed copy: Claude Docs 'Photoreactor rev A: G2 review', rev 16."}
+  - {gate: G3, target: null, actual: null, approval: null}
+  - {gate: G4, target: null, actual: null, approval: null}
+skipped_gates: []
+items: [hardware, software]  # the boards and housings; the bring-up test firmware (SOP-004 section 5)
+releases: [hardware]         # the firmware is bring-up test software, stored with its test procedure; draft, for the G0 review
+next: []                     # written at G4: what comes next, in plain sentences (SOP-004 section 10a)

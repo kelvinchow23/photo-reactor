@@ -1,0 +1,100 @@
+(version 1)
+# JLCPCB, 4-layer FR-4, 1.6 mm, 1 oz outer copper (multilayer limits).
+# Source: https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-10.
+# Published limits entered as they are. Design to the comfortable values in the public
+# kicad-design skill, not to these. Copy this file next to the board as <project>.kicad_dru.
+
+# --- Copper ---------------------------------------------------------------
+(rule "JLC track width"
+  (constraint track_width (min 0.09mm)))
+
+(rule "JLC copper clearance"
+  (constraint clearance (min 0.09mm)))
+
+(rule "JLC pad to pad, different nets"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint clearance (min 0.15mm)))
+
+(rule "JLC copper to board edge (routed)"
+  (constraint edge_clearance (min 0.20mm)))
+
+# --- Vias -----------------------------------------------------------------
+(rule "JLC via hole"
+  (condition "A.Type == 'Via'")
+  (constraint hole_size (min 0.15mm)))
+
+(rule "JLC via diameter"
+  (condition "A.Type == 'Via'")
+  (constraint via_diameter (min 0.25mm)))
+
+(rule "JLC via to copper"
+  (condition "A.Type == 'Via'")
+  (constraint hole_clearance (min 0.20mm)))
+
+# --- Solder mask (openings are 1:1 with the pads since June 2025) -------------------------
+# Order with via covering "Tented": the mask then needs a 0.10 mm bridge between a pad opening
+# and the via (JLCPCB, "Soldermask bridge"); 0.20 mm leaves margin. Applies to every net: a via
+# touching its own pad lets solder wick down it. Vias "Plugged" with mask need 0.35 mm instead
+# (JLCPCB, "Plugged vias"). A deliberate via-in-pad needs JLCPCB's filled-and-capped process and
+# a rule exception for that pad.
+(rule "JLC via to pad (mask)"
+  (condition "A.Type == 'Via' && B.Type == 'Pad' && (B.existsOnLayer('F.Cu') || B.existsOnLayer('B.Cu'))")
+  (constraint physical_clearance (min 0.20mm)))
+
+# --- Plated and non-plated holes ------------------------------------------
+(rule "JLC PTH drill"
+  (condition "A.Type == 'Pad' && A.isPlated()")
+  (constraint hole_size (min 0.15mm)))
+
+(rule "JLC PTH annular ring"
+  (condition "A.Type == 'Pad' && A.isPlated()")
+  (constraint annular_width (min 0.15mm)))
+
+(rule "JLC via annular ring"
+  (condition "A.Type == 'Via'")
+  (constraint annular_width (min 0.15mm)))
+
+(rule "JLC PTH hole to copper"
+  (condition "A.Type == 'Pad' && A.isPlated()")
+  (constraint hole_clearance (min 0.30mm)))
+
+(rule "JLC NPTH drill"
+  (condition "A.Type == 'Pad' && !A.isPlated()")
+  (constraint hole_size (min 0.50mm)))
+
+(rule "JLC NPTH hole to copper"
+  (condition "A.Type == 'Pad' && !A.isPlated()")
+  (constraint hole_clearance (min 0.20mm)))
+
+(rule "JLC hole to hole"
+  (constraint hole_to_hole (min 0.20mm)))
+
+(rule "JLC pad hole to pad hole"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint hole_to_hole (min 0.45mm)))
+
+# --- Silkscreen -----------------------------------------------------------
+(rule "JLC silk line and text stroke"
+  (layer "?.Silkscreen")
+  (constraint text_thickness (min 0.15mm)))
+
+(rule "JLC silk text height"
+  (layer "?.Silkscreen")
+  (constraint text_height (min 1.0mm)))
+
+(rule "JLC silk to pad"
+  (layer "?.Silkscreen")
+  (constraint silk_clearance (min 0.15mm)))
+
+# --- This board -------------------------------------------------------------------------
+# Thermal vias inside the exposed pad (pin 17) of the four port drivers are intended.
+(rule "Thermal vias in the port drivers' exposed pads"
+  (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Number == '17' && B.memberOfFootprint('U?01')")
+  (constraint physical_clearance (min 0mm)))
+
+# The logic chips and their capacitors sit under the Pi, which is plugged face down on a socket
+# about 11 mm above the board; every part there is 1.8 mm tall or less.
+(rule "Parts under the Pi (intended)"
+  (severity ignore)
+  (condition "(A.Reference == 'A21' || B.Reference == 'A21') && (A.Reference == 'U21' || B.Reference == 'U21' || A.Reference == 'U22' || B.Reference == 'U22' || A.Reference == 'U23' || B.Reference == 'U23' || A.Reference == 'U24' || B.Reference == 'U24' || A.Reference == 'C21' || B.Reference == 'C21' || A.Reference == 'C22' || B.Reference == 'C22' || A.Reference == 'C23' || B.Reference == 'C23' || A.Reference == 'C24' || B.Reference == 'C24' || A.Reference == 'C25' || B.Reference == 'C25' || A.Reference == 'C27' || B.Reference == 'C27' || A.Reference == 'C28' || B.Reference == 'C28' || A.Reference == 'C29' || B.Reference == 'C29' || A.Reference == 'C30' || B.Reference == 'C30' || A.Reference == 'R21' || B.Reference == 'R21' || A.Reference == 'R22' || B.Reference == 'R22')")
+  (constraint courtyard_clearance (min 0mm)))

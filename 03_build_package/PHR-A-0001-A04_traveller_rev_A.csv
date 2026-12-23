@@ -1,0 +1,8 @@
+item,check,pass_fail,initials,date,comments,nc
+Step 1,Fit the barrel jack: B1 sits flat and square to the edge; no solder bridge.,,,,,
+Step 2,Fit the Pi socket: B2 sits flat; all 40 pins soldered; no bridges.,,,,,
+Step 3,Fit the 5 V link header: B3 upright; no cap on JP1.,,,,,
+Final 1,No solder bridges or flux left on the hand-soldered joints,,,,,
+Final 2,JP1 open (no cap),,,,,
+Final 3,Serial number readable,,,,,
+BC-001,"Controller power-up, 5 V link open, no Pi",,,,,

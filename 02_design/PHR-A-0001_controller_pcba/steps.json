@@ -1,0 +1,251 @@
+{
+  "assembly": "PHR-A-0001",
+  "title": "Controller board, assembled",
+  "rev": "A",
+  "status": "Approved for build",
+  "date": "2026-12-14",
+  "approval": "G2 approved by kc, 2026-12-14 (02_design/reviews/DR-002)",
+  "design_source": "KiCad electrical/designs/controller, git 9d6a02e",
+  "appendices": {
+    "A01": "BOM (PHR-A-0001-A01_bom_rev_A.csv)",
+    "A02": "Make files (PHR-A-0001-A02_make_files_rev_A.zip)",
+    "A03": "Inspection and test (PHR-A-0001-A03_test_rev_A.pdf)",
+    "A04": "Build traveller, one per unit (PHR-A-0001-A04_traveller_rev_A.pdf and .csv)"
+  },
+  "cover": {
+    "board": "electrical/designs/controller/photoreactor_quad.kicad_pcb",
+    "side": "top",
+    "highlight": {
+      "J1": "B1",
+      "A21": "B2",
+      "JP1": "B3"
+    }
+  },
+  "overview": "JLCPCB makes and assembles the controller board (A1). Three through-hole parts are fitted by hand: the barrel jack, the socket for the Raspberry Pi and the 5 V link header. The board is then checked on a bench supply with the 5 V link open. The Pi and the jumper cap are fitted later, in the controller unit (PHR-A-0008).",
+  "parts": [
+    {
+      "callout": "A1",
+      "label": "Controller board, assembled by JLCPCB",
+      "qty": 1,
+      "pn": "PHR-0001"
+    },
+    {
+      "callout": "B1",
+      "label": "Barrel jack J1, centre pin to suit the 12 V adapter plug",
+      "qty": 1,
+      "pn": "not chosen (F-128)"
+    },
+    {
+      "callout": "B2",
+      "label": "Socket 2 x 20, 2.54 mm, for the Pi (A21)",
+      "qty": 1,
+      "pn": "not chosen (F-128)"
+    },
+    {
+      "callout": "B3",
+      "label": "Pin header 1 x 2, 2.54 mm (JP1)",
+      "qty": 1,
+      "pn": "not chosen (F-128)"
+    },
+    {
+      "callout": "B4",
+      "label": "Jumper cap, 2.54 mm",
+      "qty": 1,
+      "pn": "not chosen (F-128); kept with the board, fitted in PHR-A-0008"
+    }
+  ],
+  "before_you_start": {
+    "tools": [
+      "Soldering iron and solder",
+      "Side cutters",
+      "Multimeter",
+      "Bench power supply, 12 V, current limit set to 0.2 A"
+    ],
+    "safety": [
+      "Handle the boards at an ESD-safe bench, by their edges.",
+      "Hot iron: keep the stand on the bench."
+    ]
+  },
+  "steps": [
+    {
+      "title": "Fit the barrel jack",
+      "parts": "A1 x1 + B1 x1",
+      "picture": {
+        "board": "electrical/designs/controller/photoreactor_quad.kicad_pcb",
+        "side": "top",
+        "highlight": {
+          "J1": "B1"
+        }
+      },
+      "do": [
+        "Push B1 into J1 from the top, flush with the board, opening at the board edge.",
+        "Solder its three pins from the bottom."
+      ],
+      "check": "B1 sits flat and square to the edge; no solder bridge."
+    },
+    {
+      "title": "Fit the Pi socket",
+      "parts": "B2 x1",
+      "picture": {
+        "board": "electrical/designs/controller/photoreactor_quad.kicad_pcb",
+        "side": "top",
+        "highlight": {
+          "A21": "B2"
+        }
+      },
+      "do": [
+        "Push B2 into A21 from the top. Solder two corner pins, check it is flat, then solder the other 38."
+      ],
+      "check": "B2 sits flat; all 40 pins soldered; no bridges."
+    },
+    {
+      "title": "Fit the 5 V link header",
+      "parts": "B3 x1",
+      "picture": {
+        "board": "electrical/designs/controller/photoreactor_quad.kicad_pcb",
+        "side": "top",
+        "highlight": {
+          "JP1": "B3"
+        }
+      },
+      "do": [
+        "Push B3 into JP1 from the top and solder both pins.",
+        "Do not fit the cap (B4). Put it in the bag with the board."
+      ],
+      "check": "B3 upright; no cap on JP1."
+    }
+  ],
+  "final_checks": [
+    "No solder bridges or flux left on the hand-soldered joints",
+    "JP1 open (no cap)",
+    "Serial number readable"
+  ],
+  "incoming_checks": [
+    {
+      "check": "Quantity and serial numbers",
+      "method": "Count, read",
+      "criterion": "Quantity as ordered; each board carries a serial number",
+      "sample": "all"
+    },
+    {
+      "check": "Silkscreen revision",
+      "method": "Visual",
+      "criterion": "Shows rev A",
+      "sample": "all"
+    },
+    {
+      "check": "Placed parts",
+      "method": "Visual, against the placement drawing in the instruction and the JLCPCB placement file in A02",
+      "criterion": "No part missing, tilted or bridged; parts not placed by JLCPCB are empty",
+      "sample": "all"
+    },
+    {
+      "check": "C1 polarity",
+      "method": "Visual",
+      "criterion": "C1 fitted with its positive end at the '+' mark on the silkscreen",
+      "sample": "all"
+    },
+    {
+      "check": "Polarized parts and connectors",
+      "method": "Visual, against the placement drawing in the instruction",
+      "criterion": "Every diode and LED, polarized capacitor, IC pin 1 and connector faces as drawn (placement confirmation not confirmed on JLCPCB order W2026121506267887)",
+      "sample": "all"
+    }
+  ],
+  "tests": [
+    {
+      "id": "BC-001",
+      "brief": "Controller power-up, 5 V link open, no Pi",
+      "verifies": [
+        "REQ-006 (part)"
+      ],
+      "equipment": "Bench supply with current limit, multimeter",
+      "setup": "Board alone, no Pi, no cap on JP1, nothing on the ports. Supply 12.0 V, current limit 0.2 A, into J1.",
+      "steps": [
+        {
+          "do": "Switch on. Read the supply current.",
+          "limit": "Below 0.2 A; the supply does not go into current limit",
+          "checks": "no short"
+        },
+        {
+          "do": "Voltage TP1 (+12V) to TP4 (GND).",
+          "limit": "11.5 to 12.5 V"
+        },
+        {
+          "do": "Voltage TP2 (5V BUCK) to TP4.",
+          "limit": "4.75 to 5.25 V; the 5 V LED is on"
+        },
+        {
+          "do": "Voltage TP6 (+5V PI) to TP5 (GND).",
+          "limit": "Below 0.5 V (JP1 open)"
+        },
+        {
+          "do": "Each port: voltage TP101, TP201, TP301, TP401 (PORT 12V) to GND.",
+          "limit": "Below 0.5 V (ports off without the Pi)",
+          "checks": "REQ-004"
+        },
+        {
+          "do": "Switch off.",
+          "limit": ""
+        }
+      ],
+      "notes": [
+        "Ports, I2C and the Pi are checked in the controller unit (PHR-A-0008-A03)."
+      ]
+    }
+  ],
+  "make_files": {
+    "readme": [
+      "JLCPCB order: 4-layer FR-4 1.6 mm, leaded HASL, assembly on the top side.",
+      "Order options: serial number (number only, at the marked position); confirm parts placement before assembly.",
+      "Hand-fitted, not placed by JLCPCB: J1, A21, JP1. Not fitted: R110, R210, R310, R410 (options for the stir PWM line)."
+    ],
+    "files": [
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0001_revA_controller/*.zip",
+        "what": "Gerbers and drill files for JLCPCB"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0001_revA_controller/*_bom_jlcpcb_*.csv",
+        "what": "JLCPCB assembly BOM"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0001_revA_controller/*_cpl_jlcpcb_*.csv",
+        "what": "JLCPCB placement file"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0001_revA_controller/*_schematic_*.pdf",
+        "what": "schematic"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0001_revA_controller/summary.txt",
+        "what": "export summary: DRC, ERC, parts not placed"
+      },
+      {
+        "src": "electrical/designs/controller/*.kicad_pro",
+        "dir": "kicad/",
+        "what": "KiCad project"
+      },
+      {
+        "src": "electrical/designs/controller/*.kicad_sch",
+        "dir": "kicad/",
+        "what": "KiCad schematic"
+      },
+      {
+        "src": "electrical/designs/controller/*.kicad_pcb",
+        "dir": "kicad/",
+        "what": "KiCad board"
+      },
+      {
+        "src": "electrical/designs/controller/*.kicad_dru",
+        "dir": "kicad/",
+        "what": "KiCad design rules"
+      },
+      {
+        "src": "electrical/libraries/footprints/photoreactor.pretty/*",
+        "dir": "kicad/photoreactor.pretty/",
+        "what": "custom footprint"
+      }
+    ]
+  }
+}

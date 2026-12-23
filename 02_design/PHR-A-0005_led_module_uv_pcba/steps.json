@@ -1,0 +1,192 @@
+{
+  "assembly": "PHR-A-0005",
+  "title": "LED module, deep-UV 295 nm, assembled",
+  "rev": "A",
+  "status": "Approved for build",
+  "date": "2026-12-14",
+  "approval": "G2 approved by kc, 2026-12-14 (02_design/reviews/DR-002)",
+  "design_source": "KiCad electrical/designs/led_module_uv, git fdab8fc",
+  "appendices": {
+    "A01": "BOM (PHR-A-0005-A01_bom_rev_A.csv)",
+    "A02": "Make files (PHR-A-0005-A02_make_files_rev_A.zip)",
+    "A03": "Inspection and test (PHR-A-0005-A03_test_rev_A.pdf)",
+    "A04": "Build traveller, one per unit (PHR-A-0005-A04_traveller_rev_A.pdf and .csv)"
+  },
+  "cover": {
+    "board": "electrical/designs/led_module_uv/photoreactor_led_module_uv.kicad_pcb",
+    "side": "top",
+    "highlight": {
+      "D1": "B1"
+    }
+  },
+  "overview": "JLCPCB makes the deep-UV module and fits everything but the LED. The LED (B1, Violumas VS5252C48L6-295) is reflowed by hand on a hot plate, then its direction is checked at 5 V before 12 V is ever applied. In rev A the module is built and kept; it is not powered in a reactor (RISK-008).",
+  "parts": [
+    {
+      "callout": "A1",
+      "label": "Deep-UV LED module, assembled by JLCPCB without the LED",
+      "qty": 1,
+      "pn": "PHR-0004"
+    },
+    {
+      "callout": "B1",
+      "label": "LED VS5252C48L6-295, 295 nm, 5.2 x 5.2 mm, 3 pads",
+      "qty": 1,
+      "pn": "Violumas VS5252C48L6-295"
+    }
+  ],
+  "before_you_start": {
+    "tools": [
+      "Hot plate with temperature control",
+      "Solder paste and a fine dispenser or stencil",
+      "Tweezers",
+      "Magnifier",
+      "Bench power supply with current limit",
+      "Multimeter"
+    ],
+    "consumables": [
+      "Solder paste, leaded"
+    ],
+    "safety": [
+      "Handle the boards at an ESD-safe bench, by their edges.",
+      "Hot plate: let the board cool on a heat-proof surface.",
+      "Never power the LED at 12 V on the bench. UV-B: if it lights, do not look at it; wear UV-blocking glasses.",
+      "Powering the module for UV work waits for the EHS review (RISK-008)."
+    ]
+  },
+  "steps": [
+    {
+      "title": "Paste the LED pads",
+      "parts": "A1 x1",
+      "picture": {
+        "board": "electrical/designs/led_module_uv/photoreactor_led_module_uv.kicad_pcb",
+        "side": "top",
+        "highlight": {
+          "D1": "B1"
+        }
+      },
+      "do": [
+        "Put a thin, even layer of paste on the three D1 pads. JLCPCB leaves them bare."
+      ],
+      "check": "Paste on all three pads, none between them."
+    },
+    {
+      "title": "Place the LED",
+      "parts": "B1 x1",
+      "do": [
+        "Turn B1 over and find the notch in the middle (pillar) pad: it points to the cathode.",
+        "Place B1 on D1 with the notch toward the K mark, the other side toward A (toward R4)."
+      ],
+      "check": "Notch toward K; LED square on the pads.",
+      "notes": [
+        "The top of the LED is symmetric: the notch underneath is the only mark. A reversed LED is destroyed at 12 V (F-122)."
+      ]
+    },
+    {
+      "title": "Reflow",
+      "tools": "Hot plate",
+      "do": [
+        "Reflow on the hot plate to the profile in the LED datasheet. Lift off and let it cool."
+      ],
+      "setting": "Peak temperature and time: from the Violumas VS5252C48L6-295 datasheet.",
+      "check": "LED flat, all three joints wetted, no bridge."
+    },
+    {
+      "title": "Check the LED direction at 5 V",
+      "tools": "Bench supply, multimeter",
+      "do": [
+        "Set the supply to 5.0 V, current limit 5 mA. Connect + to TP5 (LED+) and - to TP6 (LED-).",
+        "Switch on and read the current, then switch off."
+      ],
+      "check": "Current flows (the supply reaches its limit or reads above 0.1 mA). No current: the LED is reversed or open; stop and raise an NC.",
+      "notes": [
+        "5 V is the LED's reverse limit, so this check cannot harm a reversed LED."
+      ]
+    }
+  ],
+  "final_checks": [
+    "LED direction checked at 5 V (step 4)",
+    "Module labelled 'UV-B, do not power without EHS approval'",
+    "Serial number readable"
+  ],
+  "incoming_checks": [
+    {
+      "check": "Quantity and serial numbers",
+      "method": "Count, read",
+      "criterion": "Quantity as ordered; each board carries a serial number",
+      "sample": "all"
+    },
+    {
+      "check": "Silkscreen revision",
+      "method": "Visual",
+      "criterion": "Shows rev A",
+      "sample": "all"
+    },
+    {
+      "check": "Placed parts",
+      "method": "Visual, against the placement drawing in the instruction and the JLCPCB placement file in A02",
+      "criterion": "No part missing, tilted or bridged; parts not placed by JLCPCB are empty",
+      "sample": "all"
+    },
+    {
+      "check": "D1 pads",
+      "method": "Visual",
+      "criterion": "D1 empty, its pads bare (no paste)",
+      "sample": "all"
+    }
+  ],
+  "tests": [],
+  "make_files": {
+    "readme": [
+      "JLCPCB order: single-layer aluminium 1.6 mm, white solder mask, leaded HASL, assembly on the top side.",
+      "Order options: serial number (number only, at the marked position); confirm parts placement before assembly.",
+      "Hand-fitted, not placed by JLCPCB: D1 (Violumas VS5252C48L6-295, bought from Violumas)."
+    ],
+    "files": [
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0005_revA_led_module_uv/*.zip",
+        "what": "Gerbers and drill files for JLCPCB"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0005_revA_led_module_uv/*_bom_jlcpcb_*.csv",
+        "what": "JLCPCB assembly BOM"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0005_revA_led_module_uv/*_cpl_jlcpcb_*.csv",
+        "what": "JLCPCB placement file"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0005_revA_led_module_uv/*_schematic_*.pdf",
+        "what": "schematic"
+      },
+      {
+        "src": "electrical/outputs/rev-A/PHR-A-0005_revA_led_module_uv/summary.txt",
+        "what": "export summary: DRC, ERC, parts not placed"
+      },
+      {
+        "src": "electrical/designs/led_module_uv/*.kicad_pro",
+        "dir": "kicad/",
+        "what": "KiCad project"
+      },
+      {
+        "src": "electrical/designs/led_module_uv/*.kicad_sch",
+        "dir": "kicad/",
+        "what": "KiCad schematic"
+      },
+      {
+        "src": "electrical/designs/led_module_uv/*.kicad_pcb",
+        "dir": "kicad/",
+        "what": "KiCad board"
+      },
+      {
+        "src": "electrical/designs/led_module_uv/*.kicad_dru",
+        "dir": "kicad/",
+        "what": "KiCad design rules"
+      },
+      {
+        "src": "electrical/libraries/footprints/photoreactor.pretty/*",
+        "dir": "kicad/photoreactor.pretty/",
+        "what": "custom footprint"
+      }
+    ]
+  }
+}
