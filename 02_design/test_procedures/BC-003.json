@@ -66,7 +66,9 @@
   ],
   "notes": [
     "Why: JLCPCB's standard reflow (240 +/- 5 C) exceeds the LED datasheet limit (220 C, 6 s, once) for both colours; JLCPCB confirmed the cover above the LED may shrink and damage it (F-015, accepted risk on order W2026121506267887). The blue LEDs were also not baked (MSL 4, F-132).",
-    "Limits confirmed by kc on 2026-12-23. Marked estimate: about 30 % duty and about 30 mV across R1 at low current (assume roughly linear dimming in the AL8861). Marked proposed: the repeatability spread.",
+    "Limits confirmed by kc on 2026-12-23. Marked estimate: about 30 % duty and about 30 mV across R1 at low current (assume roughly linear dimming in the AL8861).",
+    "Light method chosen by kc on 2026-12-23 (\"yes we should do that as a test.\"): the hub's AS7341 (U4) in a photometer unit, as written here.",
+    "Open, to be proven on the first delivery before any module is judged: (1) geometry: whether the MLX90614 can shades U4, and whether the earlier green board fits the +Y position; (2) repeatability: the under-2 % spread is proposed, kc to confirm, and the fixture must meet it; (3) sensor settings: gain, integration time and any diffuser, chosen per colour.",
     "The light reading is relative and uncalibrated; the limits are ratios between boards of one colour and against the board's own first reading. Use the clear channel for brightness: the blue LED (455 to 470 nm) falls between two of the sensor's bands, so a normal spread in wavelength would look like a change of brightness in one band.",
     "The median comparison alone does not show a loss common to every board from the reflow; the earlier green board is the only reference. There is none for blue.",
     "Software needed, not yet written: a program on the controller that reads U4 through the hub (gain, integration time, all channels) and sets each port's DIM duty. None is in firmware/ (Pico code for the earlier board). An AS7341 MicroPython driver (MIT licence, Rob Hamerling) is in kc's repository 6-putting-it-together, lib/as7341.py; it targets a Pico and would need porting to the controller's Raspberry Pi and the hub's I2C path.",
