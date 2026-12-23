@@ -41,13 +41,33 @@ PHR-A-0005 (deep-UV module) is not ordered now (DR-002 minutes).
 Recorded 2026-12-21. The payment timed out, and the order went to production without the PCBA
 options that were unpaid. JLCPCB's production email lists:
 
-- "Bake Components No" (SMT026121466313; the email does not name the board, presumably the blue
-  module PHR-A-0004). Baking was specified (F-132) but not done.
+- "Bake Components No" (SMT026121466313, the blue module PHR-A-0004: the email naming C48586653
+  carries that number in its subject). Baking was specified (F-132) but not done.
 - "Special parts for cleaning No" (SMT026121466333).
 
 kc contacted JLCPCB support and reports that it is fine and they are going ahead. Support's reply
 is not on file. Not confirmed: whether "Confirm parts placement" took effect on this order.
 
-Consequences: PHR-A-0004 has incoming checks for its LEDs (lenses, light output), and every PHR
-board ordered has an incoming check of polarized parts and connector direction. Baking stays the
-setting for later orders of PHR-A-0004.
+**Standard reflow is technically incompatible with both LEDs: an accepted risk on this order.**
+JLCPCB's standard reflow is 240 +/- 5 C. The LED datasheet limit is 220 C for 6 s, once, for both
+the blue (C48586653) and the green (C42458855) LED (F-015). JLCPCB flagged the blue LED as not
+heat-resistant and, asked about the green, confirmed that neither suits standard reflow: the
+cover above the LED may shrink and damage it. JLCPCB advised low-temperature paste for both
+orders (USD 82.71 per order plus packaging); not taken. Baking (blue) was not paid either.
+
+Acceptance, kc 2026-12-23: "i told them i accept the risk and tell them to proceed as is. maybe make this note that the process is technically inocmpatible and we should do a more thorough incoming inspection." On baking: "we will proceed without it ... we cant pay for this
+before the break i would rather just have it with me".
+
+JLCPCB's latest email asks for explicit confirmation for the blue order; its acceptance is not on
+file. kc looked at earlier green boards built the same way (PCBA SMT026100960914-6189614A): they
+look fine, visual only, no light measurement. The blue module has not been built before.
+
+Consequences:
+
+- Every LED module, green (PHR-A-0003, 10) and blue (PHR-A-0004, 5), is inspected on arrival:
+  magnified lens check with a photo per board, LED seating and joints (A03), and bench test
+  BC-003 (current, string voltage, light output at low and full current, light again after 4 h).
+- Every PHR board ordered has an incoming check of polarized parts and connector direction.
+- For later orders: low-temperature paste for both LED modules, and baking for the blue module;
+  or a backup LED rated for standard reflow (design notes section 28), which needs a recorded
+  change.

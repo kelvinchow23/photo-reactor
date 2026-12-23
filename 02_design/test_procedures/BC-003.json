@@ -1,0 +1,57 @@
+{
+  "id": "BC-003",
+  "brief": "LED module incoming test: voltage, current, light output and early dimming",
+  "rev": "A",
+  "status": "Draft",
+  "verifies": [
+    "F-015 (reflow outside the LED datasheet limit, accepted risk)",
+    "F-132 (blue LEDs not baked)"
+  ],
+  "equipment": "Bench supply 12 V with current limit; a second supply or a 3.3 V source for DIM; multimeter; the module's heat sink (Same Sky HSB08-212106) with its thermal pad; a light meter (lux) in a fixture that holds it on the LED axis at 100 mm from the board, the same for every board; a contact or IR thermometer; a timer. Blue modules: blue-light blocking (orange) safety glasses for everyone at the bench.",
+  "setup": "Module on its heat sink with the thermal pad, LEDs facing the light meter fixture. Supply 12.0 V, current limit 0.30 A, to the 12 V and GND test pads (or J1 pins 1 and 2). DIM test pad: 3.3 V for full current (233 mA set by R1, 0.43 ohm); 1.0 V for low current, about a third (DIM reaches the driver through the 33k / 100k divider). NTC left open. Test all boards of one colour in one session, in the same fixture.",
+  "steps": [
+    {
+      "do": "Safety: blue modules, put on the orange glasses. Any colour: do not look into lit LEDs; look at them only through a sheet of white paper laid over them.",
+      "limit": ""
+    },
+    {
+      "do": "DIM at 1.0 V. Switch on. Read the supply current.",
+      "limit": "Below 0.30 A, the supply not in current limit; both LEDs lit",
+      "checks": "no short"
+    },
+    {
+      "do": "At low current, lay white paper over the LEDs and compare D1 and D2 by eye.",
+      "limit": "Both lit, same colour, no visible brightness difference between them (proposed, kc to confirm)"
+    },
+    {
+      "do": "Low current: voltage across R1 (sense resistor), then light meter reading.",
+      "limit": "R1 about 30 mV; record both. Light within 15 % of the median of all boards of the same colour (proposed, kc to confirm)"
+    },
+    {
+      "do": "DIM at 3.3 V (full current). After 1 min: voltage across R1.",
+      "limit": "90 to 110 mV (233 mA; AL8861 sense threshold 100 mV nominal; 90 to 110 is (proposed, kc to confirm))"
+    },
+    {
+      "do": "Full current: string voltage, LED+ to LED- test pads.",
+      "limit": "Green 6.0 to 6.8 V, blue 5.4 to 6.8 V (proposed, kc to confirm), and within 0.2 V of the median of the same colour (proposed, kc to confirm)"
+    },
+    {
+      "do": "Full current: supply current and light meter reading.",
+      "limit": "Supply current 0.10 to 0.20 A (proposed, kc to confirm); light within 15 % of the median of the same colour (proposed, kc to confirm)"
+    },
+    {
+      "do": "Leave the module at full current on the heat sink for 4 h (proposed, kc to confirm). Then read the light meter again and the heat sink temperature next to the board.",
+      "limit": "Light within 5 % of the first full-current reading (proposed, kc to confirm), and no board of a colour drops visibly more than the others; heat sink below 60 C (proposed, kc to confirm)"
+    },
+    {
+      "do": "Switch off. Look at both lenses again under the magnifier and photograph them.",
+      "limit": "No change from the incoming photo: no new clouding, wrinkling or lifting"
+    }
+  ],
+  "notes": [
+    "Why: JLCPCB's standard reflow (240 +/- 5 C) exceeds the LED datasheet limit (220 C, 6 s, once) for both colours; JLCPCB confirmed the cover above the LED may shrink and damage it (F-015, accepted risk on order W2026121506267887). The blue LEDs were also not baked (MSL 4, F-132).",
+    "Limits marked proposed have no source yet; kc confirms or changes them before the first delivery is tested.",
+    "Record per board, by serial number: R1 voltage and light at low current; R1 voltage, string voltage, supply current and light at full current; light after the run; heat sink temperature; photo file names.",
+    "A module that fails is held, marked with its serial number, and reported; it does not go to a photoreactor build."
+  ]
+}

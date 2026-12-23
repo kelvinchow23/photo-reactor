@@ -31,7 +31,8 @@
   "before_you_start": {
     "safety": [
       "Handle the boards at an ESD-safe bench, by their edges.",
-      "Do not look into the LEDs when lit."
+      "Do not look into the LEDs when lit.",
+      "Blue LEDs: wear blue-light blocking (orange) safety glasses whenever a module is lit."
     ]
   },
   "steps": [],
@@ -63,14 +64,14 @@
     },
     {
       "check": "LED lenses",
-      "method": "Visual, magnifier",
-      "criterion": "No cracked, lifted or delaminated lens on D1 or D2 (the LEDs were not baked before reflow on order W2026121506267887)",
+      "method": "Magnifier (10x or more), each LED from above and at an angle; photograph each board, file named by its serial number",
+      "criterion": "No shrunk, wrinkled, cloudy, cracked, lifted or off-centre lens on D1 or D2 (standard reflow is outside the LED's limit, F-015)",
       "sample": "all"
     },
     {
-      "check": "Light output",
-      "method": "Run each module on its heat sink, first at low current, then at full current; compare the boards side by side",
-      "criterion": "Both LEDs light at both currents on every board; no board visibly dimmer than the others, no flicker",
+      "check": "LED seating and solder joints",
+      "method": "Magnifier",
+      "criterion": "Each LED flat on the board and square to its outline; both leads wetted and filleted; no solder balls under or beside the lens",
       "sample": "all"
     },
     {
@@ -80,12 +81,14 @@
       "sample": "all"
     }
   ],
-  "tests": [],
+  "tests": [
+    "BC-003"
+  ],
   "make_files": {
     "readme": [
       "JLCPCB order: single-layer aluminium 1.6 mm, white solder mask, leaded HASL, assembly on the top side.",
       "Order options: serial number (number only, at the marked position); confirm parts placement before assembly. Bake the LEDs C48586653 (D1, D2, moisture level 4) before assembly.",
-      "Order W2026121506267887 (2026-12-15): baking was specified but not done (JLCPCB email: \"Bake Components No\"); keep baking on for later orders."
+      "Order W2026121506267887 (2026-12-15): assembled with JLCPCB standard reflow, which is outside the LED datasheet limit (220 C, 6 s, once); accepted risk (F-015). Baking was specified but not done; keep baking on for later orders (F-132). Every module is inspected and tested on arrival (A03, BC-003)."
     ],
     "files": [
       {

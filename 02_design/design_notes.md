@@ -1021,3 +1021,24 @@ Changes after G2, made at kc's request on 2026-12-18. No build is open.
 - **CAD versions:** PHR-0010 v6, PHR-0011 v4, PHR-A-0006 v12, PHR-A-0007 v10, PHR-A-0008 v5,
   PHR-0009 v6 (light traps for RISK-022, recorded with the re-export). No interference beyond the insert press fits.
 - **Exports (2026-12-18):** shroud v6, tray v6 and lid v4 STL, STEP and f3d; the three assembly STEPs; step pictures recaptured; build documents for PHR-A-0006, 0007, 0008, 0012 and 0013 regenerated. The housing README has the light-trap details (section "2026-12-18"). The pictures still show the shroud red; it is printed black.
+
+## 28. LED reflow: accepted risk, and a backup LED (information only), 2026-12-23
+
+JLCPCB confirmed that its standard reflow (240 +/- 5 C) does not suit either LED (datasheet
+limit 220 C, 6 s, once); kc accepted the risk for order W2026121506267887 (F-015, F-132; the JLCPCB settings
+sheet in `03_build_package` has the details and kc's words). Every LED module is inspected and
+tested on arrival (A03, BC-003).
+
+**Backup LED, if the modules fail. Not an approved change; nothing ordered.** ProLight
+PM2E-3LBE-SD (blue) and PM2E-3LGE-SD (green), in stock at TME on 2026-12-23. From the ProLight
+datasheet:
+
+- Reflow 260 C, up to 3 passes; MSL 1 (no baking).
+- Lead offset and thermal slug match our pads; same polarity.
+- Differences: 5.5 mm high (5.15 now); 130 degrees viewing angle (140 now); green roughly 30 to
+  60 percent brighter; wavelength 455 to 475 nm and 515 to 535 nm, wider than the approved scope.
+- Not checked: housing clearance in front of the board, and the driver at 233 mA with this LED's
+  forward voltage.
+
+Using it needs a recorded change, with both LEDs on a module replaced (no mixed pairs).
+

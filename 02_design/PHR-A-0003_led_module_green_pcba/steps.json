@@ -62,17 +62,32 @@
       "sample": "all"
     },
     {
+      "check": "LED lenses",
+      "method": "Magnifier (10x or more), each LED from above and at an angle; photograph each board, file named by its serial number",
+      "criterion": "No shrunk, wrinkled, cloudy, cracked, lifted or off-centre lens on D1 or D2 (standard reflow is outside the LED's limit, F-015)",
+      "sample": "all"
+    },
+    {
+      "check": "LED seating and solder joints",
+      "method": "Magnifier",
+      "criterion": "Each LED flat on the board and square to its outline; both leads wetted and filleted; no solder balls under or beside the lens",
+      "sample": "all"
+    },
+    {
       "check": "Polarized parts and connectors",
       "method": "Visual, against the placement drawing in the instruction",
       "criterion": "Every diode and LED, polarized capacitor, IC pin 1 and connector faces as drawn (placement confirmation not confirmed on JLCPCB order W2026121506267887)",
       "sample": "all"
     }
   ],
-  "tests": [],
+  "tests": [
+    "BC-003"
+  ],
   "make_files": {
     "readme": [
       "JLCPCB order: single-layer aluminium 1.6 mm, white solder mask, leaded HASL, assembly on the top side.",
-      "Order options: serial number (number only, at the marked position); confirm parts placement before assembly."
+      "Order options: serial number (number only, at the marked position); confirm parts placement before assembly.",
+      "Order W2026121506267887 (2026-12-15): assembled with JLCPCB standard reflow, which is outside the LED datasheet limit (220 C, 6 s, once); accepted risk (F-015). Every module is inspected and tested on arrival (A03, BC-003)."
     ],
     "files": [
       {
